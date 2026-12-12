@@ -225,8 +225,74 @@ BEGIN
         FROM #ConMonedaEval
         WHERE TipoCambioCRC IS NOT NULL
           AND MontoCRC      IS NOT NULL;
+        -- 8. MERGE idempotente hacia silver.Transaccion y actualizacion de watermark
+        DECLARE @Acciones TABLE (Accion varchar(10));
 
-        -- (En el siguiente commit aqui va el MERGE a silver.Transaccion y watermark)
+        BEGIN TRAN;
+
+            MERGE silver.Transaccion AS tgt
+            USING #ConMoneda AS src
+               ON tgt.IdTransaccion = src.IdTransaccion
+            WHEN MATCHED THEN
+                UPDATE SET
+                    tgt.IdRegistroOrigen     = src.IdRegistroOrigen,
+                    tgt.IdCuentaOrigen       = src.IdCuentaOrigen,
+                    tgt.IdCuentaDestino      = src.IdCuentaDestino,
+                    tgt.CodigoSucursal       = src.CodigoSucursal,
+                    tgt.IdTipoTransaccion    = src.IdTipoTransaccion,
+                    tgt.IdMoneda             = src.IdMoneda,
+                    tgt.FechaTransaccion     = src.FechaTransaccion,
+                    tgt.FechaHoraTransaccion = src.FechaHoraTransaccion,
+                    tgt.FechaRegistro        = src.FechaRegistro,
+                    tgt.Monto                = src.Monto,
+                    tgt.Descripcion          = src.Descripcion,
+                    tgt.NumeroReferencia     = src.NumeroReferencia,
+                    tgt.Estado               = src.Estado,
+                    tgt.TipoCambioCRC        = src.TipoCambioCRC,
+                    tgt.MontoCRC             = src.MontoCRC,
+                    tgt.IdIngestaOrigen      = src.IdIngesta,
+                    tgt.IdEjecucion          = @IdEjecucion,
+                    tgt.FechaActualizacion   = SYSDATETIME()
+            WHEN NOT MATCHED THEN
+                INSERT (
+                    IdTransaccion, IdRegistroOrigen, IdCuentaOrigen, IdCuentaDestino,
+                    CodigoSucursal, IdTipoTransaccion, IdMoneda, FechaTransaccion,
+                    FechaHoraTransaccion, FechaRegistro, Monto, Descripcion,
+                    NumeroReferencia, Estado, TipoCambioCRC, MontoCRC,
+                    IdIngestaOrigen, IdEjecucion
+                )
+                VALUES (
+                    src.IdTransaccion, src.IdRegistroOrigen, src.IdCuentaOrigen, src.IdCuentaDestino,
+                    src.CodigoSucursal, src.IdTipoTransaccion, src.IdMoneda, src.FechaTransaccion,
+                    src.FechaHoraTransaccion, src.FechaRegistro, src.Monto, src.Descripcion,
+                    src.NumeroReferencia, src.Estado, src.TipoCambioCRC, src.MontoCRC,
+                    src.IdIngesta, @IdEjecucion
+                )
+            OUTPUT $action INTO @Acciones(Accion);
+
+            SELECT
+                @Insertados   = ISNULL(SUM(CASE WHEN Accion = 'INSERT' THEN 1 ELSE 0 END), 0),
+                @Actualizados = ISNULL(SUM(CASE WHEN Accion = 'UPDATE' THEN 1 ELSE 0 END), 0)
+            FROM @Acciones;
+
+            IF @Hasta > @Desde
+                EXEC ctl.usp_Watermark_Actualizar
+                    @Capa        = 'silver',
+                    @Entidad     = 'Transaccion',
+                    @UltimoId    = @Hasta,
+                    @UltimaFecha = NULL,
+                    @IdEjecucion = @IdEjecucion;
+
+        COMMIT;
+
+        EXEC ctl.usp_Auditoria_Fin
+            @IdEjecucion  = @IdEjecucion,
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = NULL,
+            @Estado       = 'Exitoso',
+            @Mensaje      = N'Carga incremental de silver.Transaccion completada';
 
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion  = @IdEjecucion,
