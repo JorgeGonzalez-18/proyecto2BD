@@ -24,6 +24,7 @@ BEGIN
     DECLARE @Desde       bigint = 0;
     DECLARE @Hasta       bigint = 0;
     DECLARE @Filas       int    = 0;
+    DECLARE @Mensaje     nvarchar(2000);
 
     EXEC ctl.usp_Auditoria_Inicio
         @Capa               = 'bronze',
@@ -69,15 +70,17 @@ BEGIN
         END;
 
         -- 4. Cerrar auditoria
+        SET @Mensaje = CASE
+                           WHEN @Filas > 0 THEN N'Carga incremental de SaldoInicialCuenta completada.'
+                           ELSE N'Sin registros nuevos en SaldoInicialCuenta (idempotente).'
+                       END;
+
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion = @IdEjecucion,
             @Extraidos   = @Filas,
             @Insertados  = @Filas,
             @Estado      = 'Exitoso',
-            @Mensaje     = CASE
-                               WHEN @Filas > 0 THEN N'Carga incremental de SaldoInicialCuenta completada.'
-                               ELSE N'Sin registros nuevos en SaldoInicialCuenta (idempotente).'
-                           END;
+            @Mensaje     = @Mensaje;
     END TRY
     BEGIN CATCH
         IF @@TRANCOUNT > 0
@@ -103,6 +106,7 @@ BEGIN
     DECLARE @Desde       bigint = 0;
     DECLARE @Hasta       bigint = 0;
     DECLARE @Filas       int    = 0;
+    DECLARE @Mensaje     nvarchar(2000);
 
     EXEC ctl.usp_Auditoria_Inicio
         @Capa               = 'bronze',
@@ -152,15 +156,17 @@ BEGIN
         END;
 
         -- 4. Cerrar auditoria
+        SET @Mensaje = CASE
+                           WHEN @Filas > 0 THEN N'Carga incremental de Transaccion completada.'
+                           ELSE N'Sin registros nuevos en Transaccion (idempotente).'
+                       END;
+
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion = @IdEjecucion,
             @Extraidos   = @Filas,
             @Insertados  = @Filas,
             @Estado      = 'Exitoso',
-            @Mensaje     = CASE
-                               WHEN @Filas > 0 THEN N'Carga incremental de Transaccion completada.'
-                               ELSE N'Sin registros nuevos en Transaccion (idempotente).'
-                           END;
+            @Mensaje     = @Mensaje;
     END TRY
     BEGIN CATCH
         IF @@TRANCOUNT > 0
