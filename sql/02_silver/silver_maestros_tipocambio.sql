@@ -27,19 +27,35 @@ BEGIN
     DECLARE @IdEjecucion   INT          = NULL;
     DECLARE @Extraidos     INT          = 0;
     DECLARE @Cargados      INT          = 0;
+    DECLARE @Insertados       INT          = 0;
+    DECLARE @Actualizados     INT          = 0;
+    DECLARE @Acciones         TABLE (Accion NVARCHAR(10));
     DECLARE @Rechazados    INT          = 0;
     DECLARE @MaxIdIngesta  BIGINT       = 0;
+    DECLARE @UltimoIdIngesta  BIGINT       = 0;
+    DECLARE @MaxBronzeIngesta BIGINT       = 0;
     DECLARE @Mensaje       VARCHAR(500) = NULL;
 
     BEGIN TRY
         EXEC silver.usp_Registrar_Reglas_Maestros;
 
         EXEC ctl.usp_Auditoria_Inicio
-            @Capa               = 'SILVER',
-            @NombreProceso      = @NombreProceso,
+            @Capa               = 'silver',
+            @Proceso            = @NombreProceso,
             @Entidad            = 'TipoCambio',
             @IdEjecucionMaestra = @IdEjecucionMaestra,
             @IdEjecucion        = @IdEjecucion OUTPUT;
+
+        -- Incremental por IdIngesta: Bronze guarda un snapshot completo por corrida
+        EXEC ctl.usp_Watermark_Obtener
+            @Capa     = 'silver',
+            @Entidad  = 'TipoCambio',
+            @UltimoId = @UltimoIdIngesta OUTPUT;
+
+        SELECT @MaxBronzeIngesta = ISNULL(MAX(IdIngesta), 0) FROM bronze.TipoCambio;
+        -- Si Bronze fue truncado y recargado desde 1, procesar desde 0
+        IF @MaxBronzeIngesta > 0 AND @MaxBronzeIngesta < @UltimoIdIngesta
+            SET @UltimoIdIngesta = 0;
 
         CREATE TABLE #StgTipoCambio (
             IdIngesta        BIGINT         NOT NULL,
@@ -71,6 +87,7 @@ BEGIN
                 NULLIF(LEFT(TRIM(CHAR(9) + CHAR(10) + CHAR(13) + ' ' FROM ISNULL(CAST(b.Fuente AS VARCHAR(120)), '')), 100), '') AS Fuente,
                 NULLIF(LEFT(TRIM(CHAR(9) + CHAR(10) + CHAR(13) + ' ' FROM ISNULL(CAST(b.Referencia AS VARCHAR(120)), '')), 100), '') AS Referencia
             FROM bronze.TipoCambio AS b
+            WHERE b.IdIngesta > @UltimoIdIngesta
         ),
         Numerado AS (
             SELECT
@@ -160,8 +177,8 @@ BEGIN
             BEGIN
                 EXEC ctl.usp_Error_Registrar
                     @IdEjecucion   = @IdEjecucion,
-                    @Capa          = 'SILVER',
-                    @NombreProceso = @NombreProceso,
+                    @Capa          = 'silver',
+                    @Proceso       = @NombreProceso,
                     @TablaOrigen   = 'bronze.TipoCambio',
                     @LlaveRegistro = @Llave,
                     @CodigoRegla   = @Regla,
@@ -185,7 +202,7 @@ BEGIN
             FROM #StgTipoCambio
             WHERE CodigoRegla IS NULL
         ) AS s
-        ON  t.FechaTipoCambio = s.FechaTipoCambio
+        ON  t.Fecha           = s.FechaTipoCambio
         AND t.CodigoMoneda    = s.CodigoMoneda
         WHEN MATCHED AND EXISTS (
             SELECT t.TipoCambioCRC, t.Fuente, t.Referencia
@@ -196,20 +213,25 @@ BEGIN
                 t.TipoCambioCRC = s.TipoCambioCRC,
                 t.Fuente        = s.Fuente,
                 t.Referencia    = s.Referencia,
-                t.FechaCarga    = SYSDATETIME(),
+                t.FechaActualizacion    = SYSDATETIME(),
                 t.IdEjecucion   = @IdEjecucion
         WHEN NOT MATCHED BY TARGET THEN
-            INSERT (FechaTipoCambio, CodigoMoneda, TipoCambioCRC, Fuente, Referencia, FechaCarga, IdEjecucion)
-            VALUES (s.FechaTipoCambio, s.CodigoMoneda, s.TipoCambioCRC, s.Fuente, s.Referencia, SYSDATETIME(), @IdEjecucion);
+            INSERT (Fecha, CodigoMoneda, TipoCambioCRC, Fuente, Referencia, FechaActualizacion, IdEjecucion)
+            VALUES (s.FechaTipoCambio, s.CodigoMoneda, s.TipoCambioCRC, s.Fuente, s.Referencia, SYSDATETIME(), @IdEjecucion)
+            OUTPUT $action INTO @Acciones (Accion);
 
-        SET @Cargados = @@ROWCOUNT;
+        SELECT @Insertados   = ISNULL(SUM(CASE WHEN Accion = N'INSERT' THEN 1 ELSE 0 END), 0),
+               @Actualizados = ISNULL(SUM(CASE WHEN Accion = N'UPDATE' THEN 1 ELSE 0 END), 0)
+        FROM @Acciones;
+        SET @Cargados = @Insertados + @Actualizados;
 
-        IF @MaxIdIngesta > 0
+        IF @MaxIdIngesta > @UltimoIdIngesta
         BEGIN
-            EXEC ctl.usp_Watermark_Avanzar
-                @Capa              = 'SILVER',
+            EXEC ctl.usp_Watermark_Actualizar
+                @Capa              = 'silver',
                 @Entidad           = 'TipoCambio',
-                @UltimoIdProcesado = @MaxIdIngesta;
+                @UltimoId          = @MaxIdIngesta,
+                @IdEjecucion       = @IdEjecucion;
         END;
 
         COMMIT TRAN;
@@ -217,24 +239,20 @@ BEGIN
         SET @Mensaje = CONCAT('Silver TipoCambio OK: ', @Extraidos, ' leidos, ', @Cargados, ' aplicados, ', @Rechazados, ' rechazados.');
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion         = @IdEjecucion,
-            @RegistrosExtraidos  = @Extraidos,
-            @RegistrosCargados   = @Cargados,
-            @RegistrosRechazados = @Rechazados,
-            @Mensaje             = @Mensaje;
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = @Rechazados,
+            @Estado       = 'Exitoso',
+            @Mensaje      = @Mensaje;
     END TRY
     BEGIN CATCH
         IF @@TRANCOUNT > 0
             ROLLBACK TRAN;
 
-        DECLARE @ErrMsg NVARCHAR(1000) = ERROR_MESSAGE();
         IF @IdEjecucion IS NOT NULL
         BEGIN
-            EXEC ctl.usp_Auditoria_Error
-                @IdEjecucion         = @IdEjecucion,
-                @RegistrosExtraidos  = @Extraidos,
-                @RegistrosCargados   = @Cargados,
-                @RegistrosRechazados = @Rechazados,
-                @Mensaje             = @ErrMsg;
+            EXEC ctl.usp_Auditoria_Error @IdEjecucion = @IdEjecucion;
         END;
         THROW;
     END CATCH;

@@ -4,7 +4,7 @@
    Archivo: sql/02_silver/silver_maestros_entidades.sql
 
    Proposito:
-     Lectura incremental por IdIngesta (ctl.Watermark Capa='SILVER'),
+     Lectura incremental por IdIngesta (ctl.Watermark Capa='silver'),
      limpieza, homologacion, deduplicacion, validaciones de negocio con
      registro de rechazos en ctl.Errores y carga idempotente (MERGE) hacia:
        1. silver.usp_Cargar_Cliente            (bronze.Cliente -> silver.Cliente)
@@ -36,6 +36,9 @@ BEGIN
     DECLARE @MaxLoteIngesta   BIGINT       = 0;
     DECLARE @Extraidos        INT          = 0;
     DECLARE @Cargados         INT          = 0;
+    DECLARE @Insertados       INT          = 0;
+    DECLARE @Actualizados     INT          = 0;
+    DECLARE @Acciones         TABLE (Accion NVARCHAR(10));
     DECLARE @Rechazados       INT          = 0;
     DECLARE @Mensaje          VARCHAR(500) = NULL;
 
@@ -43,8 +46,8 @@ BEGIN
         EXEC silver.usp_Registrar_Reglas_Maestros;
 
         EXEC ctl.usp_Auditoria_Inicio
-            @Capa               = 'SILVER',
-            @NombreProceso      = @NombreProceso,
+            @Capa               = 'silver',
+            @Proceso            = @NombreProceso,
             @Entidad            = 'Cliente',
             @IdEjecucionMaestra = @IdEjecucionMaestra,
             @IdEjecucion        = @IdEjecucion OUTPUT;
@@ -52,9 +55,9 @@ BEGIN
         IF @ForzarFull = 0
         BEGIN
             EXEC ctl.usp_Watermark_Obtener
-                @Capa              = 'SILVER',
+                @Capa              = 'silver',
                 @Entidad           = 'Cliente',
-                @UltimoIdProcesado = @UltimoIdIngesta OUTPUT;
+                @UltimoId          = @UltimoIdIngesta OUTPUT;
 
             SELECT @MaxBronzeIngesta = ISNULL(MAX(IdIngesta), 0) FROM bronze.Cliente;
             -- Si Bronze fue truncado y recargado desde 1, procesar desde 0
@@ -237,8 +240,8 @@ BEGIN
             BEGIN
                 EXEC ctl.usp_Error_Registrar
                     @IdEjecucion   = @IdEjecucion,
-                    @Capa          = 'SILVER',
-                    @NombreProceso = @NombreProceso,
+                    @Capa          = 'silver',
+                    @Proceso       = @NombreProceso,
                     @TablaOrigen   = 'bronze.Cliente',
                     @LlaveRegistro = @Llave,
                     @CodigoRegla   = @Regla,
@@ -283,29 +286,34 @@ BEGIN
                     t.FechaNacimiento = s.FechaNacimiento,
                     t.FechaRegistro   = s.FechaRegistro,
                     t.Estado          = s.Estado,
-                    t.FechaCarga      = SYSDATETIME(),
+                    t.FechaActualizacion      = SYSDATETIME(),
                     t.IdEjecucion     = @IdEjecucion
             WHEN NOT MATCHED BY TARGET THEN
                 INSERT (
                     IdCliente, Identificacion, Nombre, Apellido, Correo,
                     Telefono, FechaNacimiento, FechaRegistro, Estado,
-                    FechaCarga, IdEjecucion
+                    FechaActualizacion, IdEjecucion
                 )
                 VALUES (
                     s.IdCliente, s.Identificacion, s.Nombre, s.Apellido, s.Correo,
                     s.Telefono, s.FechaNacimiento, s.FechaRegistro, s.Estado,
                     SYSDATETIME(), @IdEjecucion
-                );
+                )
+            OUTPUT $action INTO @Acciones (Accion);
 
-            SET @Cargados = @@ROWCOUNT;
+            SELECT @Insertados   = ISNULL(SUM(CASE WHEN Accion = N'INSERT' THEN 1 ELSE 0 END), 0),
+               @Actualizados = ISNULL(SUM(CASE WHEN Accion = N'UPDATE' THEN 1 ELSE 0 END), 0)
+        FROM @Acciones;
+        SET @Cargados = @Insertados + @Actualizados;
         END;
 
         IF @MaxLoteIngesta > @UltimoIdIngesta
         BEGIN
-            EXEC ctl.usp_Watermark_Avanzar
-                @Capa              = 'SILVER',
+            EXEC ctl.usp_Watermark_Actualizar
+                @Capa              = 'silver',
                 @Entidad           = 'Cliente',
-                @UltimoIdProcesado = @MaxLoteIngesta;
+                @UltimoId          = @MaxLoteIngesta,
+                @IdEjecucion       = @IdEjecucion;
         END;
 
         COMMIT TRAN;
@@ -313,24 +321,20 @@ BEGIN
         SET @Mensaje = CONCAT('Silver Cliente OK: ', @Extraidos, ' leidos, ', @Cargados, ' aplicados, ', @Rechazados, ' rechazados.');
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion         = @IdEjecucion,
-            @RegistrosExtraidos  = @Extraidos,
-            @RegistrosCargados   = @Cargados,
-            @RegistrosRechazados = @Rechazados,
-            @Mensaje             = @Mensaje;
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = @Rechazados,
+            @Estado       = 'Exitoso',
+            @Mensaje      = @Mensaje;
     END TRY
     BEGIN CATCH
         IF @@TRANCOUNT > 0
             ROLLBACK TRAN;
 
-        DECLARE @ErrMsg NVARCHAR(1000) = ERROR_MESSAGE();
         IF @IdEjecucion IS NOT NULL
         BEGIN
-            EXEC ctl.usp_Auditoria_Error
-                @IdEjecucion         = @IdEjecucion,
-                @RegistrosExtraidos  = @Extraidos,
-                @RegistrosCargados   = @Cargados,
-                @RegistrosRechazados = @Rechazados,
-                @Mensaje             = @ErrMsg;
+            EXEC ctl.usp_Auditoria_Error @IdEjecucion = @IdEjecucion;
         END;
         THROW;
     END CATCH;
@@ -355,6 +359,9 @@ BEGIN
     DECLARE @MaxLoteIngesta   BIGINT       = 0;
     DECLARE @Extraidos        INT          = 0;
     DECLARE @Cargados         INT          = 0;
+    DECLARE @Insertados       INT          = 0;
+    DECLARE @Actualizados     INT          = 0;
+    DECLARE @Acciones         TABLE (Accion NVARCHAR(10));
     DECLARE @Rechazados       INT          = 0;
     DECLARE @Mensaje          VARCHAR(500) = NULL;
 
@@ -362,8 +369,8 @@ BEGIN
         EXEC silver.usp_Registrar_Reglas_Maestros;
 
         EXEC ctl.usp_Auditoria_Inicio
-            @Capa               = 'SILVER',
-            @NombreProceso      = @NombreProceso,
+            @Capa               = 'silver',
+            @Proceso            = @NombreProceso,
             @Entidad            = 'Cuenta',
             @IdEjecucionMaestra = @IdEjecucionMaestra,
             @IdEjecucion        = @IdEjecucion OUTPUT;
@@ -371,9 +378,9 @@ BEGIN
         IF @ForzarFull = 0
         BEGIN
             EXEC ctl.usp_Watermark_Obtener
-                @Capa              = 'SILVER',
+                @Capa              = 'silver',
                 @Entidad           = 'Cuenta',
-                @UltimoIdProcesado = @UltimoIdIngesta OUTPUT;
+                @UltimoId          = @UltimoIdIngesta OUTPUT;
 
             SELECT @MaxBronzeIngesta = ISNULL(MAX(IdIngesta), 0) FROM bronze.Cuenta;
             IF @MaxBronzeIngesta > 0 AND @MaxBronzeIngesta < @UltimoIdIngesta
@@ -535,8 +542,8 @@ BEGIN
             BEGIN
                 EXEC ctl.usp_Error_Registrar
                     @IdEjecucion   = @IdEjecucion,
-                    @Capa          = 'SILVER',
-                    @NombreProceso = @NombreProceso,
+                    @Capa          = 'silver',
+                    @Proceso       = @NombreProceso,
                     @TablaOrigen   = 'bronze.Cuenta',
                     @LlaveRegistro = @Llave,
                     @CodigoRegla   = @Regla,
@@ -579,29 +586,34 @@ BEGIN
                     t.TipoCuenta     = s.TipoCuenta,
                     t.FechaApertura  = s.FechaApertura,
                     t.Estado         = s.Estado,
-                    t.FechaCarga     = SYSDATETIME(),
+                    t.FechaActualizacion     = SYSDATETIME(),
                     t.IdEjecucion    = @IdEjecucion
             WHEN NOT MATCHED BY TARGET THEN
                 INSERT (
                     IdCuenta, NumeroCuenta, IdCliente, CodigoSucursal,
                     IdMoneda, TipoCuenta, FechaApertura, Estado,
-                    FechaCarga, IdEjecucion
+                    FechaActualizacion, IdEjecucion
                 )
                 VALUES (
                     s.IdCuenta, s.NumeroCuenta, s.IdCliente, s.CodigoSucursal,
                     s.IdMoneda, s.TipoCuenta, s.FechaApertura, s.Estado,
                     SYSDATETIME(), @IdEjecucion
-                );
+                )
+            OUTPUT $action INTO @Acciones (Accion);
 
-            SET @Cargados = @@ROWCOUNT;
+            SELECT @Insertados   = ISNULL(SUM(CASE WHEN Accion = N'INSERT' THEN 1 ELSE 0 END), 0),
+               @Actualizados = ISNULL(SUM(CASE WHEN Accion = N'UPDATE' THEN 1 ELSE 0 END), 0)
+        FROM @Acciones;
+        SET @Cargados = @Insertados + @Actualizados;
         END;
 
         IF @MaxLoteIngesta > @UltimoIdIngesta
         BEGIN
-            EXEC ctl.usp_Watermark_Avanzar
-                @Capa              = 'SILVER',
+            EXEC ctl.usp_Watermark_Actualizar
+                @Capa              = 'silver',
                 @Entidad           = 'Cuenta',
-                @UltimoIdProcesado = @MaxLoteIngesta;
+                @UltimoId          = @MaxLoteIngesta,
+                @IdEjecucion       = @IdEjecucion;
         END;
 
         COMMIT TRAN;
@@ -609,24 +621,20 @@ BEGIN
         SET @Mensaje = CONCAT('Silver Cuenta OK: ', @Extraidos, ' leidos, ', @Cargados, ' aplicados, ', @Rechazados, ' rechazados.');
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion         = @IdEjecucion,
-            @RegistrosExtraidos  = @Extraidos,
-            @RegistrosCargados   = @Cargados,
-            @RegistrosRechazados = @Rechazados,
-            @Mensaje             = @Mensaje;
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = @Rechazados,
+            @Estado       = 'Exitoso',
+            @Mensaje      = @Mensaje;
     END TRY
     BEGIN CATCH
         IF @@TRANCOUNT > 0
             ROLLBACK TRAN;
 
-        DECLARE @ErrMsg NVARCHAR(1000) = ERROR_MESSAGE();
         IF @IdEjecucion IS NOT NULL
         BEGIN
-            EXEC ctl.usp_Auditoria_Error
-                @IdEjecucion         = @IdEjecucion,
-                @RegistrosExtraidos  = @Extraidos,
-                @RegistrosCargados   = @Cargados,
-                @RegistrosRechazados = @Rechazados,
-                @Mensaje             = @ErrMsg;
+            EXEC ctl.usp_Auditoria_Error @IdEjecucion = @IdEjecucion;
         END;
         THROW;
     END CATCH;
@@ -651,6 +659,9 @@ BEGIN
     DECLARE @MaxLoteIngesta   BIGINT       = 0;
     DECLARE @Extraidos        INT          = 0;
     DECLARE @Cargados         INT          = 0;
+    DECLARE @Insertados       INT          = 0;
+    DECLARE @Actualizados     INT          = 0;
+    DECLARE @Acciones         TABLE (Accion NVARCHAR(10));
     DECLARE @Rechazados       INT          = 0;
     DECLARE @Mensaje          VARCHAR(500) = NULL;
 
@@ -658,8 +669,8 @@ BEGIN
         EXEC silver.usp_Registrar_Reglas_Maestros;
 
         EXEC ctl.usp_Auditoria_Inicio
-            @Capa               = 'SILVER',
-            @NombreProceso      = @NombreProceso,
+            @Capa               = 'silver',
+            @Proceso            = @NombreProceso,
             @Entidad            = 'SaldoInicialCuenta',
             @IdEjecucionMaestra = @IdEjecucionMaestra,
             @IdEjecucion        = @IdEjecucion OUTPUT;
@@ -667,9 +678,9 @@ BEGIN
         IF @ForzarFull = 0
         BEGIN
             EXEC ctl.usp_Watermark_Obtener
-                @Capa              = 'SILVER',
+                @Capa              = 'silver',
                 @Entidad           = 'SaldoInicialCuenta',
-                @UltimoIdProcesado = @UltimoIdIngesta OUTPUT;
+                @UltimoId          = @UltimoIdIngesta OUTPUT;
 
             SELECT @MaxBronzeIngesta = ISNULL(MAX(IdIngesta), 0) FROM bronze.SaldoInicialCuenta;
             IF @MaxBronzeIngesta > 0 AND @MaxBronzeIngesta < @UltimoIdIngesta
@@ -802,8 +813,8 @@ BEGIN
             BEGIN
                 EXEC ctl.usp_Error_Registrar
                     @IdEjecucion   = @IdEjecucion,
-                    @Capa          = 'SILVER',
-                    @NombreProceso = @NombreProceso,
+                    @Capa          = 'silver',
+                    @Proceso       = @NombreProceso,
                     @TablaOrigen   = 'bronze.SaldoInicialCuenta',
                     @LlaveRegistro = @Llave,
                     @CodigoRegla   = @Regla,
@@ -840,27 +851,32 @@ BEGIN
                     t.FechaSaldoInicial = s.FechaSaldoInicial,
                     t.SaldoInicial      = s.SaldoInicial,
                     t.IdMoneda          = s.IdMoneda,
-                    t.FechaCarga        = SYSDATETIME(),
+                    t.FechaActualizacion        = SYSDATETIME(),
                     t.IdEjecucion       = @IdEjecucion
             WHEN NOT MATCHED BY TARGET THEN
                 INSERT (
                     IdSaldoInicial, IdCuenta, FechaSaldoInicial,
-                    SaldoInicial, IdMoneda, FechaCarga, IdEjecucion
+                    SaldoInicial, IdMoneda, FechaActualizacion, IdEjecucion
                 )
                 VALUES (
                     s.IdSaldoInicial, s.IdCuenta, s.FechaSaldoInicial,
                     s.SaldoInicial, s.IdMoneda, SYSDATETIME(), @IdEjecucion
-                );
+                )
+            OUTPUT $action INTO @Acciones (Accion);
 
-            SET @Cargados = @@ROWCOUNT;
+            SELECT @Insertados   = ISNULL(SUM(CASE WHEN Accion = N'INSERT' THEN 1 ELSE 0 END), 0),
+               @Actualizados = ISNULL(SUM(CASE WHEN Accion = N'UPDATE' THEN 1 ELSE 0 END), 0)
+        FROM @Acciones;
+        SET @Cargados = @Insertados + @Actualizados;
         END;
 
         IF @MaxLoteIngesta > @UltimoIdIngesta
         BEGIN
-            EXEC ctl.usp_Watermark_Avanzar
-                @Capa              = 'SILVER',
+            EXEC ctl.usp_Watermark_Actualizar
+                @Capa              = 'silver',
                 @Entidad           = 'SaldoInicialCuenta',
-                @UltimoIdProcesado = @MaxLoteIngesta;
+                @UltimoId          = @MaxLoteIngesta,
+                @IdEjecucion       = @IdEjecucion;
         END;
 
         COMMIT TRAN;
@@ -868,24 +884,20 @@ BEGIN
         SET @Mensaje = CONCAT('Silver SaldoInicialCuenta OK: ', @Extraidos, ' leidos, ', @Cargados, ' aplicados, ', @Rechazados, ' rechazados.');
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion         = @IdEjecucion,
-            @RegistrosExtraidos  = @Extraidos,
-            @RegistrosCargados   = @Cargados,
-            @RegistrosRechazados = @Rechazados,
-            @Mensaje             = @Mensaje;
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = @Rechazados,
+            @Estado       = 'Exitoso',
+            @Mensaje      = @Mensaje;
     END TRY
     BEGIN CATCH
         IF @@TRANCOUNT > 0
             ROLLBACK TRAN;
 
-        DECLARE @ErrMsg NVARCHAR(1000) = ERROR_MESSAGE();
         IF @IdEjecucion IS NOT NULL
         BEGIN
-            EXEC ctl.usp_Auditoria_Error
-                @IdEjecucion         = @IdEjecucion,
-                @RegistrosExtraidos  = @Extraidos,
-                @RegistrosCargados   = @Cargados,
-                @RegistrosRechazados = @Rechazados,
-                @Mensaje             = @ErrMsg;
+            EXEC ctl.usp_Auditoria_Error @IdEjecucion = @IdEjecucion;
         END;
         THROW;
     END CATCH;

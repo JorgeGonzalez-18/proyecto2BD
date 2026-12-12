@@ -215,3 +215,19 @@ FROM ctl.Errores e
 LEFT JOIN ctl.ReglaValidacion r ON r.CodigoRegla = e.CodigoRegla
 GROUP BY e.Capa, e.TablaOrigen, e.CodigoRegla, r.Descripcion;
 GO
+
+/* ---------- Parametros de configuracion ---------- */
+CREATE OR ALTER PROCEDURE ctl.usp_Parametro_Establecer
+    @Nombre varchar(50),
+    @Valor  nvarchar(500)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE ctl.Parametro
+       SET Valor = @Valor, FechaActualizacion = SYSDATETIME()
+     WHERE Nombre = @Nombre;
+
+    IF @@ROWCOUNT = 0
+        INSERT INTO ctl.Parametro (Nombre, Valor) VALUES (@Nombre, @Valor);
+END;
+GO

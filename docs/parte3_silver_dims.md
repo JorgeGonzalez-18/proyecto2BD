@@ -98,14 +98,16 @@ EXEC gold.usp_Ejecutar_Parte3_Silver_Dimensiones @IdEjecucionMaestra = @IdEjecuc
 
 Todos los procedimientos usan los objetos estándar del esquema `ctl`:
 
-- `ctl.usp_Auditoria_Inicio (@Capa, @NombreProceso, @Entidad, @IdEjecucionMaestra, @IdEjecucion OUTPUT)`
-- `ctl.usp_Auditoria_Fin (@IdEjecucion, @RegistrosExtraidos, @RegistrosCargados, @RegistrosRechazados, @Mensaje)`
-- `ctl.usp_Auditoria_Error (@IdEjecucion, @RegistrosExtraidos, @RegistrosCargados, @RegistrosRechazados, @Mensaje)`
-- `ctl.usp_Error_Registrar (@IdEjecucion, @Capa, @NombreProceso, @TablaOrigen, @LlaveRegistro, @CodigoRegla, @Motivo, @DatoOriginal)`
-- `ctl.usp_Watermark_Obtener (@Capa, @Entidad, @UltimoIdProcesado OUTPUT)`
-- `ctl.usp_Watermark_Avanzar (@Capa, @Entidad, @UltimoIdProcesado)`
+- `ctl.usp_Auditoria_Inicio (@Capa, @Proceso, @Entidad, @IdEjecucionMaestra, @IdEjecucion OUTPUT)`
+- `ctl.usp_Auditoria_Fin (@IdEjecucion, @Extraidos, @Insertados, @Actualizados, @Rechazados, @Estado, @Mensaje)`
+- `ctl.usp_Auditoria_Error (@IdEjecucion)`: dentro del `CATCH`; toma el mensaje de `ERROR_MESSAGE()`.
+- `ctl.usp_Error_Registrar (@IdEjecucion, @Capa, @Proceso, @TablaOrigen, @LlaveRegistro, @CodigoRegla, @Motivo, @DatoOriginal)`: no duplica un rechazo ya registrado.
+- `ctl.usp_Watermark_Obtener (@Capa, @Entidad, @UltimoId OUTPUT)`
+- `ctl.usp_Watermark_Actualizar (@Capa, @Entidad, @UltimoId, @UltimaFecha, @IdEjecucion)`: solo avanza la marca.
 
-> **Ventaja del Watermark por `IdIngesta` en Silver:** a diferencia de filtrar por llave de negocio (`WHERE IdCliente > @Watermark`), filtrar por `WHERE b.IdIngesta > @UltimoIdIngesta` procesa tanto **altas** como **modificaciones** sobre maestros existentes y captura también filas con llave de negocio `NULL` para enviarlas a `ctl.Errores` sin omitirlas silenciosamente. Además, si una tabla `bronze.*` se trunca y recarga desde `1`, el procedimiento lo detecta (`@MaxBronzeIngesta < @UltimoIdIngesta`) y evalúa desde `0` sin perder registros.
+`@Capa` va en minúscula (`'silver'`, `'gold'`). Insertados y actualizados se separan con `OUTPUT $action` de cada `MERGE`. El catálogo de reglas se guarda en `ctl.ReglaValidacion` con su `Severidad` (`ERROR` o `WARNING`).
+
+> **Watermark por `IdIngesta` en Silver (las 7 entidades, catálogos incluidos):** Bronze (Parte 2) guarda un snapshot completo de maestros, tipos de cambio y sucursales en cada corrida. Filtrar por `WHERE b.IdIngesta > @UltimoIdIngesta` hace que Silver lea solo el snapshot nuevo. Así un registro de un snapshot anterior no se marca como duplicado, se procesan **altas** y **modificaciones**, y las filas con llave de negocio `NULL` llegan a `ctl.Errores`. Si una tabla `bronze.*` se trunca y recarga desde `1`, el procedimiento lo detecta (`@MaxBronzeIngesta < @UltimoIdIngesta`) y evalúa desde `0`.
 
 ---
 

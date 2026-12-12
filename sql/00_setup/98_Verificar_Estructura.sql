@@ -28,7 +28,7 @@ FROM (VALUES
   ('gold.DimFecha'),('gold.DimMoneda'),('gold.DimSucursal'),('gold.DimTipoTransaccion'),
   ('gold.DimCliente'),('gold.DimCuenta'),('gold.DimSaldoCuenta'),
   ('gold.FactTransacciones'),('gold.FactSaldosConsolidados'),
-  ('ctl.EjecucionMaestra'),('ctl.Auditoria'),('ctl.Watermark'),('ctl.Errores'),('ctl.ReglaValidacion'),
+  ('ctl.EjecucionMaestra'),('ctl.Auditoria'),('ctl.Watermark'),('ctl.Errores'),('ctl.ReglaValidacion'),('ctl.Parametro'),('ctl.usp_Parametro_Establecer'),
   ('ctl.usp_EjecucionMaestra_Inicio'),('ctl.usp_EjecucionMaestra_Fin'),
   ('ctl.usp_Auditoria_Inicio'),('ctl.usp_Auditoria_Fin'),('ctl.usp_Auditoria_Error'),
   ('ctl.usp_Error_Registrar'),('ctl.usp_Watermark_Obtener'),('ctl.usp_Watermark_Actualizar'),
