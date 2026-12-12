@@ -1,0 +1,82 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="11/30/2026 8:00:00 PM" DTS:CreationName="Microsoft.Package" DTS:DTSID="{5AFB6412-788E-5119-AD93-757417A35C03}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1016.0" DTS:LocaleID="1033" DTS:ObjectName="Master_ETL02_DW" DTS:PackageType="5" DTS:VersionBuild="1" DTS:VersionGUID="{A44D8CBD-2659-5E18-A17A-16B5CE27E360}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\SEC - 1 Dimensiones" DTS:CreationName="STOCK:SEQUENCE" DTS:Description="Sequence Container" DTS:DTSID="{369FA6FC-FB80-5482-9148-6B3700866B80}" DTS:ExecutableType="STOCK:SEQUENCE" DTS:LocaleID="-1" DTS:ObjectName="SEC - 1 Dimensiones">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable DTS:refId="Package\SEC - 1 Dimensiones\EPT - ETL02_DimFecha_Moneda" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{005AE1B7-26EB-5028-99C8-4E9535A66BF7}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT - ETL02_DimFecha_Moneda">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>ETL02_DimFecha_Moneda.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEC - 1 Dimensiones\EPT - ETL02_DimSucursal_TipoTransaccion" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{699103EE-6F9F-5D8C-85BD-BA8C8026465A}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT - ETL02_DimSucursal_TipoTransaccion">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>ETL02_DimSucursal_TipoTransaccion.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEC - 1 Dimensiones\EPT - ETL02_DimCliente" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{CF242AA7-8192-5D98-95C0-B2EB3941A362}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT - ETL02_DimCliente">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>ETL02_DimCliente.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEC - 1 Dimensiones\EPT - ETL02_DimCuenta_SaldoCuenta" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{8B4F5E3A-5B0A-5656-B97B-416BAA3E423C}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT - ETL02_DimCuenta_SaldoCuenta">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>ETL02_DimCuenta_SaldoCuenta.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEC - 1 Dimensiones.PrecedenceConstraints[Restriccion 1]" DTS:CreationName="" DTS:DTSID="{2A80B81B-32B4-5AED-8610-4F09E6E91532}" DTS:From="Package\SEC - 1 Dimensiones\EPT - ETL02_DimFecha_Moneda" DTS:LogicalAnd="True" DTS:ObjectName="Restriccion 1" DTS:To="Package\SEC - 1 Dimensiones\EPT - ETL02_DimSucursal_TipoTransaccion" />
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEC - 1 Dimensiones.PrecedenceConstraints[Restriccion 2]" DTS:CreationName="" DTS:DTSID="{4858AAEF-03E2-5E39-A32F-42FCD984D31F}" DTS:From="Package\SEC - 1 Dimensiones\EPT - ETL02_DimSucursal_TipoTransaccion" DTS:LogicalAnd="True" DTS:ObjectName="Restriccion 2" DTS:To="Package\SEC - 1 Dimensiones\EPT - ETL02_DimCliente" />
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEC - 1 Dimensiones.PrecedenceConstraints[Restriccion 3]" DTS:CreationName="" DTS:DTSID="{437F97E4-A3BB-5E6F-80DE-3834C7010422}" DTS:From="Package\SEC - 1 Dimensiones\EPT - ETL02_DimCliente" DTS:LogicalAnd="True" DTS:ObjectName="Restriccion 3" DTS:To="Package\SEC - 1 Dimensiones\EPT - ETL02_DimCuenta_SaldoCuenta" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\SEC - 2 Hechos" DTS:CreationName="STOCK:SEQUENCE" DTS:Description="Sequence Container" DTS:DTSID="{074BB898-7E5E-5C8E-B608-965F1867DE8A}" DTS:ExecutableType="STOCK:SEQUENCE" DTS:LocaleID="-1" DTS:ObjectName="SEC - 2 Hechos">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable DTS:refId="Package\SEC - 2 Hechos\EPT - ETL02_FactTransacciones" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{79D2AC73-E863-53DB-ABA7-D10688100709}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT - ETL02_FactTransacciones">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>ETL02_FactTransacciones.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEC - 2 Hechos\EPT - ETL02_FactSaldosConsolidados" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{0C61F759-FD04-591D-A408-5586EDFDC2A8}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT - ETL02_FactSaldosConsolidados">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>ETL02_FactSaldosConsolidados.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEC - 2 Hechos.PrecedenceConstraints[Restriccion 1]" DTS:CreationName="" DTS:DTSID="{FBAA6F5F-1138-52EE-994A-753D182D4D59}" DTS:From="Package\SEC - 2 Hechos\EPT - ETL02_FactTransacciones" DTS:LogicalAnd="True" DTS:ObjectName="Restriccion 1" DTS:To="Package\SEC - 2 Hechos\EPT - ETL02_FactSaldosConsolidados" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Restriccion 1]" DTS:CreationName="" DTS:DTSID="{9AF8008D-1706-55E7-BD4E-8B0CD2EC0DEC}" DTS:From="Package\SEC - 1 Dimensiones" DTS:LogicalAnd="True" DTS:ObjectName="Restriccion 1" DTS:To="Package\SEC - 2 Hechos" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

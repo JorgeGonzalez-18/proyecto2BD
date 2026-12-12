@@ -1,0 +1,2319 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 12:54:43 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DOUGLAS"
+  DTS:CreatorName="DOUGLAS\dougl"
+  DTS:DTSID="{ED0539E5-9A4D-4599-BA4B-9A9AD76912C6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="5130"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{48374116-3B6D-4F04-86F7-E92EB8D3CEFD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{44CD75AC-A7DA-4634-B85D-B3D968225A91}"
+      DTS:ObjectName="localhost.BFN_Operacional">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Operacional;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{44CD75AC-A7DA-4634-B85D-B3D968225A91}localhost.BFN_Operacional;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BFN_Stage]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A5A0B77B-1FA4-4D3F-A2F2-141ACC00A0DA}"
+      DTS:ObjectName="localhost.BFN_Stage">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Stage;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{A5A0B77B-1FA4-4D3F-A2F2-141ACC00A0DA}localhost.BFN_Stage;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar Stg_Cliente"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5E644B2B-D655-4263-B0A4-8DEF4D01D7B2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar Stg_Cliente"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_Cliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCliente]"
+                      cachedDataType="i4"
+                      cachedName="IdCliente"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCliente]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCliente]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Identificacion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Identificacion"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Identificacion]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Identificacion]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Apellido]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Apellido"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Apellido]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Apellido]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="120"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaNacimiento]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaNacimiento"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaNacimiento]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaNacimiento]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaRegistro]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="FechaRegistro"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaRegistro]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCliente]"
+                      dataType="i4"
+                      name="IdCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2"
+                      name="FechaCarga"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEjecucion]"
+                      dataType="i4"
+                      name="IdEjecucion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Identificacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Identificacion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Apellido]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Apellido" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="120"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaNacimiento]"
+                      dataType="dbDate"
+                      name="FechaNacimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      name="FechaRegistro"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Cliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCliente]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCliente]"
+                      name="IdCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Identificacion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Identificacion]"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Identificacion]"
+                      name="Identificacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="60"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Apellido]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Apellido]"
+                      length="60"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Apellido]"
+                      name="Apellido"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      length="120"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Correo]"
+                      name="Correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaNacimiento]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaNacimiento]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaNacimiento]"
+                      name="FechaNacimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaRegistro]"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaRegistro]"
+                      name="FechaRegistro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCliente]"
+                      dataType="i4"
+                      name="IdCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Identificacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Identificacion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Apellido]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Apellido" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="120"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaNacimiento]"
+                      dataType="dbDate"
+                      name="FechaNacimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      name="FechaRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Estado" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCliente]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCliente]"
+                      name="IdCliente" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Identificacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Identificacion]"
+                      name="Identificacion" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Apellido]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Apellido]"
+                      name="Apellido" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="120"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaNacimiento]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaNacimiento]"
+                      name="FechaNacimiento" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaRegistro]"
+                      name="FechaRegistro" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Cargar Stg_Cliente.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Cargar Stg_Cliente\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Cargar Stg_Cliente\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar Stg_Cuenta"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E0CE5450-43D1-4219-B425-A1F0BE40B72C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar Stg_Cuenta"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_Cuenta]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuenta]"
+                      cachedDataType="i8"
+                      cachedName="IdCuenta"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NumeroCuenta]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="24"
+                      cachedName="NumeroCuenta"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NumeroCuenta]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroCuenta]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCliente]"
+                      cachedDataType="i4"
+                      cachedName="IdCliente"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCliente]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCliente]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoSucursal"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoSucursal]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoSucursal]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdMoneda]"
+                      cachedDataType="i4"
+                      cachedName="IdMoneda"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TipoCuenta]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoCuenta"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoCuenta]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[TipoCuenta]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaApertura]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaApertura"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaApertura]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaApertura]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      dataType="i8"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NumeroCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="24"
+                      name="NumeroCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCliente]"
+                      dataType="i4"
+                      name="IdCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaApertura]"
+                      dataType="dbDate"
+                      name="FechaApertura" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2"
+                      name="FechaCarga"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEjecucion]"
+                      dataType="i4"
+                      name="IdEjecucion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Cuenta]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      name="IdCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeroCuenta]"
+                      length="24"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroCuenta]"
+                      name="NumeroCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCliente]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCliente]"
+                      name="IdCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoSucursal]"
+                      length="10"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoSucursal]"
+                      name="CodigoSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      name="IdMoneda"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[TipoCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TipoCuenta]"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[TipoCuenta]"
+                      name="TipoCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaApertura]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaApertura]"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaApertura]"
+                      name="FechaApertura"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      dataType="i8"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeroCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="24"
+                      name="NumeroCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCliente]"
+                      dataType="i4"
+                      name="IdCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TipoCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaApertura]"
+                      dataType="dbDate"
+                      name="FechaApertura" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Estado" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      name="IdCuenta" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeroCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="24"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeroCuenta]"
+                      name="NumeroCuenta" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCliente]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCliente]"
+                      name="IdCliente" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoSucursal]"
+                      name="CodigoSucursal" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      name="IdMoneda" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TipoCuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TipoCuenta]"
+                      name="TipoCuenta" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaApertura]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaApertura]"
+                      name="FechaApertura" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Cargar Stg_Cuenta.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Cargar Stg_Cuenta\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar Stg_Moned"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1A636DB8-1709-4EF3-8632-EBBD6C12487C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar Stg_Moned"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_Moneda]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdMoneda]"
+                      cachedDataType="i4"
+                      cachedName="IdMoneda"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoISO]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="CodigoISO"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoISO]"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoISO]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EsBase]"
+                      cachedDataType="bool"
+                      cachedName="EsBase"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EsBase]"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[EsBase]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoISO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="CodigoISO" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EsBase]"
+                      dataType="bool"
+                      name="EsBase" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2"
+                      name="FechaCarga"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEjecucion]"
+                      dataType="i4"
+                      name="IdEjecucion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Stg_Moned\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Moneda]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      name="IdMoneda"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoISO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoISO]"
+                      length="3"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoISO]"
+                      name="CodigoISO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="40"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[EsBase]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[EsBase]"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].Columns[EsBase]"
+                      name="EsBase"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoISO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="CodigoISO" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[EsBase]"
+                      dataType="bool"
+                      name="EsBase" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      name="IdMoneda" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoISO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoISO]"
+                      name="CodigoISO" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[EsBase]"
+                      dataType="bool"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[EsBase]"
+                      name="EsBase" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Cargar Stg_Moned.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Cargar Stg_Moned\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Cargar Stg_Moned\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar Stg_TipoTransaccion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{0569ADAF-CAC6-4664-9AFB-96A944E4E008}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar Stg_TipoTransaccion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_TipoTransaccion]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdTipoTransaccion]"
+                      cachedDataType="i4"
+                      cachedName="IdTipoTransaccion"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdTipoTransaccion]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Codigo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Codigo"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Codigo]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RequiereDestino]"
+                      cachedDataType="bool"
+                      cachedName="RequiereDestino"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RequiereDestino]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[RequiereDestino]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NaturalezaOrigen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="NaturalezaOrigen"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaOrigen]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NaturalezaDestino]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="NaturalezaDestino"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaDestino]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdTipoTransaccion]"
+                      dataType="i4"
+                      name="IdTipoTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RequiereDestino]"
+                      dataType="bool"
+                      name="RequiereDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaOrigen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="NaturalezaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaDestino]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="NaturalezaDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2"
+                      name="FechaCarga"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEjecucion]"
+                      dataType="i4"
+                      name="IdEjecucion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[TipoTransaccion]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdTipoTransaccion]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]"
+                      name="IdTipoTransaccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Codigo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Codigo]"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Codigo]"
+                      name="Codigo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="50"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[RequiereDestino]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RequiereDestino]"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[RequiereDestino]"
+                      name="RequiereDestino"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaOrigen]"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]"
+                      name="NaturalezaOrigen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaDestino]"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]"
+                      name="NaturalezaDestino"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdTipoTransaccion]"
+                      dataType="i4"
+                      name="IdTipoTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Codigo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RequiereDestino]"
+                      dataType="bool"
+                      name="RequiereDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaOrigen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="NaturalezaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaDestino]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="NaturalezaDestino" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdTipoTransaccion]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdTipoTransaccion]"
+                      name="IdTipoTransaccion" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Codigo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Codigo]"
+                      name="Codigo" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RequiereDestino]"
+                      dataType="bool"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RequiereDestino]"
+                      name="RequiereDestino" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NaturalezaOrigen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NaturalezaOrigen]"
+                      name="NaturalezaOrigen" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NaturalezaDestino]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NaturalezaDestino]"
+                      name="NaturalezaDestino" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Cargar Stg_TipoTransaccion.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Truncar Tablas Maestras Stage"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{5688A3E8-BE6E-4B5F-B5CD-9E286287E7F4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Truncar Tablas Maestras Stage"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A5A0B77B-1FA4-4D3F-A2F2-141ACC00A0DA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_Moneda;&#xA;TRUNCATE TABLE dbo.Stg_TipoTransaccion;&#xA;TRUNCATE TABLE dbo.Stg_Cliente;&#xA;TRUNCATE TABLE dbo.Stg_Cuenta;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{AE234F98-3241-4357-96F2-E76A4C174864}"
+      DTS:From="Package\SQL - Truncar Tablas Maestras Stage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT - Cargar Stg_Moned" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{39F15E04-1D89-4613-A308-D42D98207688}"
+      DTS:From="Package\DFT - Cargar Stg_Moned"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\DFT - Cargar Stg_TipoTransaccion" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{55525CDF-341A-4AC1-91A0-2DEB31BED62D}"
+      DTS:From="Package\DFT - Cargar Stg_TipoTransaccion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\DFT - Cargar Stg_Cliente" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{1EEEF9F6-064E-4F95-8042-CF39C2E8BD50}"
+      DTS:From="Package\DFT - Cargar Stg_Cliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\DFT - Cargar Stg_Cuenta" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="264,42"
+          Id="Package\SQL - Truncar Tablas Maestras Stage"
+          TopLeft="221,60" />
+        <NodeLayout
+          Size="203,42"
+          Id="Package\DFT - Cargar Stg_Moned"
+          TopLeft="260,183" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="353,102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.5,81"
+              Start="0,0"
+              End="8.5,73.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,36.5"
+                    Point2="0,40.5"
+                    Point3="4,40.5" />
+                  <mssgle:LineSegment
+                    End="4.5,40.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.5,40.5"
+                    Point2="8.5,40.5"
+                    Point3="8.5,44.5" />
+                  <mssgle:LineSegment
+                    End="8.5,73.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="250,42"
+          Id="Package\DFT - Cargar Stg_TipoTransaccion"
+          TopLeft="239,263" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="362.75,225">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="203,42"
+          Id="Package\DFT - Cargar Stg_Cliente"
+          TopLeft="272,342" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="364,305">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.5,37"
+              Start="0,0"
+              End="9.5,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.5"
+                    Point2="0,18.5"
+                    Point3="4,18.5" />
+                  <mssgle:LineSegment
+                    End="5.5,18.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.5,18.5"
+                    Point2="9.5,18.5"
+                    Point3="9.5,22.5" />
+                  <mssgle:LineSegment
+                    End="9.5,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204,42"
+          Id="Package\DFT - Cargar Stg_Cuenta"
+          TopLeft="278,419" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="376.75,384">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35"
+              Start="0,0"
+              End="0,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Cargar Stg_Moned">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT - Cargar Stg_Moned\OLE DB Source"
+          TopLeft="268,128" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT - Cargar Stg_Moned\OLE DB Destination"
+          TopLeft="264,217" />
+        <EdgeLayout
+          Id="Package\DFT - Cargar Stg_Moned.Paths[OLE DB Source Output]"
+          TopLeft="349.5,170">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47"
+              Start="0,0"
+              End="0,39.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_Moned\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_Moned\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Cargar Stg_TipoTransaccion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source"
+          TopLeft="261,79" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination"
+          TopLeft="254,189" />
+        <EdgeLayout
+          Id="Package\DFT - Cargar Stg_TipoTransaccion.Paths[OLE DB Source Output]"
+          TopLeft="341,121">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68"
+              Start="0,0"
+              End="0,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_TipoTransaccion\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Cargar Stg_Cliente">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT - Cargar Stg_Cliente\OLE DB Source"
+          TopLeft="309,110" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT - Cargar Stg_Cliente\OLE DB Destination"
+          TopLeft="296,195" />
+        <EdgeLayout
+          Id="Package\DFT - Cargar Stg_Cliente.Paths[OLE DB Source Output]"
+          TopLeft="386,152">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43"
+              Start="0,0"
+              End="0,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_Cliente\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_Cliente\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Cargar Stg_Cuenta">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT - Cargar Stg_Cuenta\OLE DB Source"
+          TopLeft="321,82" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination"
+          TopLeft="315,169" />
+        <EdgeLayout
+          Id="Package\DFT - Cargar Stg_Cuenta.Paths[OLE DB Source Output]"
+          TopLeft="401.5,124">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45"
+              Start="0,0"
+              End="0,37.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_Cuenta\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Stg_Cuenta\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
