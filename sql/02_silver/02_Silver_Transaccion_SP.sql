@@ -66,7 +66,120 @@ BEGIN
 
         SET @Extraidos = @@ROWCOUNT;
 
-        -- (En los siguientes commits aqui iran: Validaciones, Moneda y MERGE)
+        -- 3. Evaluar duplicados y reglas de negocio en un solo paso (#Evaluadas)
+        ;WITH Dedup AS (
+            SELECT
+                l.*,
+                ROW_NUMBER() OVER (
+                    PARTITION BY l.IdTransaccion
+                    ORDER BY l.IdIngesta ASC
+                ) AS NumFila
+            FROM #Lote l
+        )
+        SELECT
+            d.*,
+            CASE
+                WHEN d.IdTransaccion IS NULL OR d.IdTransaccion <= 0
+                    THEN 'GEN_LLAVE_NULA'
+                WHEN d.NumFila > 1
+                    THEN 'GEN_DUPLICADO'
+                WHEN d.FechaHoraTransaccion IS NULL
+                    THEN 'TRX_FECHA_INVALIDA'
+                WHEN CAST(d.FechaHoraTransaccion AS date) > CAST(SYSDATETIME() AS date)
+                    THEN 'TRX_FECHA_FUTURA'
+                WHEN d.Monto IS NULL OR d.Monto <= 0
+                    THEN 'TRX_MONTO_INVALIDO'
+                WHEN co.IdCuenta IS NULL
+                  OR (d.IdCuentaDestino IS NOT NULL AND cd.IdCuenta IS NULL)
+                    THEN 'TRX_CUENTA_NO_EXISTE'
+                WHEN tt.IdTipoTransaccion IS NULL
+                    THEN 'TRX_TIPO_NO_EXISTE'
+                WHEN m.IdMoneda IS NULL
+                    THEN 'TRX_MONEDA_NO_EXISTE'
+                WHEN tt.RequiereDestino = 1
+                 AND (d.IdCuentaDestino IS NULL OR d.IdCuentaDestino = d.IdCuentaOrigen)
+                    THEN 'TRX_TRANSF_INCOMPLETA'
+                ELSE NULL
+            END AS CodigoRegla,
+            CASE
+                WHEN d.IdTransaccion IS NULL OR d.IdTransaccion <= 0
+                    THEN N'IdTransaccion nulo o menor/igual a cero'
+                WHEN d.NumFila > 1
+                    THEN N'IdTransaccion duplicado dentro del lote'
+                WHEN d.FechaHoraTransaccion IS NULL
+                    THEN N'FechaTransaccion no convertible a fecha valida'
+                WHEN CAST(d.FechaHoraTransaccion AS date) > CAST(SYSDATETIME() AS date)
+                    THEN N'FechaTransaccion posterior a la fecha actual'
+                WHEN d.Monto IS NULL OR d.Monto <= 0
+                    THEN N'Monto nulo, cero o negativo'
+                WHEN co.IdCuenta IS NULL
+                  OR (d.IdCuentaDestino IS NOT NULL AND cd.IdCuenta IS NULL)
+                    THEN N'Cuenta origen o destino no existe en silver.Cuenta'
+                WHEN tt.IdTipoTransaccion IS NULL
+                    THEN N'IdTipoTransaccion no existe en silver.TipoTransaccion'
+                WHEN m.IdMoneda IS NULL
+                    THEN N'IdMoneda no existe en silver.Moneda'
+                WHEN tt.RequiereDestino = 1
+                 AND (d.IdCuentaDestino IS NULL OR d.IdCuentaDestino = d.IdCuentaOrigen)
+                    THEN N'Transferencia sin cuenta destino o con misma cuenta origen y destino'
+                ELSE NULL
+            END AS MotivoError,
+            m.CodigoISO,
+            m.EsBase
+        INTO #Evaluadas
+        FROM Dedup d
+        LEFT JOIN silver.Cuenta          co ON co.IdCuenta          = d.IdCuentaOrigen
+        LEFT JOIN silver.Cuenta          cd ON cd.IdCuenta          = d.IdCuentaDestino
+        LEFT JOIN silver.TipoTransaccion tt ON tt.IdTipoTransaccion = d.IdTipoTransaccion
+        LEFT JOIN silver.Moneda          m  ON m.IdMoneda           = d.IdMoneda;
+
+        -- 4. Enviar rechazos a ctl.Errores sin duplicar
+        INSERT INTO ctl.Errores
+            (IdEjecucion, Capa, Proceso, TablaOrigen, LlaveRegistro, CodigoRegla, Motivo, DatoOriginal)
+        SELECT
+            @IdEjecucion,
+            'silver',
+            'silver.usp_Cargar_Transaccion',
+            'bronze.Transaccion',
+            COALESCE(CAST(e.IdTransaccion AS varchar(100)), CONCAT('ING-', e.IdIngesta)),
+            e.CodigoRegla,
+            e.MotivoError,
+            e.DatoOriginalJson
+        FROM #Evaluadas e
+        WHERE e.CodigoRegla IS NOT NULL
+          AND NOT EXISTS (
+              SELECT 1
+              FROM ctl.Errores err
+              WHERE err.Capa          = 'silver'
+                AND err.TablaOrigen   = 'bronze.Transaccion'
+                AND ISNULL(err.LlaveRegistro, '') = COALESCE(CAST(e.IdTransaccion AS varchar(100)), CONCAT('ING-', e.IdIngesta))
+                AND err.CodigoRegla   = e.CodigoRegla
+          );
+
+        -- 5. Conservar solo las filas validas para conversion de moneda y carga
+        SELECT
+            e.IdIngesta,
+            e.IdRegistroOrigen,
+            e.IdTransaccion,
+            e.IdCuentaOrigen,
+            e.IdCuentaDestino,
+            e.CodigoSucursal,
+            e.IdTipoTransaccion,
+            e.IdMoneda,
+            e.CodigoISO,
+            e.EsBase,
+            CAST(e.FechaHoraTransaccion AS date) AS FechaTransaccion,
+            e.FechaHoraTransaccion,
+            e.FechaRegistro,
+            e.Monto,
+            e.Descripcion,
+            e.NumeroReferencia,
+            e.Estado
+        INTO #Validas
+        FROM #Evaluadas e
+        WHERE e.CodigoRegla IS NULL;
+
+        -- (En los siguientes commits aqui iran: Moneda CRC y MERGE a silver.Transaccion)
 
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion  = @IdEjecucion,
