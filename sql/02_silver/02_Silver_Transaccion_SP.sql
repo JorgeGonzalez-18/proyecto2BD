@@ -178,8 +178,55 @@ BEGIN
         INTO #Validas
         FROM #Evaluadas e
         WHERE e.CodigoRegla IS NULL;
+        -- 6. Calcular TipoCambioCRC y MontoCRC usando silver.TipoCambio
+        SELECT
+            v.*,
+            CASE
+                WHEN v.EsBase = 1 THEN CAST(1.0000 AS decimal(18,4))
+                ELSE tc.TipoCambioCRC
+            END AS TipoCambioCRC,
+            CASE
+                WHEN v.EsBase = 1 THEN v.Monto
+                WHEN tc.TipoCambioCRC IS NOT NULL
+                    THEN CAST(ROUND(v.Monto * tc.TipoCambioCRC, 2) AS decimal(18,2))
+                ELSE NULL
+            END AS MontoCRC
+        INTO #ConMonedaEval
+        FROM #Validas v
+        LEFT JOIN silver.TipoCambio tc
+               ON tc.CodigoMoneda = v.CodigoISO
+              AND tc.Fecha        = v.FechaTransaccion;
 
-        -- (En los siguientes commits aqui iran: Moneda CRC y MERGE a silver.Transaccion)
+        -- 7. Registrar en ctl.Errores las transacciones extranjeras sin tipo de cambio
+        INSERT INTO ctl.Errores
+            (IdEjecucion, Capa, Proceso, TablaOrigen, LlaveRegistro, CodigoRegla, Motivo, DatoOriginal)
+        SELECT
+            @IdEjecucion,
+            'silver',
+            'silver.usp_Cargar_Transaccion',
+            'bronze.Transaccion',
+            CAST(c.IdTransaccion AS varchar(100)),
+            'TRX_SIN_TIPO_CAMBIO',
+            CONCAT(N'No existe tipo de cambio para ', c.CodigoISO, N' en fecha ', CONVERT(varchar(10), c.FechaTransaccion, 120)),
+            (SELECT c.* FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
+        FROM #ConMonedaEval c
+        WHERE c.TipoCambioCRC IS NULL
+          AND NOT EXISTS (
+              SELECT 1
+              FROM ctl.Errores err
+              WHERE err.Capa          = 'silver'
+                AND err.TablaOrigen   = 'bronze.Transaccion'
+                AND err.LlaveRegistro = CAST(c.IdTransaccion AS varchar(100))
+                AND err.CodigoRegla   = 'TRX_SIN_TIPO_CAMBIO'
+          );
+
+        SELECT *
+        INTO #ConMoneda
+        FROM #ConMonedaEval
+        WHERE TipoCambioCRC IS NOT NULL
+          AND MontoCRC      IS NOT NULL;
+
+        -- (En el siguiente commit aqui va el MERGE a silver.Transaccion y watermark)
 
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion  = @IdEjecucion,
