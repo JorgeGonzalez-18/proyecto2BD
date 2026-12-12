@@ -139,7 +139,39 @@ BEGIN
         LEFT JOIN gold.DimTipoTransaccion dtt ON dtt.IdTipoTransaccion = m.IdTipoTransaccion
         LEFT JOIN gold.DimMoneda          dm  ON dm.IdMoneda          = m.IdMoneda;
 
-        -- (En el Commit 6 agregaremos validacion GLD_LLAVE_NO_RESUELTA a ctl.Errores)
+        -- 4.1 Registrar en ctl.Errores si alguna llave sustituta no se resolvio
+        INSERT INTO ctl.Errores
+            (IdEjecucion, Capa, Proceso, TablaOrigen, LlaveRegistro, CodigoRegla, Motivo, DatoOriginal)
+        SELECT
+            @IdEjecucion,
+            'gold',
+            'gold.usp_Cargar_FactTransacciones',
+            'silver.Transaccion',
+            CONCAT(g.IdTransaccion, '-', g.TipoMovimiento),
+            'GLD_LLAVE_NO_RESUELTA',
+            CASE
+                WHEN g.FechaKey IS NULL
+                    THEN N'FechaKey no encontrado en gold.DimFecha (movimiento omitido del hecho)'
+                ELSE N'Una o mas dimensiones cayeron en miembro -1 (No definido)'
+            END,
+            (SELECT g.* FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
+        FROM #ListosGold g
+        WHERE (
+                g.FechaKey IS NULL
+             OR g.CuentaKey = -1
+             OR g.ClienteKey = -1
+             OR g.SucursalKey = -1
+             OR g.TipoTransaccionKey = -1
+             OR g.MonedaKey = -1
+        )
+          AND NOT EXISTS (
+              SELECT 1
+              FROM ctl.Errores err
+              WHERE err.Capa          = 'gold'
+                AND err.TablaOrigen   = 'silver.Transaccion'
+                AND err.LlaveRegistro = CONCAT(g.IdTransaccion, '-', g.TipoMovimiento)
+                AND err.CodigoRegla   = 'GLD_LLAVE_NO_RESUELTA'
+          );
 
         -- 5. MERGE idempotente hacia gold.FactTransacciones
         DECLARE @Acciones TABLE (Accion varchar(10));
