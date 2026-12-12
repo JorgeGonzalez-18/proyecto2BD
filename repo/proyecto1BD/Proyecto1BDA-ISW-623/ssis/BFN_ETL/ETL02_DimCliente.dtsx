@@ -1,0 +1,1269 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 6:38:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ALEJANDRO"
+  DTS:CreatorName="ALEJANDRO\aleja"
+  DTS:DTSID="{7D50111E-1110-409D-8DD8-B9148B788CD7}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="ETL02_DimCliente"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{B5577D97-D4C9-4047-BDD3-4FC79518D065}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BFN_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A4BFA348-182A-4425-B9CE-B0798F19B112}"
+      DTS:ObjectName="BFN_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL02_DimCliente-{A4BFA348-182A-4425-B9CE-B0798F19B112}localhost.BFN_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BFN_Stage]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A519E53A-E9E1-4015-BD81-9BD537DC5068}"
+      DTS:ObjectName="BFN_Stage">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Stage;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL02_DimCliente-{A519E53A-E9E1-4015-BD81-9BD537DC5068}localhost.BFN_Stage;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{4A5094BC-20FA-492F-8867-3515F7C07327}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_ExtraidosCliente"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{3D02F011-383B-49BE-BF6F-2ADDAD642461}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_CargadosCliente"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{82406298-3C72-4A53-93F3-F2A3D9463708}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_RechazadosCliente"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{C2E38122-75D7-4433-A6C9-5E63488118DC}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_IdEjecucion"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{F41E66F2-5FF8-4DDC-958B-4CDACFBF536B}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_UltimoIdCliente"><DTS:VariableValue DTS:DataType="20">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{88DE5DD8-1E40-40BD-AC88-E51594A3C2A3}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_ExtraidosCliente]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalExtraidos"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{3BC8602E-AF7E-429D-AA91-6912C56E9624}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_CargadosCliente]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalCargados"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{5EDA93C7-D651-42A0-A19F-1D6ED22E1238}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_RechazadosCliente]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalRechazados"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Inicio Auditoria"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Registra inicio de ejecucion en Ctl_AuditoriaETL"
+      DTS:DTSID="{55C9A2BA-5C8D-47CA-B6F6-001E8C38A5B4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Inicio Auditoria"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A519E53A-E9E1-4015-BD81-9BD537DC5068}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Inicio @NombrePaquete = 'ETL02_DimCliente', @IdEjecucion = ? OUTPUT;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Output" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Obtener Watermark Cliente"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Obtiene UltimoIdProcesado de Cliente en Ctl_ControlIncremental"
+      DTS:DTSID="{15F00F00-8938-4C20-823D-BA86B15F182C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Obtener Watermark Cliente"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A519E53A-E9E1-4015-BD81-9BD537DC5068}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Incremental_Obtener @Entidad = 'Cliente', @UltimoIdProcesado = ? OUTPUT;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_UltimoIdCliente" SQLTask:ParameterDirection="Output" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Validar y Cargar DimCliente"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Valida reglas de negocio KYC, filtra inconsistencias y carga DimCliente"
+      DTS:DTSID="{AA250D3F-7E7A-47E3-8F9D-E44C840B9868}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Validar y Cargar DimCliente"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - Stg_Cliente"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset"></property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    IdCliente,
+    Identificacion,
+    Nombre,
+    Apellido,
+    Correo,
+    Telefono,
+    FechaNacimiento,
+    FechaRegistro,
+    Estado
+FROM dbo.Stg_Cliente
+WHERE IdCliente &gt; ?</property>
+                <property dataType="System.String" name="SqlCommandVariable"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" name="ParameterMapping">&quot;Parameter0:Input&quot;,{F41E66F2-5FF8-4DDC-958B-4CDACFBF536B};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[IdCliente]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]"
+                      name="IdCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]"
+                      codePage="1252" dataType="str" length="20"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Identificacion]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]"
+                      name="Identificacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="60"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]"
+                      codePage="1252" dataType="str" length="60"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Apellido]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]"
+                      name="Apellido"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]"
+                      codePage="1252" dataType="str" length="120"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]"
+                      name="Correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252" dataType="str" length="20"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[FechaNacimiento]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]"
+                      name="FechaNacimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaRegistro]"
+                      dataType="dbTimeStamp2" scale="7"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[FechaRegistro]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaRegistro]"
+                      name="FechaRegistro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252" dataType="str" length="1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[IdCliente]"
+                      dataType="i4"
+                      name="IdCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Identificacion]"
+                      codePage="1252" dataType="str" length="20"
+                      name="Identificacion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252" dataType="str" length="60"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Apellido]"
+                      codePage="1252" dataType="str" length="60"
+                      name="Apellido" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      codePage="1252" dataType="str" length="120"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252" dataType="str" length="20"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[FechaNacimiento]"
+                      dataType="dbDate"
+                      name="FechaNacimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[FechaRegistro]"
+                      dataType="dbTimeStamp2" scale="7"
+                      name="FechaRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252" dataType="str" length="1"
+                      name="Estado" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[IdCliente]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[IdCliente]"
+                      name="IdCliente" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Identificacion]"
+                      codePage="1252" dataType="str" length="20"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Identificacion]"
+                      name="Identificacion" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="60"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Apellido]"
+                      codePage="1252" dataType="str" length="60"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Apellido]"
+                      name="Apellido" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      codePage="1252" dataType="str" length="120"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252" dataType="str" length="20"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[FechaNacimiento]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[FechaNacimiento]"
+                      name="FechaNacimiento" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[FechaRegistro]"
+                      dataType="dbTimeStamp2" scale="7"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[FechaRegistro]"
+                      name="FechaRegistro" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252" dataType="str" length="1"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Extraidos"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Clientes Extraidos">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_ExtraidosCliente</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Extraidos.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Extraidos.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Extraidos.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Limpiar y Evaluar Reglas Cliente"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[IdCliente]"
+                      cachedDataType="i4" cachedName="IdCliente"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[Identificacion]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="Identificacion"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[Nombre]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="Nombre"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[Apellido]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="Apellido"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[Correo]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="120" cachedName="Correo"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[Telefono]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="Telefono"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[FechaNacimiento]"
+                      cachedDataType="dbDate" cachedName="FechaNacimiento"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input].Columns[Estado]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="Estado"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[IdentificacionLimpia]"
+                      codePage="1252" dataType="str" length="20"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[IdentificacionLimpia]"
+                      name="IdentificacionLimpia"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,20,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]}) ? NULL(DT_WSTR,20) : [UPPER]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]})))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)(ISNULL(Identificacion) ? NULL(DT_WSTR,20) : UPPER(TRIM(Identificacion)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[NombreLimpio]"
+                      codePage="1252" dataType="str" length="60"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[NombreLimpio]"
+                      name="NombreLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,60,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]}) ? &quot;&quot; : [TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,60,1252)(ISNULL(Nombre) ? &quot;&quot; : TRIM(Nombre))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[ApellidoLimpio]"
+                      codePage="1252" dataType="str" length="60"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[ApellidoLimpio]"
+                      name="ApellidoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,60,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]}) ? NULL(DT_WSTR,60) : [TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,60,1252)(ISNULL(Apellido) ? NULL(DT_WSTR,60) : TRIM(Apellido))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[CorreoLimpio]"
+                      codePage="1252" dataType="str" length="120"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[CorreoLimpio]"
+                      name="CorreoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,120,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]})) == 0 ? NULL(DT_WSTR,120) : [LOWER]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]})))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,120,1252)(ISNULL(Correo) || LEN(TRIM(Correo)) == 0 ? NULL(DT_WSTR,120) : LOWER(TRIM(Correo)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[TelefonoLimpio]"
+                      codePage="1252" dataType="str" length="20"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[TelefonoLimpio]"
+                      name="TelefonoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,20,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]})) == 0 ? NULL(DT_WSTR,20) : [TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)(ISNULL(Telefono) || LEN(TRIM(Telefono)) == 0 ? NULL(DT_WSTR,20) : TRIM(Telefono))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[EstadoLimpio]"
+                      codePage="1252" dataType="str" length="1"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[EstadoLimpio]"
+                      name="EstadoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,1,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]}) ? &quot;&quot; : [UPPER]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]})))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,1,1252)(ISNULL(Estado) ? &quot;&quot; : UPPER(TRIM(Estado)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[MotivoRechazo]"
+                      codePage="1252" dataType="str" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[MotivoRechazo]"
+                      name="MotivoRechazo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,500,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]}) || #{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]} &lt;= 0 ? &quot;IdCliente nulo o menor o igual a cero&quot; : ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]})) == 0 ? &quot;Identificacion obligatoria nula o vacia&quot; : ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]})) == 0 ? &quot;Nombre obligatorio del cliente nulo o vacio&quot; : ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]})) == 0 ? &quot;Apellido obligatorio del cliente nulo o vacio&quot; : ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]}) || [YEAR](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]}) &lt; 1900 || #{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]} &gt; (DT_DBDATE)[GETDATE]() ? &quot;FechaNacimiento nula o fuera de rango valido&quot; : (([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]})) == 0) &amp;&amp; ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Telefono]})) == 0) ? &quot;Cliente sin medio de contacto (Correo y Telefono nulos)&quot; : (!([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]}) || [LEN]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]})) == 0) &amp;&amp; [FINDSTRING](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]}, &quot;@&quot;, 1) == 0 ? &quot;Formato de correo electronico invalido (sin @)&quot; : ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]}) || ([UPPER]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]})) != &quot;A&quot; &amp;&amp; [UPPER]([TRIM](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Estado]})) != &quot;I&quot;) ? &quot;Estado de cliente invalido (debe ser A o I)&quot; : &quot;&quot;))))))))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,500,1252)(ISNULL(IdCliente) || IdCliente &lt;= 0 ? &quot;IdCliente nulo o menor o igual a cero&quot; : (ISNULL(Identificacion) || LEN(TRIM(Identificacion)) == 0 ? &quot;Identificacion obligatoria nula o vacia&quot; : (ISNULL(Nombre) || LEN(TRIM(Nombre)) == 0 ? &quot;Nombre obligatorio del cliente nulo o vacio&quot; : (ISNULL(Apellido) || LEN(TRIM(Apellido)) == 0 ? &quot;Apellido obligatorio del cliente nulo o vacio&quot; : (ISNULL(FechaNacimiento) || YEAR(FechaNacimiento) &lt; 1900 || FechaNacimiento &gt; (DT_DBDATE)GETDATE() ? &quot;FechaNacimiento nula o fuera de rango valido&quot; : ((ISNULL(Correo) || LEN(TRIM(Correo)) == 0) &amp;&amp; (ISNULL(Telefono) || LEN(TRIM(Telefono)) == 0) ? &quot;Cliente sin medio de contacto (Correo y Telefono nulos)&quot; : (!(ISNULL(Correo) || LEN(TRIM(Correo)) == 0) &amp;&amp; FINDSTRING(Correo, &quot;@&quot;, 1) == 0 ? &quot;Formato de correo electronico invalido (sin @)&quot; : (ISNULL(Estado) || (UPPER(TRIM(Estado)) != &quot;A&quot; &amp;&amp; UPPER(TRIM(Estado)) != &quot;I&quot;) ? &quot;Estado de cliente invalido (debe ser A o I)&quot; : &quot;&quot;))))))))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="CS - Validar Reglas de Negocio Cliente"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Inputs[Conditional Split Input]" name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Inputs[Conditional Split Input].Columns[MotivoRechazo]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="MotivoRechazo"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[MotivoRechazo]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Rechazados]" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="Rechazados" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property containsID="true" dataType="System.String" name="Expression">[LEN](#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[MotivoRechazo]}) &gt; 0</property>
+                    <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">LEN(MotivoRechazo) &gt; 0</property>
+                    <property dataType="System.Int32" name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Validos]" exclusionGroup="1" name="Validos" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property dataType="System.Boolean" name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Conditional Split Error Output]" exclusionGroup="1" isErrorOut="true" name="Conditional Split Error Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Conditional Split Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Conditional Split Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Rechazados"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Clientes Rechazados">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_RechazadosCliente</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Rechazados.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Rechazados.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Rechazados.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              name="SRT - Deduplicar IdCliente"
+              version="1">
+              <properties>
+                <property dataType="System.Boolean" name="EliminateDuplicates">true</property>
+                <property dataType="System.Int32" name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input]" name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[IdCliente]"
+                      cachedDataType="i4" cachedName="IdCliente"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[IdentificacionLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="IdentificacionLimpia"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[IdentificacionLimpia]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[NombreLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[ApellidoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="ApellidoLimpio"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[ApellidoLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[CorreoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="120" cachedName="CorreoLimpio"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[CorreoLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[TelefonoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="TelefonoLimpio"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[TelefonoLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[FechaNacimiento]"
+                      cachedDataType="dbDate" cachedName="FechaNacimiento"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[FechaRegistro]"
+                      cachedDataType="dbTimeStamp2" cachedName="FechaRegistro"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaRegistro]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input].Columns[EstadoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="EstadoLimpio"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[EstadoLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output]" isSorted="true" name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdCliente]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdCliente]"
+                      name="IdCliente" sortKeyPosition="1">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdentificacionLimpia]"
+                      codePage="1252" dataType="str" length="20"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdentificacionLimpia]"
+                      name="IdentificacionLimpia">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[IdentificacionLimpia]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[NombreLimpio]"
+                      codePage="1252" dataType="str" length="60"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[NombreLimpio]"
+                      name="NombreLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[NombreLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[ApellidoLimpio]"
+                      codePage="1252" dataType="str" length="60"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[ApellidoLimpio]"
+                      name="ApellidoLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[ApellidoLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[CorreoLimpio]"
+                      codePage="1252" dataType="str" length="120"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[CorreoLimpio]"
+                      name="CorreoLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[CorreoLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[TelefonoLimpio]"
+                      codePage="1252" dataType="str" length="20"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[TelefonoLimpio]"
+                      name="TelefonoLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[TelefonoLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[FechaNacimiento]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[FechaNacimiento]"
+                      name="FechaNacimiento">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaNacimiento]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[FechaRegistro]"
+                      dataType="dbTimeStamp2" scale="7"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[FechaRegistro]"
+                      name="FechaRegistro">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[FechaRegistro]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[EstadoLimpio]"
+                      codePage="1252" dataType="str" length="1"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[EstadoLimpio]"
+                      name="EstadoLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[EstadoLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              name="LKP - Existe en DimCliente"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ClienteKey, IdCliente FROM dbo.DimCliente</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommandParam" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ClienteKey, IdCliente FROM dbo.DimCliente) [refTable]
+where [refTable].[IdCliente] = ?</property>
+                <property dataType="System.Int32" name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+                <property dataType="System.Int32" name="CacheType" typeConverter="CacheType">0</property>
+                <property dataType="System.Int32" name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
+                <property dataType="System.Int32" name="NoMatchCachePercentage">0</property>
+                <property dataType="System.Int32" name="MaxMemoryUsage">25</property>
+                <property dataType="System.Int64" name="MaxMemoryUsage64">25</property>
+                <property dataType="System.String" name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name=&quot;ClienteKey&quot; dataType=&quot;DT_I4&quot; length=&quot;0&quot; precision=&quot;0&quot; scale=&quot;0&quot; codePage=&quot;0&quot;/&gt;&lt;referenceColumn name=&quot;IdCliente&quot; dataType=&quot;DT_I4&quot; length=&quot;0&quot; precision=&quot;0&quot; scale=&quot;0&quot; codePage=&quot;0&quot;/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property containsID="true" dataType="System.String" name="ParameterMap">#{Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdCliente]};</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Inputs[Lookup Input]" name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Inputs[Lookup Input].Columns[IdCliente]"
+                      cachedDataType="i4" cachedName="IdCliente"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdCliente]">
+                      <properties>
+                        <property dataType="System.String" name="JoinToReferenceColumn">IdCliente</property>
+                        <property dataType="System.Null" name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Inputs[Lookup Input]">
+                  
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Nuevos"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Clientes Nuevos">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_CargadosCliente</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Nuevos.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Nuevos.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Nuevos.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              name="DST - DimCliente"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[dbo].[DimCliente]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[IdCliente]"
+                      cachedDataType="i4" cachedName="IdCliente"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[IdCliente]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdCliente]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[IdentificacionLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="IdentificacionLimpia"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Identificacion]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[IdentificacionLimpia]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="NombreLimpio"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[NombreLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[ApellidoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="ApellidoLimpio"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Apellido]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[ApellidoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[CorreoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="120" cachedName="CorreoLimpio"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[CorreoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[TelefonoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="TelefonoLimpio"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[TelefonoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[FechaNacimiento]"
+                      cachedDataType="dbDate" cachedName="FechaNacimiento"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[FechaNacimiento]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[FechaNacimiento]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[FechaRegistro]"
+                      cachedDataType="dbTimeStamp2" cachedName="FechaRegistro"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[FechaRegistro]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].Columns[EstadoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="EstadoLimpio"
+                      externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output].Columns[EstadoLimpio]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[ClienteKey]"
+                      dataType="i4"
+                      name="ClienteKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[IdCliente]"
+                      dataType="i4"
+                      name="IdCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Identificacion]"
+                      codePage="1252" dataType="str" length="20"
+                      name="Identificacion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      codePage="1252" dataType="str" length="60"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Apellido]"
+                      codePage="1252" dataType="str" length="60"
+                      name="Apellido" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      codePage="1252" dataType="str" length="120"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      codePage="1252" dataType="str" length="20"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[FechaNacimiento]"
+                      dataType="dbDate"
+                      name="FechaNacimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      dataType="dbTimeStamp2" scale="7"
+                      name="FechaRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252" dataType="str" length="1"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2" scale="7"
+                      name="FechaCarga" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Metadatos Error Cliente"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input].Columns[IdCliente]"
+                      cachedDataType="i4" cachedName="IdCliente"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input].Columns[Identificacion]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="Identificacion"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input].Columns[Nombre]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="Nombre"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input].Columns[Apellido]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="60" cachedName="Apellido"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input].Columns[Correo]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="120" cachedName="Correo"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input].Columns[MotivoRechazo]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="MotivoRechazo"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[MotivoRechazo]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      name="ErrIdEjecucion"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">@[User::v_IdEjecucion]</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">@[User::v_IdEjecucion]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      name="ErrNombrePaquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;ETL02_DimCliente&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;ETL02_DimCliente&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      name="ErrTablaOrigen"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;dbo.Stg_Cliente&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;dbo.Stg_Cliente&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      name="ErrLlaveRegistro"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]}) ? &quot;NULL&quot; : (DT_WSTR,20)#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[IdCliente]})</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)(ISNULL(IdCliente) ? &quot;NULL&quot; : (DT_WSTR,20)IdCliente)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      codePage="1252" dataType="str" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      name="ErrMotivo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">#{Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output].Columns[MotivoRechazo]}</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">MotivoRechazo</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      dataType="wstr" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      name="ErrDatoOriginal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_WSTR,500)(&quot;Identificacion=&quot; + ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]}) ? &quot;NULL&quot; : (DT_WSTR,25)#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Identificacion]}) + &quot; | Nombre=&quot; + ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]}) ? &quot;NULL&quot; : (DT_WSTR,60)#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Nombre]}) + &quot; | Apellido=&quot; + ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]}) ? &quot;NULL&quot; : (DT_WSTR,60)#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Apellido]}) + &quot; | Correo=&quot; + ([ISNULL](#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]}) ? &quot;NULL&quot; : (DT_WSTR,120)#{Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output].Columns[Correo]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,500)(&quot;Identificacion=&quot; + (ISNULL(Identificacion) ? &quot;NULL&quot; : (DT_WSTR,25)Identificacion) + &quot; | Nombre=&quot; + (ISNULL(Nombre) ? &quot;NULL&quot; : (DT_WSTR,60)Nombre) + &quot; | Apellido=&quot; + (ISNULL(Apellido) ? &quot;NULL&quot; : (DT_WSTR,60)Apellido) + &quot; | Correo=&quot; + (ISNULL(Correo) ? &quot;NULL&quot; : (DT_WSTR,120)Correo))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Registra filas rechazadas en BFN_Stage.dbo.Ctl_Errores"
+              name="CMD - Registrar Error Cliente"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="2">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">EXEC dbo.usp_Error_Registrar
+    @IdEjecucion = ?,
+    @NombrePaquete = ?,
+    @TablaOrigen = ?,
+    @LlaveRegistro = ?,
+    @Motivo = ?,
+    @DatoOriginal = ?</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].Columns[ErrIdEjecucion]" cachedDataType="i4" cachedName="ErrIdEjecucion" externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrIdEjecucion]" />
+                    <inputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].Columns[ErrNombrePaquete]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrNombrePaquete" externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrNombrePaquete]" />
+                    <inputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].Columns[ErrTablaOrigen]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrTablaOrigen" externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrTablaOrigen]" />
+                    <inputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].Columns[ErrLlaveRegistro]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrLlaveRegistro" externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]" />
+                    <inputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].Columns[ErrMotivo]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ErrMotivo" externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrMotivo]" />
+                    <inputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].Columns[ErrDatoOriginal]" cachedDataType="wstr" cachedLength="500" cachedName="ErrDatoOriginal" externalMetadataColumnId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" lineageId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output].Columns[ErrDatoOriginal]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" dataType="i4" name="@IdEjecucion">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">81</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" codePage="1252" dataType="str" length="100" name="@NombrePaquete">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" codePage="1252" dataType="str" length="100" name="@TablaOrigen">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" codePage="1252" dataType="str" length="100" name="@LlaveRegistro">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" codePage="1252" dataType="str" length="500" name="@Motivo">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" dataType="wstr" length="500" name="@DatoOriginal">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Outputs[OLE DB Command Output]" exclusionGroup="1" name="OLE DB Command Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Outputs[OLE DB Command Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Command Error Output" synchronousInputId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[OLE DB Source Output]" endId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Extraidos.Inputs[Row Count Input 1]" name="OLE DB Source Output" startId="Package\DFT - Validar y Cargar DimCliente\SRC - Stg_Cliente.Outputs[OLE DB Source Output]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Row Count Output 1]" endId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Extraidos.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Derived Column Output]" endId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Inputs[Conditional Split Input]" name="Derived Column Output" startId="Package\DFT - Validar y Cargar DimCliente\DC - Limpiar y Evaluar Reglas Cliente.Outputs[Derived Column Output]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Rechazados]" endId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Rechazados.Inputs[Row Count Input 1]" name="Rechazados" startId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Rechazados]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Validos]" endId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Inputs[Sort Input]" name="Validos" startId="Package\DFT - Validar y Cargar DimCliente\CS - Validar Reglas de Negocio Cliente.Outputs[Validos]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Sort Output]" endId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Inputs[Lookup Input]" name="Sort Output" startId="Package\DFT - Validar y Cargar DimCliente\SRT - Deduplicar IdCliente.Outputs[Sort Output]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Lookup No Match Output]" endId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Nuevos.Inputs[Row Count Input 1]" name="Lookup No Match Output" startId="Package\DFT - Validar y Cargar DimCliente\LKP - Existe en DimCliente.Outputs[Lookup No Match Output]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Row Count Output 11]" endId="Package\DFT - Validar y Cargar DimCliente\DST - DimCliente.Inputs[OLE DB Destination Input]" name="Row Count Output 1" startId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Nuevos.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Row Count Output ErrCli]" endId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Validar y Cargar DimCliente\RC - Contar Clientes Rechazados.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Validar y Cargar DimCliente.Paths[Derived Column Output ErrCli]" endId="Package\DFT - Validar y Cargar DimCliente\CMD - Registrar Error Cliente.Inputs[OLE DB Command Input]" name="Derived Column Output" startId="Package\DFT - Validar y Cargar DimCliente\DC - Metadatos Error Cliente.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Actualizar Watermark Cliente"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Actualiza UltimoIdProcesado de Cliente en Ctl_ControlIncremental"
+      DTS:DTSID="{0845AFD1-B5F0-4BE3-87E7-0E8EAB1448B6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Actualizar Watermark Cliente"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A519E53A-E9E1-4015-BD81-9BD537DC5068}"
+          SQLTask:SqlStatementSource="DECLARE @MaxCli bigint; SELECT @MaxCli = ISNULL(MAX(IdCliente), 0) FROM dbo.Stg_Cliente; EXEC dbo.usp_Incremental_Actualizar @Entidad = 'Cliente', @UltimoIdProcesado = @MaxCli;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Fin Auditoria Exito"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Actualiza metricas y cierra ejecucion exitosa en Ctl_AuditoriaETL"
+      DTS:DTSID="{805B67A0-7E1B-4158-A7B6-339AF4A05F4F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Fin Auditoria Exito"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A519E53A-E9E1-4015-BD81-9BD537DC5068}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Fin @IdEjecucion = ?, @Extraidos = ?, @Cargados = ?, @Rechazados = ?, @Estado = 'Exitoso', @Mensaje = 'Validacion y carga de DimCliente completada con exito';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::v_TotalExtraidos" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="2" SQLTask:DtsVariableName="User::v_TotalCargados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="3" SQLTask:DtsVariableName="User::v_TotalRechazados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{808464C5-FD61-47B6-8B66-486DDDBDA866}" DTS:From="Package\SQL - Inicio Auditoria" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\SQL - Obtener Watermark Cliente" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{2E51FA8E-C807-4CED-BFEB-1F49882DE9BD}" DTS:From="Package\SQL - Obtener Watermark Cliente" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\DFT - Validar y Cargar DimCliente" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{9AC1E875-1FBD-4966-B3E2-354242F39BCE}" DTS:From="Package\DFT - Validar y Cargar DimCliente" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\SQL - Actualizar Watermark Cliente" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{BABBEF32-22A8-40C7-903A-D591779934A7}" DTS:From="Package\SQL - Actualizar Watermark Cliente" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\SQL - Fin Auditoria Exito" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{D9EB4C4D-7D34-4447-9ACF-5822F1D53AB1}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{6BA4094A-8F81-4025-AD7B-98FECF0AA2AD}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+          <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Fin Auditoria Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Registra estado Error en Ctl_AuditoriaETL ante fallo del paquete"
+          DTS:DTSID="{C2B393B6-237A-4261-80A0-BA929123B147}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Fin Auditoria Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{A519E53A-E9E1-4015-BD81-9BD537DC5068}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Fin @IdEjecucion = ?, @Extraidos = ?, @Cargados = ?, @Rechazados = ?, @Estado = 'Error', @Mensaje = 'Error durante la ejecucion de ETL02_DimCliente';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::v_TotalExtraidos" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="2" SQLTask:DtsVariableName="User::v_TotalCargados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="3" SQLTask:DtsVariableName="User::v_TotalRechazados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

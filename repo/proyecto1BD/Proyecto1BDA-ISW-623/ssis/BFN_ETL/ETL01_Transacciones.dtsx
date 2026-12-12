@@ -1,0 +1,1696 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 12:59:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DOUGLAS"
+  DTS:CreatorName="DOUGLAS\dougl"
+  DTS:DTSID="{3A2194D7-92D7-4AA8-9AD0-B78F67E65D1A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="5130"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{96C5E797-907E-48A2-BCA3-92E4044ACAF9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{EE233228-B4E7-43D9-929F-9440BD50A86B}"
+      DTS:ObjectName="localhost.BFN_Operacional">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Operacional;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{EE233228-B4E7-43D9-929F-9440BD50A86B}localhost.BFN_Operacional;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BFN_Stage]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+      DTS:ObjectName="localhost.BFN_Stage">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Stage;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{57DA74C8-33EF-44B2-93A4-C8BD955844C6}localhost.BFN_Stage;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9142C4F8-A731-4C00-A1D4-2D67CA3B8988}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdEjecucion">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{116A8FBB-F234-4A0D-A75C-87D4812A2112}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RegistrosCargados">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AFF95FB2-6939-479F-B428-EA3C5342EFD3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="UltimoIdSaldo">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7BD2C7CF-8759-4700-B6FA-8663A8E6D52F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="UltimoIdTransaccion">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Extraer Saldos Iniciales Incremental"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{95ECC57B-43A0-4B6D-A816-3F6EB1649CE9}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Extraer Saldos Iniciales Incremental"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_SaldoInicialCuenta]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdSaldoInicial]"
+                      cachedDataType="i8"
+                      cachedName="IdSaldoInicial"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSaldoInicial]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSaldoInicial]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuenta]"
+                      cachedDataType="i8"
+                      cachedName="IdCuenta"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaSaldoInicial]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaSaldoInicial"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaSaldoInicial]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaSaldoInicial]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SaldoInicial]"
+                      cachedDataType="numeric"
+                      cachedName="SaldoInicial"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SaldoInicial]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[SaldoInicial]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdMoneda]"
+                      cachedDataType="i4"
+                      cachedName="IdMoneda"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSaldoInicial]"
+                      dataType="i8"
+                      name="IdSaldoInicial" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      dataType="i8"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaSaldoInicial]"
+                      dataType="dbDate"
+                      name="FechaSaldoInicial" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SaldoInicial]"
+                      dataType="numeric"
+                      name="SaldoInicial"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2"
+                      name="FechaCarga"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEjecucion]"
+                      dataType="i4"
+                      name="IdEjecucion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    IdSaldoInicial,
+    IdCuenta,
+    FechaSaldoInicial,
+    SaldoInicial,
+    IdMoneda
+FROM dbo.SaldoInicialCuenta
+WHERE IdSaldoInicial &gt; ?
+ORDER BY IdSaldoInicial ASC;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parámetro0:Input",{AFF95FB2-6939-479F-B428-EA3C5342EFD3};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSaldoInicial]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSaldoInicial]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSaldoInicial]"
+                      name="IdSaldoInicial"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      name="IdCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaSaldoInicial]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaSaldoInicial]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaSaldoInicial]"
+                      name="FechaSaldoInicial"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[SaldoInicial]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SaldoInicial]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[SaldoInicial]"
+                      name="SaldoInicial"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      name="IdMoneda"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSaldoInicial]"
+                      dataType="i8"
+                      name="IdSaldoInicial" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      dataType="i8"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaSaldoInicial]"
+                      dataType="dbDate"
+                      name="FechaSaldoInicial" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SaldoInicial]"
+                      dataType="numeric"
+                      name="SaldoInicial"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSaldoInicial]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSaldoInicial]"
+                      name="IdSaldoInicial" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      name="IdCuenta" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaSaldoInicial]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaSaldoInicial]"
+                      name="FechaSaldoInicial" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SaldoInicial]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SaldoInicial]"
+                      name="SaldoInicial"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      name="IdMoneda" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Extraer Saldos Iniciales Incremental.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Extraer Transacciones Incremental"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{DA6BF8FC-C579-4967-B0DF-200E05A2DD05}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Extraer Transacciones Incremental"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_Transaccion]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Stage]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdRegistroOrigen]"
+                      cachedDataType="i8"
+                      cachedName="IdRegistroOrigen"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdRegistroOrigen]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdRegistroOrigen]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdTransaccion]"
+                      cachedDataType="i8"
+                      cachedName="IdTransaccion"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdTransaccion]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTransaccion]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuentaOrigen]"
+                      cachedDataType="i8"
+                      cachedName="IdCuentaOrigen"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuentaOrigen]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaOrigen]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuentaDestino]"
+                      cachedDataType="i8"
+                      cachedName="IdCuentaDestino"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuentaDestino]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaDestino]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="CodigoSucursal"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoSucursal]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoSucursal]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdTipoTransaccion]"
+                      cachedDataType="i4"
+                      cachedName="IdTipoTransaccion"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdTipoTransaccion]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdMoneda]"
+                      cachedDataType="i4"
+                      cachedName="IdMoneda"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaTransaccion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="FechaTransaccion"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaTransaccion]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaTransaccion]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaRegistro]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="FechaRegistro"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaRegistro]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Monto]"
+                      cachedDataType="numeric"
+                      cachedName="Monto"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Monto]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Descripcion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Descripcion"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Descripcion]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Descripcion]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NumeroReferencia]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="NumeroReferencia"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NumeroReferencia]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroReferencia]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdRegistroOrigen]"
+                      dataType="i8"
+                      name="IdRegistroOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdTransaccion]"
+                      dataType="i8"
+                      name="IdTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuentaOrigen]"
+                      dataType="i8"
+                      name="IdCuentaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuentaDestino]"
+                      dataType="i8"
+                      name="IdCuentaDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdTipoTransaccion]"
+                      dataType="i4"
+                      name="IdTipoTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaTransaccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="FechaTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      name="FechaRegistro"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="Descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NumeroReferencia]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="NumeroReferencia" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2"
+                      name="FechaCarga"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEjecucion]"
+                      dataType="i4"
+                      name="IdEjecucion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    IdTransaccion AS IdRegistroOrigen,
+    IdTransaccion,
+    IdCuentaOrigen,
+    IdCuentaDestino,
+    CodigoSucursal,
+    IdTipoTransaccion,
+    IdMoneda,
+    FechaTransaccion,
+    FechaRegistro,
+    Monto,
+    Descripcion,
+    NumeroReferencia,
+    Estado
+FROM dbo.Transaccion
+WHERE IdTransaccion &gt; ?
+ORDER BY IdTransaccion ASC;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parámetro0:Input",{7BD2C7CF-8759-4700-B6FA-8663A8E6D52F};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BFN_Operacional]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdRegistroOrigen]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdRegistroOrigen]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdRegistroOrigen]"
+                      name="IdRegistroOrigen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTransaccion]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdTransaccion]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTransaccion]"
+                      name="IdTransaccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaOrigen]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuentaOrigen]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaOrigen]"
+                      name="IdCuentaOrigen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaDestino]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuentaDestino]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaDestino]"
+                      name="IdCuentaDestino"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoSucursal]"
+                      length="10"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoSucursal]"
+                      name="CodigoSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdTipoTransaccion]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]"
+                      name="IdTipoTransaccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      name="IdMoneda"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaTransaccion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaTransaccion]"
+                      length="30"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaTransaccion]"
+                      name="FechaTransaccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaRegistro]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaRegistro]"
+                      name="FechaRegistro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Monto]"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]"
+                      name="Monto"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Descripcion]"
+                      length="200"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Descripcion]"
+                      name="Descripcion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroReferencia]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeroReferencia]"
+                      length="40"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeroReferencia]"
+                      name="NumeroReferencia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="1"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdRegistroOrigen]"
+                      dataType="i8"
+                      name="IdRegistroOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdTransaccion]"
+                      dataType="i8"
+                      name="IdTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuentaOrigen]"
+                      dataType="i8"
+                      name="IdCuentaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuentaDestino]"
+                      dataType="i8"
+                      name="IdCuentaDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="CodigoSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdTipoTransaccion]"
+                      dataType="i4"
+                      name="IdTipoTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaTransaccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="FechaTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      name="FechaRegistro" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="Descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeroReferencia]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="NumeroReferencia" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Estado" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdRegistroOrigen]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdRegistroOrigen]"
+                      name="IdRegistroOrigen" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdTransaccion]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdTransaccion]"
+                      name="IdTransaccion" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuentaOrigen]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuentaOrigen]"
+                      name="IdCuentaOrigen" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuentaDestino]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuentaDestino]"
+                      name="IdCuentaDestino" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoSucursal]"
+                      name="CodigoSucursal" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdTipoTransaccion]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdTipoTransaccion]"
+                      name="IdTipoTransaccion" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      name="IdMoneda" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaTransaccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaTransaccion]"
+                      name="FechaTransaccion" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaRegistro]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaRegistro]"
+                      name="FechaRegistro" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Monto]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Monto]"
+                      name="Monto"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Descripcion]"
+                      name="Descripcion" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeroReferencia]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeroReferencia]"
+                      name="NumeroReferencia" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Extraer Transacciones Incremental.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Extraer Transacciones Incremental\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Actualizar Watermark Saldo"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{DD2077E0-226C-42ED-BD87-7E92A1143894}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Actualizar Watermark Saldo"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+          SQLTask:SqlStatementSource="DECLARE @MaxId bigint;&#xA;SELECT @MaxId = MAX(IdSaldoInicial) FROM dbo.Stg_SaldoInicialCuenta;&#xA;IF @MaxId IS NOT NULL&#xA;    EXEC dbo.usp_Incremental_Actualizar @Entidad = 'SaldoInicialCuenta', @UltimoIdProcesado = @MaxId;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Actualizar Watermark Transaccion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{55F4A96A-792D-427D-8F86-B871DC0AAAE1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Actualizar Watermark Transaccion"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+          SQLTask:SqlStatementSource="DECLARE @MaxId bigint;&#xA;SELECT @MaxId = MAX(IdTransaccion) FROM dbo.Stg_Transaccion;&#xA;IF @MaxId IS NOT NULL&#xA;    EXEC dbo.usp_Incremental_Actualizar @Entidad = 'Transaccion', @UltimoIdProcesado = @MaxId;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Finalizar Auditoria Exitoso"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{D8D0DD6C-93A9-45CF-BD0E-AC5A282337E4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Finalizar Auditoria Exitoso"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+          SQLTask:SqlStatementSource="DECLARE @Extraidos int;&#xA;SELECT @Extraidos = COUNT(1) FROM dbo.Stg_Transaccion;&#xA;&#xA;EXEC dbo.usp_Auditoria_Fin &#xA;    @IdEjecucion = ?, &#xA;    @Extraidos = @Extraidos, &#xA;    @Cargados = @Extraidos, &#xA;    @Rechazados = 0, &#xA;    @Estado = 'Exitoso', &#xA;    @Mensaje = 'Carga de transacciones y saldos completada con exito';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::IdEjecucion"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Iniciar Auditoria ETL01"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{13B6EA3B-20F7-428D-942C-E89B8FA0435C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Iniciar Auditoria ETL01"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Inicio &#xA;    @NombrePaquete = 'ETL01_Transacciones', &#xA;    @IdEjecucion = ? OUTPUT;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::IdEjecucion"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Obtener Watermark Saldo"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{5CFD4631-4551-40B8-8E26-D589F43A1775}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Obtener Watermark Saldo"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+          SQLTask:SqlStatementSource="SELECT ISNULL(UltimoIdProcesado, 0) AS UltimoId&#xA;FROM dbo.Ctl_ControlIncremental&#xA;WHERE Entidad = 'SaldoInicialCuenta';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::UltimoIdSaldo" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Obtener Watermark Transacciones"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{986EB2CA-E2F5-4C10-A493-4B17EE14176B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Obtener Watermark Transacciones"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+          SQLTask:SqlStatementSource="SELECT ISNULL(UltimoIdProcesado, 0) AS UltimoId&#xA;FROM dbo.Ctl_ControlIncremental&#xA;WHERE Entidad = 'Transaccion';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::UltimoIdTransaccion" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{3D77B885-5EDA-4E32-87F2-F4ABB823F915}"
+      DTS:From="Package\SQL - Obtener Watermark Transacciones"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT - Extraer Transacciones Incremental" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{9052AE4C-9718-4082-9D0B-7EBB2E5E8872}"
+      DTS:From="Package\DFT - Extraer Transacciones Incremental"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\SQL - Actualizar Watermark Transaccion" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{70CAB39F-8B40-4877-9158-A39C97CE9BB1}"
+      DTS:From="Package\SQL - Actualizar Watermark Transaccion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\SQL - Obtener Watermark Saldo" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{3327CF43-38F5-4C46-A497-D103EDE5BB87}"
+      DTS:From="Package\SQL - Obtener Watermark Saldo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\DFT - Extraer Saldos Iniciales Incremental" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{9CD08C1A-47C9-437A-B064-02A86532E168}"
+      DTS:From="Package\DFT - Extraer Saldos Iniciales Incremental"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 4"
+      DTS:To="Package\SQL - Actualizar Watermark Saldo" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{D2C0D7E9-1980-4CDB-8A81-6EA7D37750E4}"
+      DTS:From="Package\SQL - Iniciar Auditoria ETL01"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 5"
+      DTS:To="Package\SQL - Obtener Watermark Transacciones" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{58FEB78C-D9CE-427F-B65A-33819E36FCD3}"
+      DTS:From="Package\SQL - Actualizar Watermark Saldo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 6"
+      DTS:To="Package\SQL - Finalizar Auditoria Exitoso" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{39A74FD9-FC6F-463B-A76E-0D102442131F}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{1C266FAA-25EC-4CB8-B9A3-1B398AAF55D2}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Registrar Auditoria Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tarea Ejecutar SQL"
+          DTS:DTSID="{21AF97D7-56FA-41D3-AB1C-9664DAEE6B84}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Registrar Auditoria Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{57DA74C8-33EF-44B2-93A4-C8BD955844C6}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Fin &#xA;    @IdEjecucion = ?, &#xA;    @Extraidos = 0, &#xA;    @Cargados = 0, &#xA;    @Rechazados = 1, &#xA;    @Estado = 'Error', &#xA;    @Mensaje = 'Fallo en la ejecucion del paquete ETL01_Transacciones';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::IdEjecucion"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="280,42"
+          Id="Package\DFT - Extraer Transacciones Incremental"
+          TopLeft="244,176" />
+        <NodeLayout
+          Size="281,42"
+          Id="Package\SQL - Obtener Watermark Transacciones"
+          TopLeft="239,81" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="381.75,123">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53"
+              Start="0,0"
+              End="0,45.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="279,42"
+          Id="Package\SQL - Actualizar Watermark Transaccion"
+          TopLeft="246,257" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="384.75,218">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39"
+              Start="0,0"
+              End="0,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="238,42"
+          Id="Package\SQL - Obtener Watermark Saldo"
+          TopLeft="262,341" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="383.25,299">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42"
+              Start="0,0"
+              End="0,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="285,42"
+          Id="Package\DFT - Extraer Saldos Iniciales Incremental"
+          TopLeft="241,416" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="382.25,383">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33"
+              Start="0,0"
+              End="0,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="247,42"
+          Id="Package\SQL - Actualizar Watermark Saldo"
+          TopLeft="264,496" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 4]"
+          TopLeft="385.5,458">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="222,42"
+          Id="Package\SQL - Iniciar Auditoria ETL01"
+          TopLeft="261,0" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 5]"
+          TopLeft="375.75,42">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39"
+              Start="0,0"
+              End="0,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="238,42"
+          Id="Package\SQL - Finalizar Auditoria Exitoso"
+          TopLeft="261,565" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 6]"
+          TopLeft="383.75,538">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27"
+              Start="0,0"
+              End="0,19.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Extraer Transacciones Incremental">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT - Extraer Transacciones Incremental\OLE DB Source"
+          TopLeft="269,93" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination"
+          TopLeft="255,195" />
+        <EdgeLayout
+          Id="Package\DFT - Extraer Transacciones Incremental.Paths[OLE DB Source Output]"
+          TopLeft="345.5,135">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Extraer Transacciones Incremental\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Extraer Transacciones Incremental\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Extraer Saldos Iniciales Incremental">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source"
+          TopLeft="289,86" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination"
+          TopLeft="284,175" />
+        <EdgeLayout
+          Id="Package\DFT - Extraer Saldos Iniciales Incremental.Paths[OLE DB Source Output]"
+          TopLeft="370,128">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47"
+              Start="0,0"
+              End="0,39.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Extraer Saldos Iniciales Incremental\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="229,42"
+          Id="Package.EventHandlers[OnError]\SQL - Registrar Auditoria Error"
+          TopLeft="219,99" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

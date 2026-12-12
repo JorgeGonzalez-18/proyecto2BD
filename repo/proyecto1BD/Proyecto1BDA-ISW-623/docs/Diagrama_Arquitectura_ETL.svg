@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 920" width="1520" height="920" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1520" height="920" fill="url(#bgGrad)"/>
+
+  <!-- Top Header Banner -->
+  <rect x="24" y="20" width="1472" height="76" rx="12" fill="url(#headerGrad)" filter="url(#shadow)"/>
+  <text x="52" y="53" fill="#FFFFFF" font-size="22" font-weight="700">Arquitectura de la Solucion ETL de Tres Capas - Banco Financiero Nacional (BFN)</text>
+  <text x="52" y="77" fill="#BFDBFE" font-size="13">ISW-623 Bases de Datos Avanzadas | SQL Server + SQL Server Integration Services (SSIS) | Moneda Base: CRC</text>
+  <rect x="1250" y="38" width="222" height="38" rx="8" fill="#1D4ED8" stroke="#60A5FA" stroke-width="1"/>
+  <text x="1361" y="62" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">Carga Directa Prohibida</text>
+
+  <!-- ========================================================= -->
+  <!-- CAPA 1: ORIGENES DE DATOS                                 -->
+  <!-- ========================================================= -->
+  <rect x="24" y="116" width="250" height="560" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="24" y="116" width="250" height="46" rx="12" fill="#1D4ED8"/>
+  <rect x="24" y="146" width="250" height="16" fill="#1D4ED8"/>
+  <text x="149" y="140" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">CAPA 1: FUENTES DE DATOS</text>
+  <text x="149" y="155" text-anchor="middle" fill="#DBEAFE" font-size="11">Origenes Operacionales y Externos</text>
+
+  <!-- Source 1: BFN_Operacional -->
+  <rect x="42" y="180" width="214" height="236" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="42" y="180" width="214" height="32" rx="10" fill="#2563EB"/>
+  <rect x="42" y="200" width="214" height="12" fill="#2563EB"/>
+  <text x="149" y="201" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">SQL Server: BFN_Operacional</text>
+  <text x="56" y="232" fill="#1E3A8A" font-size="11.5" font-weight="600">Tablas Operacionales (OLE DB):</text>
+  <text x="62" y="254" fill="#334155" font-size="11.5">• Clientes</text>
+  <text x="62" y="274" fill="#334155" font-size="11.5">• Cuentas</text>
+  <text x="62" y="294" fill="#334155" font-size="11.5">• Monedas</text>
+  <text x="62" y="314" fill="#334155" font-size="11.5">• Tipos de Transaccion</text>
+  <text x="62" y="334" fill="#334155" font-size="11.5">• Saldos Iniciales de Cuenta</text>
+  <text x="62" y="354" fill="#0F172A" font-size="11.5" font-weight="700">• Transacciones Bancarias</text>
+  <text x="56" y="398" fill="#475569" font-size="10.5" font-style="italic">Fuente exclusiva de transacciones</text>
+
+  <!-- Source 2: CSV TipoCambio -->
+  <rect x="42" y="434" width="214" height="106" rx="10" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.5"/>
+  <rect x="42" y="434" width="214" height="30" rx="10" fill="#16A34A"/>
+  <rect x="42" y="452" width="214" height="12" fill="#16A34A"/>
+  <text x="149" y="454" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">CSV: 02_TipoCambio.csv</text>
+  <text x="56" y="484" fill="#14532D" font-size="11">• Flat File Connection (delim: ';')</text>
+  <text x="56" y="504" fill="#334155" font-size="11">• Tasas diarias USD y EUR a CRC</text>
+  <text x="56" y="524" fill="#334155" font-size="11">• TC transaccional y de cierre</text>
+
+  <!-- Source 3: Excel Sucursales -->
+  <rect x="42" y="556" width="214" height="102" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="42" y="556" width="214" height="30" rx="10" fill="#059669"/>
+  <rect x="42" y="574" width="214" height="12" fill="#059669"/>
+  <text x="149" y="576" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Excel: 03_Sucursales.xlsx</text>
+  <text x="56" y="606" fill="#064E3B" font-size="11">• Excel Connection Manager</text>
+  <text x="56" y="626" fill="#334155" font-size="11">• CodigoSucursal, Nombre</text>
+  <text x="56" y="644" fill="#334155" font-size="11">• Provincia, Canton, Estado</text>
+
+  <!-- ========================================================= -->
+  <!-- PROCESO ETL 01 (SSIS)                                     -->
+  <!-- ========================================================= -->
+  <rect x="304" y="196" width="210" height="404" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="304" y="196" width="210" height="48" rx="12" fill="#D97706"/>
+  <rect x="304" y="228" width="210" height="16" fill="#D97706"/>
+  <text x="409" y="218" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">PROCESO SSIS - ETL 01</text>
+  <text x="409" y="235" text-anchor="middle" fill="#FEF3C7" font-size="11">Master_ETL01_Stage.dtsx</text>
+
+  <rect x="320" y="260" width="178" height="72" rx="8" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="409" y="281" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">Extraccion de Maestros</text>
+  <text x="409" y="300" text-anchor="middle" fill="#475569" font-size="10.5">Clientes, Cuentas, Monedas</text>
+  <text x="409" y="316" text-anchor="middle" fill="#475569" font-size="10.5">y Tipos de Transaccion</text>
+
+  <rect x="320" y="346" width="178" height="76" rx="8" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="409" y="367" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">Extraccion Incremental</text>
+  <text x="409" y="386" text-anchor="middle" fill="#475569" font-size="10.5">Transacciones y Saldos</text>
+  <text x="409" y="402" text-anchor="middle" fill="#475569" font-size="10.5">via Watermark (UltimoId)</text>
+
+  <rect x="320" y="436" width="178" height="72" rx="8" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="409" y="457" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">Ingesta de Archivos</text>
+  <text x="409" y="476" text-anchor="middle" fill="#475569" font-size="10.5">Carga controlada de CSV</text>
+  <text x="409" y="492" text-anchor="middle" fill="#475569" font-size="10.5">y Excel sin duplicar</text>
+
+  <rect x="320" y="522" width="178" height="60" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="409" y="544" text-anchor="middle" fill="#78350F" font-size="11" font-weight="700">Ejecucion Independiente</text>
+  <text x="409" y="562" text-anchor="middle" fill="#92400E" font-size="10.5">Idempotente y Auditable</text>
+
+  <!-- ========================================================= -->
+  <!-- CAPA 2: AREA DE PREPARACION (BFN_Stage)                   -->
+  <!-- ========================================================= -->
+  <rect x="544" y="116" width="284" height="560" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="544" y="116" width="284" height="46" rx="12" fill="#0F766E"/>
+  <rect x="544" y="146" width="284" height="16" fill="#0F766E"/>
+  <text x="686" y="140" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">CAPA 2: AREA STAGE (BFN_Stage)</text>
+  <text x="686" y="155" text-anchor="middle" fill="#CCFBF1" font-size="11">SQL Server - Almacenamiento Temporal</text>
+
+  <rect x="562" y="180" width="248" height="316" rx="10" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="686" y="204" text-anchor="middle" fill="#115E59" font-size="12.5" font-weight="700">Tablas de Preparacion (dbo.Stg_*)</text>
+  <line x1="578" y1="214" x2="794" y2="214" stroke="#99F6E4" stroke-width="1.5"/>
+
+  <rect x="578" y="226" width="216" height="28" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="590" y="245" fill="#0F172A" font-size="11.5" font-weight="600">Stg_Cliente</text>
+
+  <rect x="578" y="260" width="216" height="28" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="590" y="279" fill="#0F172A" font-size="11.5" font-weight="600">Stg_Cuenta</text>
+
+  <rect x="578" y="294" width="216" height="28" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="590" y="313" fill="#0F172A" font-size="11.5" font-weight="600">Stg_Moneda</text>
+
+  <rect x="578" y="328" width="216" height="28" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="590" y="347" fill="#0F172A" font-size="11.5" font-weight="600">Stg_SaldoInicialCuenta</text>
+
+  <rect x="578" y="362" width="216" height="28" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="590" y="381" fill="#0F172A" font-size="11.5" font-weight="600">Stg_TipoTransaccion</text>
+
+  <rect x="578" y="396" width="216" height="28" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="590" y="415" fill="#0F172A" font-size="11.5" font-weight="600">Stg_Transaccion</text>
+
+  <rect x="578" y="430" width="216" height="28" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="590" y="449" fill="#065F46" font-size="11.5" font-weight="600">Stg_TipoCambio (CSV)</text>
+
+  <rect x="578" y="464" width="216" height="24" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="590" y="481" fill="#065F46" font-size="11.5" font-weight="600">Stg_Sucursal_Excel (XLSX)</text>
+
+  <rect x="562" y="512" width="248" height="146" rx="10" fill="#FAF5FF" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="686" y="534" text-anchor="middle" fill="#6B21A8" font-size="12" font-weight="700">Metadatos de Carga en Stage</text>
+  <text x="578" y="558" fill="#334155" font-size="11">• Trazabilidad por IdEjecucion</text>
+  <text x="578" y="578" fill="#334155" font-size="11">• Sello temporal FechaCarga</text>
+  <text x="578" y="598" fill="#334155" font-size="11">• Datos crudos tipados/texto</text>
+  <text x="578" y="618" fill="#334155" font-size="11">  para validacion segura en</text>
+  <text x="578" y="636" fill="#334155" font-size="11">  el proceso ETL 02</text>
+
+  <!-- ========================================================= -->
+  <!-- PROCESO ETL 02 (SSIS)                                     -->
+  <!-- ========================================================= -->
+  <rect x="858" y="150" width="256" height="500" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="858" y="150" width="256" height="48" rx="12" fill="#B45309"/>
+  <rect x="858" y="182" width="256" height="16" fill="#B45309"/>
+  <text x="986" y="172" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">PROCESO SSIS - ETL 02</text>
+  <text x="986" y="189" text-anchor="middle" fill="#FEF3C7" font-size="11">Master_ETL02_DW.dtsx</text>
+
+  <!-- Paso 1: Dimensiones -->
+  <rect x="874" y="214" width="224" height="136" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="874" y="214" width="224" height="26" rx="9" fill="#FEF3C7"/>
+  <text x="986" y="232" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">1. Limpieza y Carga Dimensiones</text>
+  <text x="886" y="256" fill="#334155" font-size="10.8">• Validacion de tipos, nulos y reglas</text>
+  <text x="886" y="275" fill="#334155" font-size="10.8">• Homologacion y deduplicacion</text>
+  <text x="886" y="294" fill="#334155" font-size="10.8">• Miembro desconocido (-1 N/D)</text>
+  <text x="886" y="313" fill="#334155" font-size="10.8">• Carga previa obligatoria antes</text>
+  <text x="886" y="330" fill="#334155" font-size="10.8">  de las tablas de hechos</text>
+
+  <!-- Arrow Step 1 -> Step 2 -->
+  <line x1="986" y1="350" x2="986" y2="372" stroke="#B45309" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Paso 2: Hechos y Reglas de Negocio -->
+  <rect x="874" y="376" width="224" height="190" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="874" y="376" width="224" height="26" rx="9" fill="#FEF3C7"/>
+  <text x="986" y="394" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">2. Reglas de Negocio y Hechos</text>
+  <text x="886" y="418" fill="#334155" font-size="10.8">• Lookup de Surrogate Keys</text>
+  <text x="886" y="437" fill="#334155" font-size="10.8">• Conversion USD / EUR -&gt; CRC</text>
+  <text x="886" y="456" fill="#334155" font-size="10.8">• Transferencias: 2 movimientos</text>
+  <text x="886" y="473" fill="#475569" font-size="10.3">  ('E' envia origen / 'R' recibe destino)</text>
+  <text x="886" y="493" fill="#334155" font-size="10.8">• Saldos: solo Estado = 'A'</text>
+  <text x="886" y="512" fill="#334155" font-size="10.8">• Arrastre mensual SaldoFinal t-1</text>
+  <text x="886" y="531" fill="#334155" font-size="10.8">• Saldos CRC con TC de cierre</text>
+  <text x="886" y="550" fill="#334155" font-size="10.8">• Carga incremental sin duplicar</text>
+
+  <rect x="874" y="580" width="224" height="54" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="986" y="601" text-anchor="middle" fill="#991B1B" font-size="11" font-weight="700">Desvio de Filas Invalidas</text>
+  <text x="986" y="619" text-anchor="middle" fill="#B91C1C" font-size="10.5">Redireccion hacia Ctl_Errores</text>
+
+  <!-- ========================================================= -->
+  <!-- CAPA 3: DATA WAREHOUSE (BFN_DW)                           -->
+  <!-- ========================================================= -->
+  <rect x="1144" y="116" width="352" height="560" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="1144" y="116" width="352" height="46" rx="12" fill="#312E81"/>
+  <rect x="1144" y="146" width="352" height="16" fill="#312E81"/>
+  <text x="1320" y="140" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">CAPA 3: DATA WAREHOUSE (BFN_DW)</text>
+  <text x="1320" y="155" text-anchor="middle" fill="#E0E7FF" font-size="11">Modelo Dimensional Estrella / Constelacion</text>
+
+  <!-- Dimensiones -->
+  <rect x="1162" y="178" width="316" height="278" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="1320" y="201" text-anchor="middle" fill="#312E81" font-size="12.5" font-weight="700">Tablas de Dimensiones (7) - Orden 1</text>
+  <line x1="1178" y1="211" x2="1462" y2="211" stroke="#C7D2FE" stroke-width="1.5"/>
+
+  <!-- 2 columns of dimensions -->
+  <rect x="1176" y="222" width="138" height="46" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+  <text x="1245" y="242" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">DimFecha</text>
+  <text x="1245" y="258" text-anchor="middle" fill="#475569" font-size="10">FechaKey (YYYYMMDD)</text>
+
+  <rect x="1326" y="222" width="138" height="46" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+  <text x="1395" y="242" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">DimMoneda</text>
+  <text x="1395" y="258" text-anchor="middle" fill="#475569" font-size="10">CRC (Base), USD, EUR</text>
+
+  <rect x="1176" y="278" width="138" height="46" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+  <text x="1245" y="298" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">DimSucursal</text>
+  <text x="1245" y="314" text-anchor="middle" fill="#475569" font-size="10">SucursalKey + Ubicacion</text>
+
+  <rect x="1326" y="278" width="138" height="46" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+  <text x="1395" y="298" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">DimTipoTransaccion</text>
+  <text x="1395" y="314" text-anchor="middle" fill="#475569" font-size="10">Naturaleza D / C</text>
+
+  <rect x="1176" y="334" width="138" height="46" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+  <text x="1245" y="354" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">DimCliente</text>
+  <text x="1245" y="370" text-anchor="middle" fill="#475569" font-size="10">ClienteKey + Perfil</text>
+
+  <rect x="1326" y="334" width="138" height="46" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+  <text x="1395" y="354" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">DimCuenta</text>
+  <text x="1395" y="370" text-anchor="middle" fill="#475569" font-size="10">CuentaKey + FKs</text>
+
+  <rect x="1216" y="390" width="208" height="50" rx="6" fill="#FFFFFF" stroke="#A5B4FC"/>
+  <text x="1320" y="411" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">DimSaldoCuenta</text>
+  <text x="1320" y="428" text-anchor="middle" fill="#475569" font-size="10">SaldoCuentaKey (Saldos Iniciales)</text>
+
+  <!-- Tablas de Hechos -->
+  <rect x="1162" y="472" width="316" height="186" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="1320" y="495" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">Tablas de Hechos (2) - Orden 2</text>
+  <line x1="1178" y1="505" x2="1462" y2="505" stroke="#A7F3D0" stroke-width="1.5"/>
+
+  <rect x="1176" y="516" width="288" height="62" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.3"/>
+  <text x="1320" y="537" text-anchor="middle" fill="#064E3B" font-size="12" font-weight="700">FactTransacciones</text>
+  <text x="1320" y="554" text-anchor="middle" fill="#334155" font-size="10.5">Movimientos ('N', 'E', 'R') | MontoOriginal y MontoCRC</text>
+  <text x="1320" y="570" text-anchor="middle" fill="#047857" font-size="10">UQ(IdTransaccion, TipoMovimiento)</text>
+
+  <rect x="1176" y="586" width="288" height="62" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.3"/>
+  <text x="1320" y="607" text-anchor="middle" fill="#064E3B" font-size="12" font-weight="700">FactSaldosConsolidados</text>
+  <text x="1320" y="624" text-anchor="middle" fill="#334155" font-size="10.5">Grano: Cuenta x Mes | Estado='A' | SaldoFinal y SaldoFinalCRC</text>
+  <text x="1320" y="640" text-anchor="middle" fill="#047857" font-size="10">UQ(CuentaKey, FechaKey) - TC Cierre Periodo</text>
+
+  <!-- ========================================================= -->
+  <!-- SUBSISTEMA TRANSVERSAL DE AUDITORIA, CONTROL Y ERRORES    -->
+  <!-- ========================================================= -->
+  <rect x="24" y="714" width="1472" height="182" rx="12" fill="#FFFFFF" stroke="#A855F7" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="24" y="714" width="1472" height="40" rx="12" fill="#581C87"/>
+  <rect x="24" y="738" width="1472" height="16" fill="#581C87"/>
+  <text x="760" y="740" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">CAPA TRANSVERSAL DE GOBIERNO ETL: AUDITORIA, CARGA INCREMENTAL Y CONTROL DE ERRORES (Esquema dbo en BFN_Stage)</text>
+
+  <!-- Box A: Auditoria -->
+  <rect x="48" y="770" width="452" height="110" rx="9" fill="#FAF5FF" stroke="#9333EA" stroke-width="1.4"/>
+  <text x="274" y="793" text-anchor="middle" fill="#581C87" font-size="12.5" font-weight="700">1. Auditoria de Ejecucion (dbo.Ctl_AuditoriaETL)</text>
+  <text x="66" y="815" fill="#334155" font-size="11">• SPs: usp_Auditoria_Inicio / usp_Auditoria_Fin</text>
+  <text x="66" y="835" fill="#334155" font-size="11">• Registra: IdEjecucion, NombrePaquete, FechaInicio, FechaFin</text>
+  <text x="66" y="855" fill="#334155" font-size="11">• Conteos: RegistrosExtraidos, RegistrosCargados, RegistrosRechazados</text>
+  <text x="66" y="873" fill="#6B21A8" font-size="10.5" font-weight="600">• Estado de corrida: 'EnProceso' | 'Exitoso' | 'Error'</text>
+
+  <!-- Box B: Control Incremental -->
+  <rect x="530" y="770" width="456" height="110" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="758" y="793" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="700">2. Carga Incremental (dbo.Ctl_ControlIncremental)</text>
+  <text x="548" y="815" fill="#334155" font-size="11">• SPs: usp_Incremental_Obtener / usp_Incremental_Actualizar</text>
+  <text x="548" y="835" fill="#334155" font-size="11">• Watermarks por Entidad: UltimoIdProcesado y UltimaFechaProcesada</text>
+  <text x="548" y="855" fill="#334155" font-size="11">• Combinado con Lookup / llaves unicas en DW evita reprocesar</text>
+  <text x="548" y="873" fill="#1D4ED8" font-size="10.5" font-weight="600">• Garantiza idempotencia ante re-ejecuciones de paquetes</text>
+
+  <!-- Box C: Control de Errores -->
+  <rect x="1016" y="770" width="456" height="110" rx="9" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1244" y="793" text-anchor="middle" fill="#991B1B" font-size="12.5" font-weight="700">3. Control de Rechazos (dbo.Ctl_Errores)</text>
+  <text x="1034" y="815" fill="#334155" font-size="11">• SP: usp_Error_Registrar</text>
+  <text x="1034" y="835" fill="#334155" font-size="11">• Captura registros inconsistentes, duplicados o fuera de regla</text>
+  <text x="1034" y="855" fill="#334155" font-size="11">• Almacena: IdEjecucion, Paquete, TablaOrigen, LlaveRegistro</text>
+  <text x="1034" y="873" fill="#B91C1C" font-size="10.5" font-weight="600">• Detalla Motivo exacto del problema y DatoOriginal</text>
+
+  <!-- ========================================================= -->
+  <!-- FLECHAS DE FLUJO DE DATOS Y CONTROL                       -->
+  <!-- ========================================================= -->
+  <!-- Capa 1 -> ETL 01 -->
+  <line x1="256" y1="296" x2="302" y2="296" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <line x1="256" y1="478" x2="302" y2="478" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <path d="M 256 606 L 280 606 L 280 492 L 302 492" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- ETL 01 -> Capa 2 (Stage) -->
+  <line x1="514" y1="340" x2="560" y2="340" stroke="#0D9488" stroke-width="2.8" marker-end="url(#arrowTeal)"/>
+  <line x1="514" y1="458" x2="560" y2="458" stroke="#0D9488" stroke-width="2.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- Capa 2 (Stage) -> ETL 02 -->
+  <line x1="810" y1="282" x2="856" y2="282" stroke="#0D9488" stroke-width="2.8" marker-end="url(#arrowTeal)"/>
+  <line x1="810" y1="450" x2="856" y2="450" stroke="#0D9488" stroke-width="2.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- ETL 02 -> Capa 3 (DW Dimensiones y Hechos) -->
+  <line x1="1098" y1="282" x2="1160" y2="282" stroke="#4338CA" stroke-width="2.8" marker-end="url(#arrowIndigo)"/>
+  <line x1="1098" y1="546" x2="1160" y2="546" stroke="#4338CA" stroke-width="2.8" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Conexiones verticales hacia Subsistema de Control -->
+  <line x1="409" y1="600" x2="409" y2="712" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowPurple)" marker-start="url(#arrowPurple)"/>
+  <text x="417" y="696" fill="#6B21A8" font-size="10.5" font-weight="600">Auditoria + Watermark + Errores</text>
+
+  <line x1="946" y1="650" x2="946" y2="712" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowPurple)" marker-start="url(#arrowPurple)"/>
+  <text x="795" y="696" fill="#6B21A8" font-size="10.5" font-weight="600">Auditoria + Control</text>
+
+  <path d="M 1036 634 L 1036 690 L 1244 690 L 1244 712" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <text x="1090" y="683" fill="#B91C1C" font-size="10.5" font-weight="600">Filas Rechazadas (Ctl_Errores)</text>
+</svg>

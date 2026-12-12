@@ -1,0 +1,55 @@
+﻿Filas y total en CRC despues de cada fase
+Fase|Objeto|Filas|TotalCRC
+----|------|-----|--------
+Inicial|FactTransacciones|5997|13578472134.81
+Inicial|FactSaldosConsolidados|3900|3712470489.85
+Inicial|DimFecha|2923|NULL
+Inicial|DimMoneda|5|NULL
+Inicial|DimSucursal|11|NULL
+Inicial|DimTipoTransaccion|6|NULL
+Inicial|DimCliente|196|NULL
+Inicial|DimCuenta|301|NULL
+Inicial|DimSaldoCuenta|300|NULL
+Reejecucion|FactTransacciones|5997|13578472134.81
+Reejecucion|FactSaldosConsolidados|3900|3712470489.85
+Reejecucion|DimFecha|2923|NULL
+Reejecucion|DimMoneda|5|NULL
+Reejecucion|DimSucursal|11|NULL
+Reejecucion|DimTipoTransaccion|6|NULL
+Reejecucion|DimCliente|196|NULL
+Reejecucion|DimCuenta|301|NULL
+Reejecucion|DimSaldoCuenta|300|NULL
+Incremental|FactTransacciones|6001|13578494911.81
+Incremental|FactSaldosConsolidados|3900|3712490489.85
+Incremental|DimFecha|2923|NULL
+Incremental|DimMoneda|5|NULL
+Incremental|DimSucursal|11|NULL
+Incremental|DimTipoTransaccion|6|NULL
+Incremental|DimCliente|196|NULL
+Incremental|DimCuenta|301|NULL
+Incremental|DimSaldoCuenta|300|NULL
+Saldos actualizados por la carga incremental (IdEjecucion 21)
+CuentaKey|FechaKey|SaldoInicial|TotalCreditos|TotalDebitos|SaldoFinal|SaldoFinalCRC|IdEjecucion
+---------|--------|------------|-------------|------------|----------|-------------|-----------
+1|20251231|-134123.63|10000.00|11427.00|-135550.63|-135550.63|21
+1|20260131|-135550.63|.00|.00|-135550.63|-135550.63|21
+2|20251231|512788.29|49330.94|2500.00|559619.23|559619.23|21
+2|20260131|559619.23|.00|.00|559619.23|559619.23|21
+3|20251231|-105060.99|2500.00|24793.14|-127354.13|-127354.13|21
+3|20260131|-127354.13|.00|.00|-127354.13|-127354.13|21
+Movimientos de las transacciones 5001 a 5003
+IdTransaccion|TipoMovimiento|CuentaKey|MontoOriginal|Estado
+-------------|--------------|---------|-------------|------
+5001|N|1|10000.00|A
+5002|E|2|2500.00|A
+5002|R|3|2500.00|A
+5003|N|1|7777.00|P
+Control incremental
+Entidad|UltimoIdProcesado
+-------|-----------------
+Cliente|200
+Cuenta|100300
+DW_SaldoInicialCuenta|300
+DW_Transaccion|5003
+SaldoInicialCuenta|300
+Transaccion|5003

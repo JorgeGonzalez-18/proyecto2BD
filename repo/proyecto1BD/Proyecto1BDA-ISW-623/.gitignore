@@ -1,0 +1,10 @@
+# Backups y comprimidos (muy pesados)
+*.bak
+*.zip
+
+# Visual Studio / SSIS
+bin/
+obj/
+*.user
+*.dtsx.bak
+.vs/

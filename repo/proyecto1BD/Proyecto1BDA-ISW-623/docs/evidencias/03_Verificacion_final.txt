@@ -1,0 +1,75 @@
+﻿Changed database context to 'BFN_DW'.
+1. Conteo de tablas
+Tabla|Filas
+-----|-----
+DimFecha|2923
+DimMoneda|5
+DimSucursal|11
+DimTipoTransaccion|6
+DimCliente|196
+DimCuenta|301
+DimSaldoCuenta|300
+FactTransacciones|6001
+FactSaldosConsolidados|3900
+2. Reglas de saldos
+Regla|Errores
+-----|-------
+Primer periodo = saldo inicial de la cuenta|0
+Saldo inicial = saldo final del mes anterior|0
+Final = inicial + creditos - debitos|0
+SaldoFinalCRC = SaldoFinal x tipo de cambio|0
+Cuentas en CRC con tipo de cambio 1|0
+Duplicados cuenta-periodo|0
+Cuentas sin todos los meses|0
+Tipo de cambio distinto al ultimo del mes|0
+3. Solo movimientos aprobados: recalculo independiente desde FactTransacciones
+Regla|Errores
+-----|-------
+Totales del periodo distintos al recalculo|0
+4. Auditoria
+IdEjecucion|NombrePaquete|Extraidos|Cargados|Rechazados|Estado|Mensaje
+-----------|-------------|---------|--------|----------|------|-------
+1|ETL01_Transacciones|4999|4999|0|Exitoso|Carga de transacciones y saldos completada con exito
+2|ETL02_DimFecha_Moneda|2926|2926|0|Exitoso|Carga de DimFecha y DimMoneda completada con exito
+3|ETL02_DimSucursal_TipoTransaccion|15|15|0|Exitoso|Carga de DimSucursal y DimTipoTransaccion completada con exito
+4|ETL02_DimCliente|200|195|5|Exitoso|Validacion y carga de DimCliente completada con exito
+5|ETL02_DimCuenta_SaldoCuenta|600|600|0|Exitoso|Carga incremental de DimCuenta y DimSaldoCuenta completada con exito
+6|ETL02_FactTransacciones|4999|5997|1|Exitoso|Carga de FactTransacciones completada con exito
+7|ETL02_FactSaldosConsolidados|5945|3900|14|Exitoso|Saldos: 3900 periodos evaluados, 3900 insertados, 0 actualizados
+8|ETL01_Transacciones|4999|4999|0|Exitoso|Carga de transacciones y saldos completada con exito
+9|ETL02_DimFecha_Moneda|2926|0|0|Exitoso|Carga de DimFecha y DimMoneda completada con exito
+10|ETL02_DimSucursal_TipoTransaccion|15|0|0|Exitoso|Carga de DimSucursal y DimTipoTransaccion completada con exito
+11|ETL02_DimCliente|0|0|0|Exitoso|Validacion y carga de DimCliente completada con exito
+12|ETL02_DimCuenta_SaldoCuenta|0|0|0|Exitoso|Carga incremental de DimCuenta y DimSaldoCuenta completada con exito
+13|ETL02_FactTransacciones|0|0|0|Exitoso|Carga de FactTransacciones completada con exito
+14|ETL02_FactSaldosConsolidados|5945|0|14|Exitoso|Saldos: 3900 periodos evaluados, 0 insertados, 0 actualizados
+15|ETL01_Transacciones|5002|5002|0|Exitoso|Carga de transacciones y saldos completada con exito
+16|ETL02_DimFecha_Moneda|2926|0|0|Exitoso|Carga de DimFecha y DimMoneda completada con exito
+17|ETL02_DimSucursal_TipoTransaccion|15|0|0|Exitoso|Carga de DimSucursal y DimTipoTransaccion completada con exito
+18|ETL02_DimCliente|0|0|0|Exitoso|Validacion y carga de DimCliente completada con exito
+19|ETL02_DimCuenta_SaldoCuenta|0|0|0|Exitoso|Carga incremental de DimCuenta y DimSaldoCuenta completada con exito
+20|ETL02_FactTransacciones|3|4|0|Exitoso|Carga de FactTransacciones completada con exito
+21|ETL02_FactSaldosConsolidados|5948|6|14|Exitoso|Saldos: 3900 periodos evaluados, 0 insertados, 6 actualizados
+5. Rechazos
+NombrePaquete|LlaveRegistro|Motivo
+-------------|-------------|------
+ETL02_DimCliente|5|Nombre obligatorio del cliente nulo o vacio
+ETL02_DimCliente|10|Apellido obligatorio del cliente nulo o vacio
+ETL02_DimCliente|15|Identificacion obligatoria nula o vacia
+ETL02_DimCliente|20|FechaNacimiento nula o fuera de rango valido
+ETL02_DimCliente|25|Cliente sin medio de contacto (Correo y Telefono nulos)
+ETL02_FactTransacciones|102|Fallo validacion de negocio: campos requeridos nulos o monto invalido
+ETL02_FactSaldosConsolidados|100-E|Cuenta no definida en el DW
+ETL02_FactSaldosConsolidados|101-E|Monto menor o igual a cero
+ETL02_FactSaldosConsolidados|107-E|Transferencia incompleta: contraparte no definida
+ETL02_FactSaldosConsolidados|108-E|Transferencia con cuenta origen igual a destino
+ETL02_FactSaldosConsolidados|110-E|Moneda distinta a la moneda de la cuenta
+ETL02_FactSaldosConsolidados|103-N|Fecha de transaccion futura
+ETL02_FactSaldosConsolidados|104-N|Fecha de transaccion no valida
+ETL02_FactSaldosConsolidados|105-N|Fecha de transaccion no valida
+ETL02_FactSaldosConsolidados|106-N|Tipo de transaccion no definido
+ETL02_FactSaldosConsolidados|100-R|Transferencia incompleta: contraparte no definida
+ETL02_FactSaldosConsolidados|101-R|Monto menor o igual a cero
+ETL02_FactSaldosConsolidados|107-R|Cuenta no definida en el DW
+ETL02_FactSaldosConsolidados|108-R|Transferencia con cuenta origen igual a destino
+ETL02_FactSaldosConsolidados|110-R|Moneda distinta a la moneda de la cuenta
