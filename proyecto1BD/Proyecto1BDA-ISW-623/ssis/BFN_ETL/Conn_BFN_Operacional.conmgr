@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.BFN_Operacional"
+  DTS:DTSID="{6EDD319B-7FAE-45B5-A7A2-8571F60F29F1}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Operacional;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-BFN_ETL-{6EDD319B-7FAE-45B5-A7A2-8571F60F29F1}localhost.BFN_Operacional;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
