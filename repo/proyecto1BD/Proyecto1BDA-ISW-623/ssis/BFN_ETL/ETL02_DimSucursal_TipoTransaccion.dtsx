@@ -1,0 +1,1985 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 4:45:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ALEJANDRO"
+  DTS:CreatorName="ALEJANDRO\aleja"
+  DTS:DTSID="{66EF7FEC-FA8F-4DAD-A87C-9CC2DB62AC18}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="ETL02_DimSucursal_TipoTransaccion"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{2E0F2090-4D34-4F89-9D7B-3365375F2450}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BFN_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{40EC72F2-7E4C-4C72-8BA0-DA47593E3778}"
+      DTS:ObjectName="BFN_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL02_DimSucursal_TipoTransaccion-{40EC72F2-7E4C-4C72-8BA0-DA47593E3778}localhost.BFN_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BFN_Stage]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9F318B24-7C94-4FA0-8BFF-E23553608C05}"
+      DTS:ObjectName="BFN_Stage">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Stage;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL02_DimSucursal_TipoTransaccion-{9F318B24-7C94-4FA0-8BFF-E23553608C05}localhost.BFN_Stage;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{2CB5CC87-C6D0-4E32-8D2D-3BFAE487D334}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_ExtraidosSucursal"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{DD5932C2-EA39-4E5B-B3F9-C2D19856095A}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_CargadosSucursal"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{AF209853-6F91-4E92-A64C-446079E5DA44}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_RechazadosSucursal"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{77A2E28D-26D1-4E66-9F7C-3133FCE464F2}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_ExtraidosTipo"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{34250EC7-2C54-4499-9FC0-C50EE16E4B8F}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_CargadosTipo"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{EF38DEF8-556F-473C-B8A0-15CB32546BA5}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_RechazadosTipo"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{42A2130B-CBBA-42B0-ABC2-118A16936163}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_IdEjecucion"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{26A3EF5F-A6F4-48AE-BE6A-AE0DC38AB9EB}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_ExtraidosSucursal] + @[User::v_ExtraidosTipo]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalExtraidos"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{70B8779A-956C-4BD2-9F62-B380E7996A57}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_CargadosSucursal] + @[User::v_CargadosTipo]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalCargados"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{AF38C16F-9E74-4991-ADAC-8D847D6111DB}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_RechazadosSucursal] + @[User::v_RechazadosTipo]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalRechazados"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Inicio Auditoria"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Registra inicio de ejecucion en Ctl_AuditoriaETL"
+      DTS:DTSID="{10BD9F50-6ED7-4BED-B21E-57C04CDB167E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Inicio Auditoria"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9F318B24-7C94-4FA0-8BFF-E23553608C05}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Inicio @NombrePaquete = 'ETL02_DimSucursal_TipoTransaccion', @IdEjecucion = ? OUTPUT;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Output" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar DimSucursal"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Limpia, homologa estados y carga incrementalmente DimSucursal"
+      DTS:DTSID="{2026BA76-E2B9-4633-8A44-A392130BC7AC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar DimSucursal"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - Stg_Sucursal_Excel"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset"></property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    TRY_CONVERT(int, TRY_CONVERT(decimal(10,2), LTRIM(RTRIM(IdSucursal)))) AS IdSucursalInt,
+    CodigoSucursal,
+    Nombre,
+    Provincia,
+    Canton,
+    Estado
+FROM dbo.Stg_Sucursal_Excel</property>
+                <property dataType="System.String" name="SqlCommandVariable"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[IdSucursalInt]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]"
+                      name="IdSucursalInt"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[CodigoSucursal]"
+                      codePage="1252" dataType="str" length="20"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[CodigoSucursal]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[CodigoSucursal]"
+                      name="CodigoSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="150"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Provincia]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Provincia]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Provincia]"
+                      name="Provincia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Canton]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Canton]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Canton]"
+                      name="Canton"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252" dataType="str" length="10"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[IdSucursalInt]"
+                      dataType="i4"
+                      name="IdSucursalInt" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[CodigoSucursal]"
+                      codePage="1252" dataType="str" length="20"
+                      name="CodigoSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252" dataType="str" length="150"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Provincia]"
+                      codePage="1252" dataType="str" length="100"
+                      name="Provincia" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Canton]"
+                      codePage="1252" dataType="str" length="100"
+                      name="Canton" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252" dataType="str" length="10"
+                      name="Estado" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[IdSucursalInt]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[IdSucursalInt]"
+                      name="IdSucursalInt" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[CodigoSucursal]"
+                      codePage="1252" dataType="str" length="20"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[CodigoSucursal]"
+                      name="CodigoSucursal" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="150"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Provincia]"
+                      codePage="1252" dataType="str" length="100"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Provincia]"
+                      name="Provincia" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Canton]"
+                      codePage="1252" dataType="str" length="100"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Canton]"
+                      name="Canton" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252" dataType="str" length="10"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Extraidas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Sucursales Extraidas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_ExtraidosSucursal</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Extraidas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Extraidas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Limpiar y Homologar Sucursal"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input].Columns[CodigoSucursal]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="CodigoSucursal"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[CodigoSucursal]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input].Columns[Nombre]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="150" cachedName="Nombre"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input].Columns[Provincia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="Provincia"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Provincia]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input].Columns[Canton]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="Canton"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Canton]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input].Columns[Estado]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="10" cachedName="Estado"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]"
+                      codePage="1252" dataType="str" length="10"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]"
+                      name="CodigoSucursalLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,10,1252)([ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[CodigoSucursal]}) ? &quot;&quot; : [LEFT]([UPPER]([TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[CodigoSucursal]})), 10))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,10,1252)(ISNULL(CodigoSucursal) ? &quot;&quot; : LEFT(UPPER(TRIM(CodigoSucursal)), 10))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]"
+                      codePage="1252" dataType="str" length="150"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]"
+                      name="NombreLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,150,1252)([ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Nombre]}) ? &quot;&quot; : [TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Nombre]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,150,1252)(ISNULL(Nombre) ? &quot;&quot; : TRIM(Nombre))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[ProvinciaLimpia]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[ProvinciaLimpia]"
+                      name="ProvinciaLimpia"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)([ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Provincia]}) || [LEN]([TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Provincia]})) == 0 ? &quot;No especificada&quot; : [TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Provincia]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)(ISNULL(Provincia) || LEN(TRIM(Provincia)) == 0 ? &quot;No especificada&quot; : TRIM(Provincia))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CantonLimpio]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CantonLimpio]"
+                      name="CantonLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)([ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Canton]}) || [LEN]([TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Canton]})) == 0 ? &quot;No especificado&quot; : [TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Canton]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)(ISNULL(Canton) || LEN(TRIM(Canton)) == 0 ? &quot;No especificado&quot; : TRIM(Canton))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]"
+                      codePage="1252" dataType="str" length="1"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]"
+                      name="EstadoHomologado"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,1,1252)([ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]}) ? &quot;&quot; : ([UPPER]([LEFT]([TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]}), 1)) == &quot;A&quot; || [TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]}) == &quot;1&quot; ? &quot;A&quot; : ([UPPER]([LEFT]([TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]}), 1)) == &quot;I&quot; || [TRIM](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[Estado]}) == &quot;0&quot; ? &quot;I&quot; : &quot;&quot;)))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,1,1252)(ISNULL(Estado) ? &quot;&quot; : (UPPER(LEFT(TRIM(Estado), 1)) == &quot;A&quot; || TRIM(Estado) == &quot;1&quot; ? &quot;A&quot; : (UPPER(LEFT(TRIM(Estado), 1)) == &quot;I&quot; || TRIM(Estado) == &quot;0&quot; ? &quot;I&quot; : &quot;&quot;)))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="CS - Validar Sucursal"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input]" name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input].Columns[IdSucursalInt]"
+                      cachedDataType="i4" cachedName="IdSucursalInt"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input].Columns[CodigoSucursalLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="10" cachedName="CodigoSucursalLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="150" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input].Columns[EstadoHomologado]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="EstadoHomologado"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Rechazados]" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="Rechazados" synchronousInputId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property containsID="true" dataType="System.String" name="Expression">[ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]}) || #{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]} &lt;= 0 || [LEN](#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]}) == 0 || [LEN](#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]}) == 0 || (#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]} != &quot;A&quot; &amp;&amp; #{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]} != &quot;I&quot;)</property>
+                    <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">ISNULL(IdSucursalInt) || IdSucursalInt &lt;= 0 || LEN(CodigoSucursalLimpio) == 0 || LEN(NombreLimpio) == 0 || (EstadoHomologado != &quot;A&quot; &amp;&amp; EstadoHomologado != &quot;I&quot;)</property>
+                    <property dataType="System.Int32" name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Validos]" exclusionGroup="1" name="Validos" synchronousInputId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property dataType="System.Boolean" name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Conditional Split Error Output]" exclusionGroup="1" isErrorOut="true" name="Conditional Split Error Output" synchronousInputId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Conditional Split Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Conditional Split Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Rechazadas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Sucursales Rechazadas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_RechazadosSucursal</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Rechazadas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Rechazadas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Rechazadas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              name="SRT - Deduplicar CodigoSucursal"
+              version="1">
+              <properties>
+                <property dataType="System.Boolean" name="EliminateDuplicates">true</property>
+                <property dataType="System.Int32" name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input]" name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input].Columns[CodigoSucursalLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="10" cachedName="CodigoSucursalLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input].Columns[IdSucursalInt]"
+                      cachedDataType="i4" cachedName="IdSucursalInt"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="150" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input].Columns[ProvinciaLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ProvinciaLimpia"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[ProvinciaLimpia]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input].Columns[CantonLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="CantonLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CantonLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input].Columns[EstadoHomologado]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="EstadoHomologado"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output]" isSorted="true" name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CodigoSucursalLimpio]"
+                      codePage="1252" dataType="str" length="10"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CodigoSucursalLimpio]"
+                      name="CodigoSucursalLimpio" sortKeyPosition="1">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[IdSucursalInt]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[IdSucursalInt]"
+                      name="IdSucursalInt">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[NombreLimpio]"
+                      codePage="1252" dataType="str" length="150"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[NombreLimpio]"
+                      name="NombreLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[ProvinciaLimpia]"
+                      codePage="1252" dataType="str" length="100"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[ProvinciaLimpia]"
+                      name="ProvinciaLimpia">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[ProvinciaLimpia]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CantonLimpio]"
+                      codePage="1252" dataType="str" length="100"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CantonLimpio]"
+                      name="CantonLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CantonLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[EstadoHomologado]"
+                      codePage="1252" dataType="str" length="1"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[EstadoHomologado]"
+                      name="EstadoHomologado">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              name="LKP - Existe en DimSucursal"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT SucursalKey, CodigoSucursal FROM dbo.DimSucursal</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommandParam" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT SucursalKey, CodigoSucursal FROM dbo.DimSucursal) [refTable]
+where [refTable].[CodigoSucursal] = ?</property>
+                <property dataType="System.Int32" name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+                <property dataType="System.Int32" name="CacheType" typeConverter="CacheType">0</property>
+                <property dataType="System.Int32" name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
+                <property dataType="System.Int32" name="NoMatchCachePercentage">0</property>
+                <property dataType="System.Int32" name="MaxMemoryUsage">25</property>
+                <property dataType="System.Int64" name="MaxMemoryUsage64">25</property>
+                <property dataType="System.String" name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name=&quot;SucursalKey&quot; dataType=&quot;DT_I4&quot; length=&quot;0&quot; precision=&quot;0&quot; scale=&quot;0&quot; codePage=&quot;0&quot;/&gt;&lt;referenceColumn name=&quot;CodigoSucursal&quot; dataType=&quot;DT_STR&quot; length=&quot;10&quot; precision=&quot;0&quot; scale=&quot;0&quot; codePage=&quot;1252&quot;/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property containsID="true" dataType="System.String" name="ParameterMap">#{Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CodigoSucursalLimpio]};</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Inputs[Lookup Input]" name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Inputs[Lookup Input].Columns[CodigoSucursalLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="10" cachedName="CodigoSucursalLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CodigoSucursalLimpio]">
+                      <properties>
+                        <property dataType="System.String" name="JoinToReferenceColumn">CodigoSucursal</property>
+                        <property dataType="System.Null" name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Inputs[Lookup Input]">
+                  
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Nuevas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Sucursales Nuevas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_CargadosSucursal</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Nuevas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Nuevas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Nuevas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              name="DST - DimSucursal"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[dbo].[DimSucursal]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].Columns[CodigoSucursalLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="10" cachedName="CodigoSucursalLimpio"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[CodigoSucursal]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CodigoSucursalLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].Columns[IdSucursalInt]"
+                      cachedDataType="i4" cachedName="IdSucursalInt"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[IdSucursalInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="150" cachedName="NombreLimpio"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[NombreLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].Columns[ProvinciaLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ProvinciaLimpia"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Provincia]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[ProvinciaLimpia]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].Columns[CantonLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="CantonLimpio"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Canton]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[CantonLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].Columns[EstadoHomologado]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="EstadoHomologado"
+                      externalMetadataColumnId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output].Columns[EstadoHomologado]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[SucursalKey]"
+                      dataType="i4"
+                      name="SucursalKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[CodigoSucursal]"
+                      codePage="1252" dataType="str" length="10"
+                      name="CodigoSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      codePage="1252" dataType="str" length="150"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Provincia]"
+                      codePage="1252" dataType="str" length="100"
+                      name="Provincia" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Canton]"
+                      codePage="1252" dataType="str" length="100"
+                      name="Canton" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252" dataType="str" length="1"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2" scale="7"
+                      name="FechaCarga" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Metadatos Error Sucursal"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input].Columns[IdSucursalInt]"
+                      cachedDataType="i4" cachedName="IdSucursalInt"
+                      lineageId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input].Columns[CodigoSucursalLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="10" cachedName="CodigoSucursalLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="150" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input].Columns[EstadoHomologado]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="EstadoHomologado"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      name="ErrIdEjecucion"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">@[User::v_IdEjecucion]</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">@[User::v_IdEjecucion]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      name="ErrNombrePaquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;ETL02_DimSucursal_TipoTransaccion&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;ETL02_DimSucursal_TipoTransaccion&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      name="ErrTablaOrigen"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;dbo.Stg_Sucursal_Excel&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;dbo.Stg_Sucursal_Excel&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      name="ErrLlaveRegistro"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)([LEN](#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]}) &gt; 0 ? (DT_WSTR,20)#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]} : ([ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]}) ? &quot;NULL&quot; : (DT_WSTR,20)#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)(LEN(CodigoSucursalLimpio) &gt; 0 ? (DT_WSTR,20)CodigoSucursalLimpio : (ISNULL(IdSucursalInt) ? &quot;NULL&quot; : (DT_WSTR,20)IdSucursalInt))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      codePage="1252" dataType="str" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      name="ErrMotivo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,500,1252)([ISNULL](#{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]}) || #{Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output].Columns[IdSucursalInt]} &lt;= 0 ? &quot;IdSucursal no numerico o invalido&quot; : ([LEN](#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]}) == 0 ? &quot;CodigoSucursal vacio&quot; : ([LEN](#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]}) == 0 ? &quot;Nombre de sucursal vacio&quot; : &quot;Estado de sucursal no homologable a A/I&quot;)))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,500,1252)(ISNULL(IdSucursalInt) || IdSucursalInt &lt;= 0 ? &quot;IdSucursal no numerico o invalido&quot; : (LEN(CodigoSucursalLimpio) == 0 ? &quot;CodigoSucursal vacio&quot; : (LEN(NombreLimpio) == 0 ? &quot;Nombre de sucursal vacio&quot; : &quot;Estado de sucursal no homologable a A/I&quot;)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      dataType="wstr" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      name="ErrDatoOriginal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_WSTR,500)(&quot;Codigo=&quot; + (DT_WSTR,20)#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[CodigoSucursalLimpio]} + &quot; | Nombre=&quot; + (DT_WSTR,150)#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[NombreLimpio]} + &quot; | Estado=&quot; + (DT_WSTR,5)#{Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output].Columns[EstadoHomologado]})</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,500)(&quot;Codigo=&quot; + (DT_WSTR,20)CodigoSucursalLimpio + &quot; | Nombre=&quot; + (DT_WSTR,150)NombreLimpio + &quot; | Estado=&quot; + (DT_WSTR,5)EstadoHomologado)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Registra filas rechazadas en BFN_Stage.dbo.Ctl_Errores"
+              name="CMD - Registrar Error Sucursal"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="2">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">EXEC dbo.usp_Error_Registrar
+    @IdEjecucion = ?,
+    @NombrePaquete = ?,
+    @TablaOrigen = ?,
+    @LlaveRegistro = ?,
+    @Motivo = ?,
+    @DatoOriginal = ?</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].Columns[ErrIdEjecucion]" cachedDataType="i4" cachedName="ErrIdEjecucion" externalMetadataColumnId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrIdEjecucion]" />
+                    <inputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].Columns[ErrNombrePaquete]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrNombrePaquete" externalMetadataColumnId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrNombrePaquete]" />
+                    <inputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].Columns[ErrTablaOrigen]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrTablaOrigen" externalMetadataColumnId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrTablaOrigen]" />
+                    <inputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].Columns[ErrLlaveRegistro]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrLlaveRegistro" externalMetadataColumnId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]" />
+                    <inputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].Columns[ErrMotivo]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ErrMotivo" externalMetadataColumnId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrMotivo]" />
+                    <inputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].Columns[ErrDatoOriginal]" cachedDataType="wstr" cachedLength="500" cachedName="ErrDatoOriginal" externalMetadataColumnId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" lineageId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output].Columns[ErrDatoOriginal]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" dataType="i4" name="@IdEjecucion">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">81</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" codePage="1252" dataType="str" length="100" name="@NombrePaquete">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" codePage="1252" dataType="str" length="100" name="@TablaOrigen">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" codePage="1252" dataType="str" length="100" name="@LlaveRegistro">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" codePage="1252" dataType="str" length="500" name="@Motivo">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" dataType="wstr" length="500" name="@DatoOriginal">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Outputs[OLE DB Command Output]" exclusionGroup="1" name="OLE DB Command Output" synchronousInputId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Outputs[OLE DB Command Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Command Error Output" synchronousInputId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[OLE DB Source Output]" endId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Extraidas.Inputs[Row Count Input 1]" name="OLE DB Source Output" startId="Package\DFT - Cargar DimSucursal\SRC - Stg_Sucursal_Excel.Outputs[OLE DB Source Output]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Row Count Output 1]" endId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Extraidas.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Derived Column Output]" endId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Inputs[Conditional Split Input]" name="Derived Column Output" startId="Package\DFT - Cargar DimSucursal\DC - Limpiar y Homologar Sucursal.Outputs[Derived Column Output]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Rechazados]" endId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Rechazadas.Inputs[Row Count Input 1]" name="Rechazados" startId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Rechazados]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Validos]" endId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Inputs[Sort Input]" name="Validos" startId="Package\DFT - Cargar DimSucursal\CS - Validar Sucursal.Outputs[Validos]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Sort Output]" endId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Inputs[Lookup Input]" name="Sort Output" startId="Package\DFT - Cargar DimSucursal\SRT - Deduplicar CodigoSucursal.Outputs[Sort Output]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Lookup No Match Output]" endId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Nuevas.Inputs[Row Count Input 1]" name="Lookup No Match Output" startId="Package\DFT - Cargar DimSucursal\LKP - Existe en DimSucursal.Outputs[Lookup No Match Output]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Row Count Output 11]" endId="Package\DFT - Cargar DimSucursal\DST - DimSucursal.Inputs[OLE DB Destination Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Nuevas.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Row Count Output ErrSuc]" endId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimSucursal\RC - Contar Sucursales Rechazadas.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimSucursal.Paths[Derived Column Output ErrSuc]" endId="Package\DFT - Cargar DimSucursal\CMD - Registrar Error Sucursal.Inputs[OLE DB Command Input]" name="Derived Column Output" startId="Package\DFT - Cargar DimSucursal\DC - Metadatos Error Sucursal.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar DimTipoTransaccion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Limpia, homologa naturalezas y carga incrementalmente DimTipoTransaccion"
+      DTS:DTSID="{8AC4138E-784C-4542-8F51-E9F163F11585}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar DimTipoTransaccion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - Stg_TipoTransaccion"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset"></property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT IdTipoTransaccion, Codigo, Nombre, RequiereDestino, NaturalezaOrigen, NaturalezaDestino FROM dbo.Stg_TipoTransaccion</property>
+                <property dataType="System.String" name="SqlCommandVariable"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[IdTipoTransaccion]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]"
+                      name="IdTipoTransaccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Codigo]"
+                      codePage="1252" dataType="str" length="20"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[Codigo]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Codigo]"
+                      name="Codigo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="50"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[RequiereDestino]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[RequiereDestino]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[RequiereDestino]"
+                      name="RequiereDestino"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]"
+                      codePage="1252" dataType="str" length="1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaOrigen]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]"
+                      name="NaturalezaOrigen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]"
+                      codePage="1252" dataType="str" length="1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaDestino]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]"
+                      name="NaturalezaDestino"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[IdTipoTransaccion]"
+                      dataType="i4"
+                      name="IdTipoTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[Codigo]"
+                      codePage="1252" dataType="str" length="20"
+                      name="Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252" dataType="str" length="50"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[RequiereDestino]"
+                      dataType="bool"
+                      name="RequiereDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaOrigen]"
+                      codePage="1252" dataType="str" length="1"
+                      name="NaturalezaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].ExternalColumns[NaturalezaDestino]"
+                      codePage="1252" dataType="str" length="1"
+                      name="NaturalezaDestino" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[IdTipoTransaccion]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[IdTipoTransaccion]"
+                      name="IdTipoTransaccion" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[Codigo]"
+                      codePage="1252" dataType="str" length="20"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[Codigo]"
+                      name="Codigo" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="50"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[RequiereDestino]"
+                      dataType="bool"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[RequiereDestino]"
+                      name="RequiereDestino" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[NaturalezaOrigen]"
+                      codePage="1252" dataType="str" length="1"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[NaturalezaOrigen]"
+                      name="NaturalezaOrigen" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[NaturalezaDestino]"
+                      codePage="1252" dataType="str" length="1"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[NaturalezaDestino]"
+                      name="NaturalezaDestino" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Extraidos"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Tipos Extraidos">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_ExtraidosTipo</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Extraidos.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Extraidos.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Extraidos.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Limpiar y Homologar TipoTransaccion"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input].Columns[Codigo]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="Codigo"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Codigo]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input].Columns[Nombre]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="50" cachedName="Nombre"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input].Columns[RequiereDestino]"
+                      cachedDataType="bool" cachedName="RequiereDestino"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[RequiereDestino]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input].Columns[NaturalezaOrigen]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NaturalezaOrigen"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input].Columns[NaturalezaDestino]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NaturalezaDestino"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]"
+                      codePage="1252" dataType="str" length="20"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]"
+                      name="CodigoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,20,1252)([ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Codigo]}) ? &quot;&quot; : [UPPER]([TRIM](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Codigo]})))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,20,1252)(ISNULL(Codigo) ? &quot;&quot; : UPPER(TRIM(Codigo)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]"
+                      codePage="1252" dataType="str" length="50"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]"
+                      name="NombreLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,50,1252)([ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Nombre]}) ? &quot;&quot; : [TRIM](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[Nombre]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,50,1252)(ISNULL(Nombre) ? &quot;&quot; : TRIM(Nombre))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[RequiereDestinoLimpio]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[RequiereDestinoLimpio]"
+                      name="RequiereDestinoLimpio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">[ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[RequiereDestino]}) ? FALSE : #{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[RequiereDestino]}</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">ISNULL(RequiereDestino) ? FALSE : RequiereDestino</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]"
+                      codePage="1252" dataType="str" length="1"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]"
+                      name="NatOrigenLimpia"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,1,1252)([ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]}) || [LEN]([TRIM](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]})) == 0 ? NULL(DT_WSTR,1) : [UPPER]([TRIM](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaOrigen]})))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,1,1252)(ISNULL(NaturalezaOrigen) || LEN(TRIM(NaturalezaOrigen)) == 0 ? NULL(DT_WSTR,1) : UPPER(TRIM(NaturalezaOrigen)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]"
+                      codePage="1252" dataType="str" length="1"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]"
+                      name="NatDestinoLimpia"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,1,1252)([ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]}) || [LEN]([TRIM](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]})) == 0 ? NULL(DT_WSTR,1) : [UPPER]([TRIM](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[NaturalezaDestino]})))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,1,1252)(ISNULL(NaturalezaDestino) || LEN(TRIM(NaturalezaDestino)) == 0 ? NULL(DT_WSTR,1) : UPPER(TRIM(NaturalezaDestino)))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="CS - Validar TipoTransaccion"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input]" name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input].Columns[IdTipoTransaccion]"
+                      cachedDataType="i4" cachedName="IdTipoTransaccion"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input].Columns[CodigoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="CodigoLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="50" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input].Columns[RequiereDestinoLimpio]"
+                      cachedDataType="bool" cachedName="RequiereDestinoLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[RequiereDestinoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input].Columns[NatOrigenLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NatOrigenLimpia"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input].Columns[NatDestinoLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NatDestinoLimpia"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Rechazados]" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="Rechazados" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property containsID="true" dataType="System.String" name="Expression">[ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]}) || #{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]} &lt;= 0 || [LEN](#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]}) == 0 || [LEN](#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]}) == 0 || [ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]}) || (#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]} != &quot;D&quot; &amp;&amp; #{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]} != &quot;C&quot;) || (#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[RequiereDestinoLimpio]} &amp;&amp; ([ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]}) || (#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]} != &quot;D&quot; &amp;&amp; #{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]} != &quot;C&quot;)))</property>
+                    <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">ISNULL(IdTipoTransaccion) || IdTipoTransaccion &lt;= 0 || LEN(CodigoLimpio) == 0 || LEN(NombreLimpio) == 0 || ISNULL(NatOrigenLimpia) || (NatOrigenLimpia != &quot;D&quot; &amp;&amp; NatOrigenLimpia != &quot;C&quot;) || (RequiereDestinoLimpio &amp;&amp; (ISNULL(NatDestinoLimpia) || (NatDestinoLimpia != &quot;D&quot; &amp;&amp; NatDestinoLimpia != &quot;C&quot;)))</property>
+                    <property dataType="System.Int32" name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Validos]" exclusionGroup="1" name="Validos" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property dataType="System.Boolean" name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Conditional Split Error Output]" exclusionGroup="1" isErrorOut="true" name="Conditional Split Error Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Conditional Split Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Conditional Split Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Rechazados"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Tipos Rechazados">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_RechazadosTipo</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Rechazados.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Rechazados.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Rechazados.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              name="SRT - Deduplicar TipoTransaccion"
+              version="1">
+              <properties>
+                <property dataType="System.Boolean" name="EliminateDuplicates">true</property>
+                <property dataType="System.Int32" name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input]" name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input].Columns[IdTipoTransaccion]"
+                      cachedDataType="i4" cachedName="IdTipoTransaccion"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input].Columns[CodigoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="CodigoLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="50" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input].Columns[RequiereDestinoLimpio]"
+                      cachedDataType="bool" cachedName="RequiereDestinoLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[RequiereDestinoLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input].Columns[NatOrigenLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NatOrigenLimpia"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input].Columns[NatDestinoLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NatDestinoLimpia"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output]" isSorted="true" name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[IdTipoTransaccion]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[IdTipoTransaccion]"
+                      name="IdTipoTransaccion" sortKeyPosition="1">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[CodigoLimpio]"
+                      codePage="1252" dataType="str" length="20"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[CodigoLimpio]"
+                      name="CodigoLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NombreLimpio]"
+                      codePage="1252" dataType="str" length="50"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NombreLimpio]"
+                      name="NombreLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[RequiereDestinoLimpio]"
+                      dataType="bool"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[RequiereDestinoLimpio]"
+                      name="RequiereDestinoLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[RequiereDestinoLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NatOrigenLimpia]"
+                      codePage="1252" dataType="str" length="1"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NatOrigenLimpia]"
+                      name="NatOrigenLimpia">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatOrigenLimpia]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NatDestinoLimpia]"
+                      codePage="1252" dataType="str" length="1"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NatDestinoLimpia]"
+                      name="NatDestinoLimpia">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NatDestinoLimpia]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              name="LKP - Existe en DimTipoTransaccion"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT TipoTransaccionKey, IdTipoTransaccion FROM dbo.DimTipoTransaccion</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommandParam" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT TipoTransaccionKey, IdTipoTransaccion FROM dbo.DimTipoTransaccion) [refTable]
+where [refTable].[IdTipoTransaccion] = ?</property>
+                <property dataType="System.Int32" name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+                <property dataType="System.Int32" name="CacheType" typeConverter="CacheType">0</property>
+                <property dataType="System.Int32" name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
+                <property dataType="System.Int32" name="NoMatchCachePercentage">0</property>
+                <property dataType="System.Int32" name="MaxMemoryUsage">25</property>
+                <property dataType="System.Int64" name="MaxMemoryUsage64">25</property>
+                <property dataType="System.String" name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name=&quot;TipoTransaccionKey&quot; dataType=&quot;DT_I4&quot; length=&quot;0&quot; precision=&quot;0&quot; scale=&quot;0&quot; codePage=&quot;0&quot;/&gt;&lt;referenceColumn name=&quot;IdTipoTransaccion&quot; dataType=&quot;DT_I4&quot; length=&quot;0&quot; precision=&quot;0&quot; scale=&quot;0&quot; codePage=&quot;0&quot;/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property containsID="true" dataType="System.String" name="ParameterMap">#{Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[IdTipoTransaccion]};</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Inputs[Lookup Input]" name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Inputs[Lookup Input].Columns[IdTipoTransaccion]"
+                      cachedDataType="i4" cachedName="IdTipoTransaccion"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[IdTipoTransaccion]">
+                      <properties>
+                        <property dataType="System.String" name="JoinToReferenceColumn">IdTipoTransaccion</property>
+                        <property dataType="System.Null" name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Inputs[Lookup Input]">
+                  
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Nuevos"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Tipos Nuevos">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_CargadosTipo</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Nuevos.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Nuevos.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Nuevos.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              name="DST - DimTipoTransaccion"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[dbo].[DimTipoTransaccion]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].Columns[IdTipoTransaccion]"
+                      cachedDataType="i4" cachedName="IdTipoTransaccion"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[IdTipoTransaccion]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[IdTipoTransaccion]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].Columns[CodigoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="CodigoLimpio"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[CodigoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="50" cachedName="NombreLimpio"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NombreLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].Columns[RequiereDestinoLimpio]"
+                      cachedDataType="bool" cachedName="RequiereDestinoLimpio"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[RequiereDestino]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[RequiereDestinoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].Columns[NatOrigenLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NatOrigenLimpia"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaOrigen]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NatOrigenLimpia]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].Columns[NatDestinoLimpia]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="1" cachedName="NatDestinoLimpia"
+                      externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaDestino]"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output].Columns[NatDestinoLimpia]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[TipoTransaccionKey]"
+                      dataType="i4"
+                      name="TipoTransaccionKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[IdTipoTransaccion]"
+                      dataType="i4"
+                      name="IdTipoTransaccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      codePage="1252" dataType="str" length="20"
+                      name="Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      codePage="1252" dataType="str" length="50"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[RequiereDestino]"
+                      dataType="bool"
+                      name="RequiereDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaOrigen]"
+                      codePage="1252" dataType="str" length="1"
+                      name="NaturalezaOrigen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[NaturalezaDestino]"
+                      codePage="1252" dataType="str" length="1"
+                      name="NaturalezaDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]"
+                      dataType="dbTimeStamp2" scale="7"
+                      name="FechaCarga" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Metadatos Error Tipo"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Inputs[Derived Column Input].Columns[IdTipoTransaccion]"
+                      cachedDataType="i4" cachedName="IdTipoTransaccion"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Inputs[Derived Column Input].Columns[CodigoLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="20" cachedName="CodigoLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Inputs[Derived Column Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="50" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      name="ErrIdEjecucion"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">@[User::v_IdEjecucion]</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">@[User::v_IdEjecucion]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      name="ErrNombrePaquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;ETL02_DimSucursal_TipoTransaccion&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;ETL02_DimSucursal_TipoTransaccion&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      name="ErrTablaOrigen"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;dbo.Stg_TipoTransaccion&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;dbo.Stg_TipoTransaccion&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      name="ErrLlaveRegistro"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)([ISNULL](#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]}) ? &quot;NULL&quot; : (DT_WSTR,20)#{Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output].Columns[IdTipoTransaccion]})</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)(ISNULL(IdTipoTransaccion) ? &quot;NULL&quot; : (DT_WSTR,20)IdTipoTransaccion)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      codePage="1252" dataType="str" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      name="ErrMotivo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,500,1252)(&quot;Registro de TipoTransaccion incumple reglas de codigo o naturaleza contable D/C&quot;)</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,500,1252)(&quot;Registro de TipoTransaccion incumple reglas de codigo o naturaleza contable D/C&quot;)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      dataType="wstr" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      name="ErrDatoOriginal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_WSTR,500)(&quot;Codigo=&quot; + (DT_WSTR,25)#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[CodigoLimpio]} + &quot; | Nombre=&quot; + (DT_WSTR,60)#{Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output].Columns[NombreLimpio]})</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,500)(&quot;Codigo=&quot; + (DT_WSTR,25)CodigoLimpio + &quot; | Nombre=&quot; + (DT_WSTR,60)NombreLimpio)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Registra filas rechazadas en BFN_Stage.dbo.Ctl_Errores"
+              name="CMD - Registrar Error Tipo"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="2">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">EXEC dbo.usp_Error_Registrar
+    @IdEjecucion = ?,
+    @NombrePaquete = ?,
+    @TablaOrigen = ?,
+    @LlaveRegistro = ?,
+    @Motivo = ?,
+    @DatoOriginal = ?</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].Columns[ErrIdEjecucion]" cachedDataType="i4" cachedName="ErrIdEjecucion" externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrIdEjecucion]" />
+                    <inputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].Columns[ErrNombrePaquete]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrNombrePaquete" externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrNombrePaquete]" />
+                    <inputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].Columns[ErrTablaOrigen]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrTablaOrigen" externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrTablaOrigen]" />
+                    <inputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].Columns[ErrLlaveRegistro]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrLlaveRegistro" externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]" />
+                    <inputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].Columns[ErrMotivo]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ErrMotivo" externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrMotivo]" />
+                    <inputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].Columns[ErrDatoOriginal]" cachedDataType="wstr" cachedLength="500" cachedName="ErrDatoOriginal" externalMetadataColumnId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" lineageId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output].Columns[ErrDatoOriginal]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" dataType="i4" name="@IdEjecucion">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">81</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" codePage="1252" dataType="str" length="100" name="@NombrePaquete">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" codePage="1252" dataType="str" length="100" name="@TablaOrigen">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" codePage="1252" dataType="str" length="100" name="@LlaveRegistro">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" codePage="1252" dataType="str" length="500" name="@Motivo">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" dataType="wstr" length="500" name="@DatoOriginal">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Outputs[OLE DB Command Output]" exclusionGroup="1" name="OLE DB Command Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Outputs[OLE DB Command Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Command Error Output" synchronousInputId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[OLE DB Source Output]" endId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Extraidos.Inputs[Row Count Input 1]" name="OLE DB Source Output" startId="Package\DFT - Cargar DimTipoTransaccion\SRC - Stg_TipoTransaccion.Outputs[OLE DB Source Output]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Row Count Output 1]" endId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Extraidos.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Derived Column Output]" endId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Inputs[Conditional Split Input]" name="Derived Column Output" startId="Package\DFT - Cargar DimTipoTransaccion\DC - Limpiar y Homologar TipoTransaccion.Outputs[Derived Column Output]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Rechazados]" endId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Rechazados.Inputs[Row Count Input 1]" name="Rechazados" startId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Rechazados]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Validos]" endId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Inputs[Sort Input]" name="Validos" startId="Package\DFT - Cargar DimTipoTransaccion\CS - Validar TipoTransaccion.Outputs[Validos]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Sort Output]" endId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Inputs[Lookup Input]" name="Sort Output" startId="Package\DFT - Cargar DimTipoTransaccion\SRT - Deduplicar TipoTransaccion.Outputs[Sort Output]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Lookup No Match Output]" endId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Nuevos.Inputs[Row Count Input 1]" name="Lookup No Match Output" startId="Package\DFT - Cargar DimTipoTransaccion\LKP - Existe en DimTipoTransaccion.Outputs[Lookup No Match Output]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Row Count Output 11]" endId="Package\DFT - Cargar DimTipoTransaccion\DST - DimTipoTransaccion.Inputs[OLE DB Destination Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Nuevos.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Row Count Output ErrTip]" endId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimTipoTransaccion\RC - Contar Tipos Rechazados.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimTipoTransaccion.Paths[Derived Column Output ErrTip]" endId="Package\DFT - Cargar DimTipoTransaccion\CMD - Registrar Error Tipo.Inputs[OLE DB Command Input]" name="Derived Column Output" startId="Package\DFT - Cargar DimTipoTransaccion\DC - Metadatos Error Tipo.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Fin Auditoria Exito"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Actualiza metricas y cierra ejecucion exitosa en Ctl_AuditoriaETL"
+      DTS:DTSID="{E3910F71-D771-4E59-AC49-CBCBFCBD7716}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Fin Auditoria Exito"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9F318B24-7C94-4FA0-8BFF-E23553608C05}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Fin @IdEjecucion = ?, @Extraidos = ?, @Cargados = ?, @Rechazados = ?, @Estado = 'Exitoso', @Mensaje = 'Carga de DimSucursal y DimTipoTransaccion completada con exito';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::v_TotalExtraidos" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="2" SQLTask:DtsVariableName="User::v_TotalCargados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="3" SQLTask:DtsVariableName="User::v_TotalRechazados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1DA69355-452C-4A93-BE88-DCA3B9EC09B0}"
+      DTS:From="Package\DFT - Cargar DimSucursal"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT - Cargar DimTipoTransaccion" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint Audit Ini]" DTS:CreationName="" DTS:DTSID="{046F0B06-17F5-4C7B-B513-C92E5778566B}" DTS:From="Package\SQL - Inicio Auditoria" DTS:LogicalAnd="True" DTS:ObjectName="Constraint Audit Ini" DTS:To="Package\DFT - Cargar DimSucursal" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint Audit Fin]" DTS:CreationName="" DTS:DTSID="{51CF658D-F97B-42C1-9242-2502E69CF23C}" DTS:From="Package\DFT - Cargar DimTipoTransaccion" DTS:LogicalAnd="True" DTS:ObjectName="Constraint Audit Fin" DTS:To="Package\SQL - Fin Auditoria Exito" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{F681A780-4A89-452D-A545-21D97F47281E}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{C32BB390-2C30-4547-A87A-BE86C9C57197}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+          <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Fin Auditoria Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Registra estado Error en Ctl_AuditoriaETL ante fallo del paquete"
+          DTS:DTSID="{8B7BB111-889B-4EF7-ABC4-419D063C0D69}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Fin Auditoria Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{9F318B24-7C94-4FA0-8BFF-E23553608C05}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Fin @IdEjecucion = ?, @Extraidos = ?, @Cargados = ?, @Rechazados = ?, @Estado = 'Error', @Mensaje = 'Error durante la ejecucion de ETL02_DimSucursal_TipoTransaccion';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::v_TotalExtraidos" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="2" SQLTask:DtsVariableName="User::v_TotalCargados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="3" SQLTask:DtsVariableName="User::v_TotalRechazados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

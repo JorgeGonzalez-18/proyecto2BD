@@ -1,0 +1,1321 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 4:30:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ALEJANDRO"
+  DTS:CreatorName="ALEJANDRO\aleja"
+  DTS:DTSID="{D4A9ABBB-8D30-4CBB-A354-4B5EBBAA02F0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="ETL02_DimFecha_Moneda"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{B51199BC-CBA3-403F-8C30-AA75F416EE82}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BFN_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B156E32A-5581-4037-8E09-F033986A59A2}"
+      DTS:ObjectName="BFN_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL02_DimFecha_Moneda-{B156E32A-5581-4037-8E09-F033986A59A2}localhost.BFN_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BFN_Stage]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D0786768-4564-4530-A464-716C5E8036DA}"
+      DTS:ObjectName="BFN_Stage">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BFN_Stage;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL02_DimFecha_Moneda-{D0786768-4564-4530-A464-716C5E8036DA}localhost.BFN_Stage;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{0F0123F6-29B2-48FC-8039-4E07DC8F1110}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_ExtraidosFecha">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{C1768D9B-CCDC-432A-A920-82C09941BC8D}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_CargadosFecha">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{930ED4E0-C868-4E7F-A6BD-56584EBCE951}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_ExtraidosMoneda">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{157C120A-F60A-47E8-A508-4A0F601A5502}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_CargadosMoneda">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{4DEE1A9A-2B0F-438D-93D8-DCB3EFAFD0B5}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_RechazadosMoneda">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{4FAE5ED2-B680-48D6-BC30-9ED112F0D9C9}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="v_IdEjecucion"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{966959D5-589E-4CC2-BF31-F5B8D405C748}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_ExtraidosFecha] + @[User::v_ExtraidosMoneda]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalExtraidos"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{B3D22ABD-43C6-406F-8BBA-BEB38565EE0C}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_CargadosFecha] + @[User::v_CargadosMoneda]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalCargados"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{D8DA2D63-EFE0-417D-98F2-88F267F74524}" DTS:EvaluateAsExpression="True" DTS:Expression="@[User::v_RechazadosMoneda]" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="v_TotalRechazados"><DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue></DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Inicio Auditoria"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Registra inicio de ejecucion en Ctl_AuditoriaETL"
+      DTS:DTSID="{A6813D67-BA27-4900-B6BD-C2C933B02A2E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Inicio Auditoria"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D0786768-4564-4530-A464-716C5E8036DA}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Inicio @NombrePaquete = 'ETL02_DimFecha_Moneda', @IdEjecucion = ? OUTPUT;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Output" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Asegurar Miembro Desconocido DimFecha"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Garantiza la existencia del registro centinela -1 en DimFecha"
+      DTS:DTSID="{3B56E8B6-D8C9-44D6-BA03-893CB7580E01}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Asegurar Miembro Desconocido DimFecha"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B156E32A-5581-4037-8E09-F033986A59A2}"
+          SQLTask:SqlStatementSource="IF NOT EXISTS (SELECT 1 FROM dbo.DimFecha WHERE FechaKey = -1)&#xA;BEGIN&#xA;    INSERT INTO dbo.DimFecha (FechaKey, Fecha, Anio, Trimestre, Mes, NombreMes, Dia, DiaSemana, NombreDia, EsFinDeMes)&#xA;    VALUES (-1, '1900-01-01', 1900, 1, 1, 'No definido', 1, 1, 'No definido', 0);&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Generar y Cargar DimFecha"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Genera el calendario dimensional y carga incrementalmente DimFecha"
+      DTS:DTSID="{419D18B5-32CD-4D9A-9786-1A9D39E54F2E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Generar y Cargar DimFecha"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component
+              refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - Generar Calendario"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset"></property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH N0 AS (SELECT 1 AS c UNION ALL SELECT 1),
+N1 AS (SELECT 1 AS c FROM N0 a CROSS JOIN N0 b),
+N2 AS (SELECT 1 AS c FROM N1 a CROSS JOIN N1 b),
+N3 AS (SELECT 1 AS c FROM N2 a CROSS JOIN N2 b),
+N4 AS (SELECT 1 AS c FROM N3 a CROSS JOIN N3 b),
+Nums AS (SELECT TOP (2922) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) - 1 AS n FROM N4),
+Fechas AS (
+    SELECT DATEADD(DAY, n, CAST('2020-01-01' AS date)) AS Fecha FROM Nums
+)
+SELECT
+    CAST(CONVERT(char(8), Fecha, 112) AS int) AS FechaKey,
+    Fecha,
+    CAST(YEAR(Fecha) AS smallint) AS Anio,
+    CAST(DATEPART(QUARTER, Fecha) AS tinyint) AS Trimestre,
+    CAST(MONTH(Fecha) AS tinyint) AS Mes,
+    CAST(CASE MONTH(Fecha)
+        WHEN 1 THEN 'Enero' WHEN 2 THEN 'Febrero' WHEN 3 THEN 'Marzo'
+        WHEN 4 THEN 'Abril' WHEN 5 THEN 'Mayo' WHEN 6 THEN 'Junio'
+        WHEN 7 THEN 'Julio' WHEN 8 THEN 'Agosto' WHEN 9 THEN 'Septiembre'
+        WHEN 10 THEN 'Octubre' WHEN 11 THEN 'Noviembre' WHEN 12 THEN 'Diciembre'
+    END AS varchar(15)) AS NombreMes,
+    CAST(DAY(Fecha) AS tinyint) AS Dia,
+    CAST(((DATEPART(WEEKDAY, Fecha) + @@DATEFIRST - 2) % 7) + 1 AS tinyint) AS DiaSemana,
+    CAST(CASE ((DATEPART(WEEKDAY, Fecha) + @@DATEFIRST - 2) % 7) + 1
+        WHEN 1 THEN 'Lunes' WHEN 2 THEN 'Martes' WHEN 3 THEN 'Miercoles'
+        WHEN 4 THEN 'Jueves' WHEN 5 THEN 'Viernes' WHEN 6 THEN 'Sabado'
+        WHEN 7 THEN 'Domingo'
+    END AS varchar(15)) AS NombreDia,
+    CAST(CASE WHEN Fecha = EOMONTH(Fecha) THEN 1 ELSE 0 END AS bit) AS EsFinDeMes
+FROM Fechas</property>
+                <property dataType="System.String" name="SqlCommandVariable"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[FechaKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[FechaKey]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[FechaKey]"
+                      name="FechaKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Anio]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Anio]"
+                      name="Anio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Trimestre]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Trimestre]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Trimestre]"
+                      name="Trimestre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Mes]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Mes]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[NombreMes]"
+                      codePage="1252" dataType="str" length="15"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[NombreMes]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[NombreMes]"
+                      name="NombreMes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Dia]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Dia]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Dia]"
+                      name="Dia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[DiaSemana]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[DiaSemana]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[DiaSemana]"
+                      name="DiaSemana"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[NombreDia]"
+                      codePage="1252" dataType="str" length="15"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[NombreDia]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[NombreDia]"
+                      name="NombreDia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[EsFinDeMes]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[EsFinDeMes]"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[EsFinDeMes]"
+                      name="EsFinDeMes"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[FechaKey]"
+                      dataType="i4"
+                      name="FechaKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      dataType="i2"
+                      name="Anio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Trimestre]"
+                      dataType="ui1"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Mes]"
+                      dataType="ui1"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[NombreMes]"
+                      codePage="1252" dataType="str" length="15"
+                      name="NombreMes" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[Dia]"
+                      dataType="ui1"
+                      name="Dia" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[DiaSemana]"
+                      dataType="ui1"
+                      name="DiaSemana" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[NombreDia]"
+                      codePage="1252" dataType="str" length="15"
+                      name="NombreDia" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].ExternalColumns[EsFinDeMes]"
+                      dataType="bool"
+                      name="EsFinDeMes" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[FechaKey]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[FechaKey]"
+                      name="FechaKey" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      dataType="i2"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      name="Anio" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Trimestre]"
+                      dataType="ui1"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Trimestre]"
+                      name="Trimestre" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Mes]"
+                      dataType="ui1"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[NombreMes]"
+                      codePage="1252" dataType="str" length="15"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[NombreMes]"
+                      name="NombreMes" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Dia]"
+                      dataType="ui1"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[Dia]"
+                      name="Dia" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[DiaSemana]"
+                      dataType="ui1"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[DiaSemana]"
+                      name="DiaSemana" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[NombreDia]"
+                      codePage="1252" dataType="str" length="15"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[NombreDia]"
+                      name="NombreDia" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[EsFinDeMes]"
+                      dataType="bool"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[EsFinDeMes]"
+                      name="EsFinDeMes" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Extraidas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Fechas Extraidas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_ExtraidosFecha</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Extraidas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Extraidas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              name="LKP - Existe en DimFecha"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT FechaKey FROM dbo.DimFecha</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommandParam" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT FechaKey FROM dbo.DimFecha) [refTable]
+where [refTable].[FechaKey] = ?</property>
+                <property dataType="System.Int32" name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+                <property dataType="System.Int32" name="CacheType" typeConverter="CacheType">0</property>
+                <property dataType="System.Int32" name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
+                <property dataType="System.Int32" name="NoMatchCachePercentage">0</property>
+                <property dataType="System.Int32" name="MaxMemoryUsage">25</property>
+                <property dataType="System.Int64" name="MaxMemoryUsage64">25</property>
+                <property dataType="System.String" name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="FechaKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property containsID="true" dataType="System.String" name="ParameterMap">#{Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[FechaKey]};</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Inputs[Lookup Input]" name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Inputs[Lookup Input].Columns[FechaKey]"
+                      cachedDataType="i4"
+                      cachedName="FechaKey"
+                      lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[FechaKey]">
+                      <properties>
+                        <property dataType="System.String" name="JoinToReferenceColumn">FechaKey</property>
+                        <property dataType="System.Null" name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Nuevas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Fechas Nuevas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_CargadosFecha</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Nuevas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Nuevas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Nuevas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              name="DST - DimFecha"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[dbo].[DimFecha]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[FechaKey]" cachedDataType="i4" cachedName="FechaKey" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[FechaKey]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[FechaKey]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[Fecha]" cachedDataType="dbDate" cachedName="Fecha" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Fecha]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[Anio]" cachedDataType="i2" cachedName="Anio" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Anio]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Anio]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[Trimestre]" cachedDataType="ui1" cachedName="Trimestre" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Trimestre]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Trimestre]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[Mes]" cachedDataType="ui1" cachedName="Mes" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Mes]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Mes]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[NombreMes]" cachedCodepage="1252" cachedDataType="str" cachedLength="15" cachedName="NombreMes" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[NombreMes]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[NombreMes]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[Dia]" cachedDataType="ui1" cachedName="Dia" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Dia]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[Dia]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[DiaSemana]" cachedDataType="ui1" cachedName="DiaSemana" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[DiaSemana]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[DiaSemana]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[NombreDia]" cachedCodepage="1252" cachedDataType="str" cachedLength="15" cachedName="NombreDia" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[NombreDia]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[NombreDia]" />
+                    <inputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].Columns[EsFinDeMes]" cachedDataType="bool" cachedName="EsFinDeMes" externalMetadataColumnId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[EsFinDeMes]" lineageId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output].Columns[EsFinDeMes]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[FechaKey]" dataType="i4" name="FechaKey" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]" dataType="dbDate" name="Fecha" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Anio]" dataType="i2" name="Anio" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Trimestre]" dataType="ui1" name="Trimestre" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Mes]" dataType="ui1" name="Mes" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[NombreMes]" codePage="1252" dataType="str" length="15" name="NombreMes" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[Dia]" dataType="ui1" name="Dia" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[DiaSemana]" dataType="ui1" name="DiaSemana" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[NombreDia]" codePage="1252" dataType="str" length="15" name="NombreDia" />
+                    <externalMetadataColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input].ExternalColumns[EsFinDeMes]" dataType="bool" name="EsFinDeMes" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT - Generar y Cargar DimFecha.Paths[OLE DB Source Output]" endId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Extraidas.Inputs[Row Count Input 1]" name="OLE DB Source Output" startId="Package\DFT - Generar y Cargar DimFecha\SRC - Generar Calendario.Outputs[OLE DB Source Output]" />
+            <path refId="Package\DFT - Generar y Cargar DimFecha.Paths[Row Count Output 1]" endId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Inputs[Lookup Input]" name="Row Count Output 1" startId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Extraidas.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Generar y Cargar DimFecha.Paths[Lookup No Match Output]" endId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Nuevas.Inputs[Row Count Input 1]" name="Lookup No Match Output" startId="Package\DFT - Generar y Cargar DimFecha\LKP - Existe en DimFecha.Outputs[Lookup No Match Output]" />
+            <path refId="Package\DFT - Generar y Cargar DimFecha.Paths[Row Count Output 11]" endId="Package\DFT - Generar y Cargar DimFecha\DST - DimFecha.Inputs[OLE DB Destination Input]" name="Row Count Output 1" startId="Package\DFT - Generar y Cargar DimFecha\RC - Contar Fechas Nuevas.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar DimMoneda"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Limpia, valida y carga incrementalmente DimMoneda desde Stg_Moneda"
+      DTS:DTSID="{D8DC2E5F-F20A-4A70-9F0F-E7C155E1B610}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar DimMoneda"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - Stg_Moneda"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset"></property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT IdMoneda, CodigoISO, Nombre, EsBase FROM dbo.Stg_Moneda</property>
+                <property dataType="System.String" name="SqlCommandVariable"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]"
+                      name="IdMoneda"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[CodigoISO]"
+                      codePage="1252" dataType="str" length="3"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[CodigoISO]"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[CodigoISO]"
+                      name="CodigoISO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="40"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[EsBase]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[EsBase]"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[EsBase]"
+                      name="EsBase"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[IdMoneda]"
+                      dataType="i4"
+                      name="IdMoneda" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[CodigoISO]"
+                      codePage="1252" dataType="str" length="3"
+                      name="CodigoISO" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      codePage="1252" dataType="str" length="40"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].ExternalColumns[EsBase]"
+                      dataType="bool"
+                      name="EsBase" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[IdMoneda]"
+                      name="IdMoneda" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[CodigoISO]"
+                      codePage="1252" dataType="str" length="3"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[CodigoISO]"
+                      name="CodigoISO" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      codePage="1252" dataType="str" length="40"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[EsBase]"
+                      dataType="bool"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[EsBase]"
+                      name="EsBase" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Extraidas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Monedas Extraidas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_ExtraidosMoneda</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Extraidas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Extraidas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Extraidas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Limpiar Moneda"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Inputs[Derived Column Input].Columns[CodigoISO]" cachedCodepage="1252" cachedDataType="str" cachedLength="3" cachedName="CodigoISO" lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[CodigoISO]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Inputs[Derived Column Input].Columns[Nombre]" cachedCodepage="1252" cachedDataType="str" cachedLength="40" cachedName="Nombre" lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Inputs[Derived Column Input].Columns[EsBase]" cachedDataType="bool" cachedName="EsBase" lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[EsBase]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]" codePage="1252" dataType="str" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" length="3" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]" name="CodigoISOLimpio" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,3,1252)([ISNULL](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[CodigoISO]}) ? "" : [UPPER]([TRIM](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[CodigoISO]})))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,3,1252)(ISNULL(CodigoISO) ? "" : UPPER(TRIM(CodigoISO)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]" codePage="1252" dataType="str" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" length="40" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]" name="NombreLimpio" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,40,1252)([ISNULL](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[Nombre]}) ? "" : [TRIM](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[Nombre]}))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,40,1252)(ISNULL(Nombre) ? "" : TRIM(Nombre))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[EsBaseLimpio]" dataType="bool" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[EsBaseLimpio]" name="EsBaseLimpio" truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">[ISNULL](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[EsBase]}) ? FALSE : #{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[EsBase]}</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">ISNULL(EsBase) ? FALSE : EsBase</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="CS - Validar Moneda"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input]" name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input].Columns[IdMoneda]" cachedDataType="i4" cachedName="IdMoneda" lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input].Columns[CodigoISOLimpio]" cachedCodepage="1252" cachedDataType="str" cachedLength="3" cachedName="CodigoISOLimpio" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input].Columns[NombreLimpio]" cachedCodepage="1252" cachedDataType="str" cachedLength="40" cachedName="NombreLimpio" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Rechazados]" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" exclusionGroup="1" name="Rechazados" synchronousInputId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input]" truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property containsID="true" dataType="System.String" name="Expression">[ISNULL](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]}) || #{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]} &lt;= 0 || [LEN](#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]}) != 3 || [LEN](#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]}) == 0</property>
+                    <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">ISNULL(IdMoneda) || IdMoneda &lt;= 0 || LEN(CodigoISOLimpio) != 3 || LEN(NombreLimpio) == 0</property>
+                    <property dataType="System.Int32" name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Validos]" exclusionGroup="1" name="Validos" synchronousInputId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property dataType="System.Boolean" name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Conditional Split Error Output]" exclusionGroup="1" isErrorOut="true" name="Conditional Split Error Output" synchronousInputId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Conditional Split Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Conditional Split Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Conditional Split Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Rechazadas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Monedas Rechazadas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_RechazadosMoneda</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Rechazadas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Rechazadas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Rechazadas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              name="SRT - Deduplicar Moneda"
+              version="1">
+              <properties>
+                <property dataType="System.Boolean" name="EliminateDuplicates">true</property>
+                <property dataType="System.Int32" name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Inputs[Sort Input]" name="Sort Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Inputs[Sort Input].Columns[IdMoneda]" cachedDataType="i4" cachedName="IdMoneda" lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Inputs[Sort Input].Columns[CodigoISOLimpio]" cachedCodepage="1252" cachedDataType="str" cachedLength="3" cachedName="CodigoISOLimpio" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Inputs[Sort Input].Columns[NombreLimpio]" cachedCodepage="1252" cachedDataType="str" cachedLength="40" cachedName="NombreLimpio" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Inputs[Sort Input].Columns[EsBaseLimpio]" cachedDataType="bool" cachedName="EsBaseLimpio" lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[EsBaseLimpio]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output]" isSorted="true" name="Sort Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[IdMoneda]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[IdMoneda]" name="IdMoneda" sortKeyPosition="1">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[CodigoISOLimpio]" codePage="1252" dataType="str" length="3" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[CodigoISOLimpio]" name="CodigoISOLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[NombreLimpio]" codePage="1252" dataType="str" length="40" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[NombreLimpio]" name="NombreLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[EsBaseLimpio]" dataType="bool" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[EsBaseLimpio]" name="EsBaseLimpio">
+                      <properties>
+                        <property containsID="true" dataType="System.Int32" name="SortColumnId">#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[EsBaseLimpio]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              name="LKP - Existe en DimMoneda"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT MonedaKey, IdMoneda FROM dbo.DimMoneda</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommandParam" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT MonedaKey, IdMoneda FROM dbo.DimMoneda) [refTable]
+where [refTable].[IdMoneda] = ?</property>
+                <property dataType="System.Int32" name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+                <property dataType="System.Int32" name="CacheType" typeConverter="CacheType">0</property>
+                <property dataType="System.Int32" name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">1</property>
+                <property dataType="System.Int32" name="NoMatchCachePercentage">0</property>
+                <property dataType="System.Int32" name="MaxMemoryUsage">25</property>
+                <property dataType="System.Int64" name="MaxMemoryUsage64">25</property>
+                <property dataType="System.String" name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="MonedaKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="IdMoneda" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property containsID="true" dataType="System.String" name="ParameterMap">#{Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[IdMoneda]};</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Inputs[Lookup Input]" name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Inputs[Lookup Input].Columns[IdMoneda]"
+                      cachedDataType="i4"
+                      cachedName="IdMoneda"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[IdMoneda]">
+                      <properties>
+                        <property dataType="System.String" name="JoinToReferenceColumn">IdMoneda</property>
+                        <property dataType="System.Null" name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Nuevas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="RC - Contar Monedas Nuevas">
+              <properties>
+                <property dataType="System.String" name="VariableName">User::v_CargadosMoneda</property>
+              </properties>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Nuevas.Inputs[Row Count Input 1]" hasSideEffects="true" name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Nuevas.Outputs[Row Count Output 1]" name="Row Count Output 1" synchronousInputId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Nuevas.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              name="DST - DimMoneda"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowset">[dbo].[DimMoneda]</property>
+                <property dataType="System.String" name="OpenRowsetVariable"></property>
+                <property dataType="System.String" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].Columns[IdMoneda]" cachedDataType="i4" cachedName="IdMoneda" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[IdMoneda]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].Columns[CodigoISOLimpio]" cachedCodepage="1252" cachedDataType="str" cachedLength="3" cachedName="CodigoISOLimpio" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[CodigoISO]" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[CodigoISOLimpio]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].Columns[NombreLimpio]" cachedCodepage="1252" cachedDataType="str" cachedLength="40" cachedName="NombreLimpio" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[NombreLimpio]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].Columns[EsBaseLimpio]" cachedDataType="bool" cachedName="EsBaseLimpio" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[EsBase]" lineageId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output].Columns[EsBaseLimpio]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[MonedaKey]" dataType="i4" name="MonedaKey" />
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[IdMoneda]" dataType="i4" name="IdMoneda" />
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[CodigoISO]" codePage="1252" dataType="str" length="3" name="CodigoISO" />
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]" codePage="1252" dataType="str" length="40" name="Nombre" />
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[EsBase]" dataType="bool" name="EsBase" />
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input].ExternalColumns[FechaCarga]" dataType="dbTimeStamp2" name="FechaCarga" scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              name="DC - Metadatos Error Moneda"
+              usesDispositions="true">
+              <inputs>
+                <input refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Inputs[Derived Column Input].Columns[IdMoneda]"
+                      cachedDataType="i4" cachedName="IdMoneda"
+                      lineageId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Inputs[Derived Column Input].Columns[CodigoISOLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="3" cachedName="CodigoISOLimpio"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Inputs[Derived Column Input].Columns[NombreLimpio]"
+                      cachedCodepage="1252" cachedDataType="str" cachedLength="40" cachedName="NombreLimpio"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output]" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrIdEjecucion]"
+                      name="ErrIdEjecucion"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">@[User::v_IdEjecucion]</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">@[User::v_IdEjecucion]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrNombrePaquete]"
+                      name="ErrNombrePaquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;ETL02_DimFecha_Moneda&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;ETL02_DimFecha_Moneda&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrTablaOrigen]"
+                      name="ErrTablaOrigen"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)&quot;dbo.Stg_Moneda&quot;</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)&quot;dbo.Stg_Moneda&quot;</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      codePage="1252" dataType="str" length="100"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]"
+                      name="ErrLlaveRegistro"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,100,1252)([ISNULL](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]}) ? &quot;NULL&quot; : (DT_WSTR,20)#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]})</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,100,1252)(ISNULL(IdMoneda) ? &quot;NULL&quot; : (DT_WSTR,20)IdMoneda)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      codePage="1252" dataType="str" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrMotivo]"
+                      name="ErrMotivo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_STR,500,1252)([ISNULL](#{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]}) || #{Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output].Columns[IdMoneda]} &lt;= 0 ? &quot;IdMoneda nulo o invalido&quot; : ([LEN](#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]}) != 3 ? &quot;CodigoISO debe tener 3 caracteres&quot; : &quot;Nombre de moneda vacio&quot;))</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_STR,500,1252)(ISNULL(IdMoneda) || IdMoneda &lt;= 0 ? &quot;IdMoneda nulo o invalido&quot; : (LEN(CodigoISOLimpio) != 3 ? &quot;CodigoISO debe tener 3 caracteres&quot; : &quot;Nombre de moneda vacio&quot;))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      dataType="wstr" length="500"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrDatoOriginal]"
+                      name="ErrDatoOriginal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property containsID="true" dataType="System.String" name="Expression">(DT_WSTR,500)(&quot;CodigoISO=&quot; + (DT_WSTR,10)#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[CodigoISOLimpio]} + &quot; | Nombre=&quot; + (DT_WSTR,50)#{Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output].Columns[NombreLimpio]})</property>
+                        <property containsID="true" dataType="System.String" expressionType="Notify" name="FriendlyExpression">(DT_WSTR,500)(&quot;CodigoISO=&quot; + (DT_WSTR,10)CodigoISOLimpio + &quot; | Nombre=&quot; + (DT_WSTR,50)NombreLimpio)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Error Output]" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Registra filas rechazadas en BFN_Stage.dbo.Ctl_Errores"
+              name="CMD - Registrar Error Moneda"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="2">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">EXEC dbo.usp_Error_Registrar
+    @IdEjecucion = ?,
+    @NombrePaquete = ?,
+    @TablaOrigen = ?,
+    @LlaveRegistro = ?,
+    @Motivo = ?,
+    @DatoOriginal = ?</property>
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BFN_Stage]"
+                  connectionManagerRefId="Package.ConnectionManagers[BFN_Stage]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].Columns[ErrIdEjecucion]" cachedDataType="i4" cachedName="ErrIdEjecucion" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrIdEjecucion]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].Columns[ErrNombrePaquete]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrNombrePaquete" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrNombrePaquete]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].Columns[ErrTablaOrigen]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrTablaOrigen" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrTablaOrigen]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].Columns[ErrLlaveRegistro]" cachedCodepage="1252" cachedDataType="str" cachedLength="100" cachedName="ErrLlaveRegistro" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrLlaveRegistro]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].Columns[ErrMotivo]" cachedCodepage="1252" cachedDataType="str" cachedLength="500" cachedName="ErrMotivo" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrMotivo]" />
+                    <inputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].Columns[ErrDatoOriginal]" cachedDataType="wstr" cachedLength="500" cachedName="ErrDatoOriginal" externalMetadataColumnId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" lineageId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output].Columns[ErrDatoOriginal]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@IdEjecucion]" dataType="i4" name="@IdEjecucion">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">81</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@NombrePaquete]" codePage="1252" dataType="str" length="100" name="@NombrePaquete">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@TablaOrigen]" codePage="1252" dataType="str" length="100" name="@TablaOrigen">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@LlaveRegistro]" codePage="1252" dataType="str" length="100" name="@LlaveRegistro">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@Motivo]" codePage="1252" dataType="str" length="500" name="@Motivo">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input].ExternalColumns[@DatoOriginal]" dataType="wstr" length="500" name="@DatoOriginal">
+                      <properties><property dataType="System.Int32" name="DBParamInfoFlags">65</property></properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Outputs[OLE DB Command Output]" exclusionGroup="1" name="OLE DB Command Output" synchronousInputId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Outputs[OLE DB Command Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Command Error Output" synchronousInputId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Outputs[OLE DB Command Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[OLE DB Source Output]" endId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Extraidas.Inputs[Row Count Input 1]" name="OLE DB Source Output" startId="Package\DFT - Cargar DimMoneda\SRC - Stg_Moneda.Outputs[OLE DB Source Output]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Row Count Output 1]" endId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Extraidas.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Derived Column Output]" endId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Inputs[Conditional Split Input]" name="Derived Column Output" startId="Package\DFT - Cargar DimMoneda\DC - Limpiar Moneda.Outputs[Derived Column Output]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Rechazados]" endId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Rechazadas.Inputs[Row Count Input 1]" name="Rechazados" startId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Rechazados]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Validos]" endId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Inputs[Sort Input]" name="Validos" startId="Package\DFT - Cargar DimMoneda\CS - Validar Moneda.Outputs[Validos]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Sort Output]" endId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Inputs[Lookup Input]" name="Sort Output" startId="Package\DFT - Cargar DimMoneda\SRT - Deduplicar Moneda.Outputs[Sort Output]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Lookup No Match Output]" endId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Nuevas.Inputs[Row Count Input 1]" name="Lookup No Match Output" startId="Package\DFT - Cargar DimMoneda\LKP - Existe en DimMoneda.Outputs[Lookup No Match Output]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Row Count Output 11]" endId="Package\DFT - Cargar DimMoneda\DST - DimMoneda.Inputs[OLE DB Destination Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Nuevas.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Row Count Output ErrMon]" endId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Inputs[Derived Column Input]" name="Row Count Output 1" startId="Package\DFT - Cargar DimMoneda\RC - Contar Monedas Rechazadas.Outputs[Row Count Output 1]" />
+            <path refId="Package\DFT - Cargar DimMoneda.Paths[Derived Column Output ErrMon]" endId="Package\DFT - Cargar DimMoneda\CMD - Registrar Error Moneda.Inputs[OLE DB Command Input]" name="Derived Column Output" startId="Package\DFT - Cargar DimMoneda\DC - Metadatos Error Moneda.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Fin Auditoria Exito"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Actualiza metricas y cierra ejecucion exitosa en Ctl_AuditoriaETL"
+      DTS:DTSID="{BBD6204E-68EC-49CF-B067-63FE1BA18EF1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Fin Auditoria Exito"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D0786768-4564-4530-A464-716C5E8036DA}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Fin @IdEjecucion = ?, @Extraidos = ?, @Cargados = ?, @Rechazados = ?, @Estado = 'Exitoso', @Mensaje = 'Carga de DimFecha y DimMoneda completada con exito';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::v_TotalExtraidos" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="2" SQLTask:DtsVariableName="User::v_TotalCargados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="3" SQLTask:DtsVariableName="User::v_TotalRechazados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{EDAA4F0B-5E41-48FF-AA80-CFA5EB5CDACF}"
+      DTS:From="Package\SQL - Asegurar Miembro Desconocido DimFecha"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT - Generar y Cargar DimFecha" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E56A6FC2-D4F4-4DA7-A316-F3062BBA0CC3}"
+      DTS:From="Package\DFT - Generar y Cargar DimFecha"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DFT - Cargar DimMoneda" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint Audit Ini]" DTS:CreationName="" DTS:DTSID="{6C900FCD-25C7-4757-9F43-02A5A6096C6F}" DTS:From="Package\SQL - Inicio Auditoria" DTS:LogicalAnd="True" DTS:ObjectName="Constraint Audit Ini" DTS:To="Package\SQL - Asegurar Miembro Desconocido DimFecha" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint Audit Fin]" DTS:CreationName="" DTS:DTSID="{867C3F54-7249-418B-A166-023AF7773707}" DTS:From="Package\DFT - Cargar DimMoneda" DTS:LogicalAnd="True" DTS:ObjectName="Constraint Audit Fin" DTS:To="Package\SQL - Fin Auditoria Exito" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{DAB71203-7EAB-47A8-B52B-3643EFB54B29}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable DTS:CreationName="" DTS:Description="The propagate property of the event" DTS:DTSID="{52F8B51A-3DDE-4328-85F7-1EF0C41E1EF7}" DTS:IncludeInDebugDump="6789" DTS:Namespace="System" DTS:ObjectName="Propagate">
+          <DTS:VariableValue DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Fin Auditoria Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Registra estado Error en Ctl_AuditoriaETL ante fallo del paquete"
+          DTS:DTSID="{08447382-3E38-4D06-A4FA-C9BA94F56CA2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Fin Auditoria Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D0786768-4564-4530-A464-716C5E8036DA}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_Auditoria_Fin @IdEjecucion = ?, @Extraidos = ?, @Cargados = ?, @Rechazados = ?, @Estado = 'Error', @Mensaje = 'Error durante la ejecucion de ETL02_DimFecha_Moneda';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::v_IdEjecucion" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::v_TotalExtraidos" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="2" SQLTask:DtsVariableName="User::v_TotalCargados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding SQLTask:ParameterName="3" SQLTask:DtsVariableName="User::v_TotalRechazados" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>
