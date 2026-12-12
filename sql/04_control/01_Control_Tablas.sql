@@ -128,14 +128,50 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Errores_Ejecucion')
     CREATE INDEX IX_Errores_Ejecucion ON ctl.Errores (IdEjecucion);
 GO
 
-/* ===== 5. Catalogo de reglas de validacion (referencia para el equipo) ===== */
+/* ===== 5. Parametros de configuracion =====
+   Rutas de los archivos fuente. Las usan los SPs de Bronze cuando el
+   orquestador los llama sin parametros. Configurar una vez por maquina:
+     EXEC ctl.usp_Parametro_Establecer 'RutaTipoCambio', N'C:\ruta\02_TipoCambio.csv';
+     EXEC ctl.usp_Parametro_Establecer 'RutaSucursales', N'C:\ruta\03_Sucursales.xlsx';  */
+IF OBJECT_ID('ctl.Parametro') IS NULL
+CREATE TABLE ctl.Parametro (
+    Nombre             varchar(50)    NOT NULL CONSTRAINT PK_Parametro PRIMARY KEY,
+    Valor              nvarchar(500)  NULL,
+    Descripcion        nvarchar(300)  NULL,
+    FechaActualizacion datetime2(3)   NOT NULL
+        CONSTRAINT DF_Parametro_Fecha DEFAULT (SYSDATETIME())
+);
+GO
+INSERT INTO ctl.Parametro (Nombre, Valor, Descripcion)
+SELECT v.Nombre, v.Valor, v.Descripcion
+FROM (VALUES
+    ('RutaTipoCambio',        NULL,  N'Ruta completa de 02_TipoCambio.csv (la lee el servicio de SQL Server)'),
+    ('RutaSucursales',        NULL,  N'Ruta completa de 03_Sucursales.xlsx o de su version .csv'),
+    ('DelimitadorSucursales', N';',  N'Separador si 03_Sucursales es .csv')
+) AS v (Nombre, Valor, Descripcion)
+WHERE NOT EXISTS (SELECT 1 FROM ctl.Parametro p WHERE p.Nombre = v.Nombre);
+GO
+
+/* ===== 6. Catalogo de reglas de validacion (referencia para el equipo) ===== */
 IF OBJECT_ID('ctl.ReglaValidacion') IS NULL
 CREATE TABLE ctl.ReglaValidacion (
     CodigoRegla  varchar(50)   NOT NULL CONSTRAINT PK_ReglaValidacion PRIMARY KEY,
     Capa         varchar(10)   NOT NULL,
     Entidad      varchar(100)  NOT NULL,
-    Descripcion  nvarchar(300) NOT NULL
+    Descripcion  nvarchar(300) NOT NULL,
+    Severidad    varchar(10)   NOT NULL
+        CONSTRAINT DF_ReglaValidacion_Severidad DEFAULT ('ERROR'),
+    CONSTRAINT CK_ReglaValidacion_Severidad CHECK (Severidad IN ('ERROR','WARNING'))
 );
+GO
+-- Bases creadas antes de agregar Severidad (la usa la Parte 3)
+IF COL_LENGTH('ctl.ReglaValidacion', 'Severidad') IS NULL
+BEGIN
+    ALTER TABLE ctl.ReglaValidacion ADD Severidad varchar(10) NOT NULL
+        CONSTRAINT DF_ReglaValidacion_Severidad DEFAULT ('ERROR');
+    EXEC ('ALTER TABLE ctl.ReglaValidacion ADD
+        CONSTRAINT CK_ReglaValidacion_Severidad CHECK (Severidad IN (''ERROR'',''WARNING''));');
+END;
 GO
 INSERT INTO ctl.ReglaValidacion (CodigoRegla, Capa, Entidad, Descripcion)
 SELECT v.CodigoRegla, v.Capa, v.Entidad, v.Descripcion

@@ -15,9 +15,9 @@ SET QUOTED_IDENTIFIER ON;
 GO
 
 CREATE OR ALTER PROCEDURE bronze.usp_Master_Bronze
-    @RutaTipoCambio        nvarchar(500),
-    @RutaSucursales        nvarchar(500),
-    @DelimitadorSucursales char(1) = ';',
+    @RutaTipoCambio        nvarchar(500) = NULL,
+    @RutaSucursales        nvarchar(500) = NULL,
+    @DelimitadorSucursales char(1) = NULL,
     @IdEjecucionMaestra    int     = NULL
 AS
 BEGIN

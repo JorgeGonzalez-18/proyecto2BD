@@ -15,7 +15,7 @@ GO
    1. Cargar 02_TipoCambio.csv -> bronze.TipoCambio_Archivo -> bronze.TipoCambio
    ===================================================================== */
 CREATE OR ALTER PROCEDURE bronze.usp_Cargar_TipoCambio
-    @RutaArchivo        nvarchar(500),
+    @RutaArchivo        nvarchar(500) = NULL,
     @IdEjecucionMaestra int = NULL
 AS
 BEGIN
@@ -35,8 +35,12 @@ BEGIN
         @IdEjecucion        = @IdEjecucion OUTPUT;
 
     BEGIN TRY
+        -- Sin ruta (llamada desde el orquestador): se toma de ctl.Parametro
+        IF @RutaArchivo IS NULL
+            SELECT @RutaArchivo = Valor FROM ctl.Parametro WHERE Nombre = 'RutaTipoCambio';
+
         IF @RutaArchivo IS NULL OR LTRIM(RTRIM(@RutaArchivo)) = N''
-            THROW 51001, N'Debe indicar la ruta del archivo 02_TipoCambio.csv.', 1;
+            THROW 51001, N'Debe indicar la ruta del archivo 02_TipoCambio.csv o configurar ctl.Parametro RutaTipoCambio.', 1;
 
         SET @RutaSegura = REPLACE(@RutaArchivo, N'''', N'''''');
 
@@ -90,8 +94,8 @@ GO
    2. Cargar 03_Sucursales (.xlsx o .csv) -> bronze.Sucursal_Archivo -> bronze.Sucursal
    ===================================================================== */
 CREATE OR ALTER PROCEDURE bronze.usp_Cargar_Sucursales
-    @RutaArchivo        nvarchar(500),
-    @DelimitadorCSV     char(1) = ';',
+    @RutaArchivo        nvarchar(500) = NULL,
+    @DelimitadorCSV     char(1) = NULL,
     @IdEjecucionMaestra int = NULL
 AS
 BEGIN
@@ -111,8 +115,14 @@ BEGIN
         @IdEjecucion        = @IdEjecucion OUTPUT;
 
     BEGIN TRY
+        -- Sin ruta (llamada desde el orquestador): se toma de ctl.Parametro
+        IF @RutaArchivo IS NULL
+            SELECT @RutaArchivo = Valor FROM ctl.Parametro WHERE Nombre = 'RutaSucursales';
+        IF @DelimitadorCSV IS NULL
+            SELECT @DelimitadorCSV = ISNULL((SELECT LEFT(Valor, 1) FROM ctl.Parametro WHERE Nombre = 'DelimitadorSucursales'), ';');
+
         IF @RutaArchivo IS NULL OR LTRIM(RTRIM(@RutaArchivo)) = N''
-            THROW 51002, N'Debe indicar la ruta del archivo 03_Sucursales (.xlsx o .csv).', 1;
+            THROW 51002, N'Debe indicar la ruta del archivo 03_Sucursales (.xlsx o .csv) o configurar ctl.Parametro RutaSucursales.', 1;
 
         SET @RutaSegura = REPLACE(@RutaArchivo, N'''', N'''''');
 

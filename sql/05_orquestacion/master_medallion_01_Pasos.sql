@@ -9,9 +9,10 @@
      -> 400 Silver transacciones -> 500 Gold FactTransacciones
      -> 600 Silver saldos -> 700 Gold FactSaldosConsolidados
 
-   Los nombres de las Partes 2, 3 y 4 son la convencion propuesta
-   <capa>.usp_Cargar_<Entidad>. Si una parte usa otro nombre, actualizar su
-   fila (UPDATE ctl.PasoOrquestacion SET Procedimiento = ... WHERE Orden = ...).
+   Bronze usa los SPs de la Parte 2. Los de archivos toman la ruta de
+   ctl.Parametro (RutaTipoCambio, RutaSucursales); configurarla antes de correr:
+     EXEC ctl.usp_Parametro_Establecer 'RutaTipoCambio', N'C:\ruta\02_TipoCambio.csv';
+     EXEC ctl.usp_Parametro_Establecer 'RutaSucursales', N'C:\ruta\03_Sucursales.xlsx';
    ===================================================================== */
 USE BFN_Medallion;
 SET ANSI_NULLS ON;
@@ -31,18 +32,23 @@ CREATE TABLE ctl.PasoOrquestacion (
 );
 GO
 
+/* Bases instaladas con los nombres Bronze propuestos antes de la Parte 2:
+   se quitan para cargar los SPs reales de Douglas (bronze.usp_Cargar_*). */
+DELETE FROM ctl.PasoOrquestacion
+ WHERE Capa = 'bronze'
+   AND Procedimiento IN ('bronze.usp_Cargar_Moneda', 'bronze.usp_Cargar_TipoTransaccion', 'bronze.usp_Cargar_Cliente',
+                         'bronze.usp_Cargar_Cuenta', 'bronze.usp_Cargar_SaldoInicialCuenta', 'bronze.usp_Cargar_Sucursal');
+GO
+
 INSERT INTO ctl.PasoOrquestacion (Orden, Fase, Capa, Procedimiento, Parte, Descripcion)
 SELECT v.Orden, v.Fase, v.Capa, v.Procedimiento, v.Parte, v.Descripcion
 FROM (VALUES
     -- Bronze (Parte 2)
-    (110, 'Bronze',               'bronze', 'bronze.usp_Cargar_Moneda',             2, N'Snapshot de monedas'),
-    (120, 'Bronze',               'bronze', 'bronze.usp_Cargar_TipoTransaccion',    2, N'Snapshot de tipos de transaccion'),
-    (130, 'Bronze',               'bronze', 'bronze.usp_Cargar_Cliente',            2, N'Snapshot de clientes'),
-    (140, 'Bronze',               'bronze', 'bronze.usp_Cargar_Cuenta',             2, N'Snapshot de cuentas'),
-    (150, 'Bronze',               'bronze', 'bronze.usp_Cargar_SaldoInicialCuenta', 2, N'Incremental por IdSaldoInicial'),
+    (110, 'Bronze',               'bronze', 'bronze.usp_Cargar_Maestros',           2, N'Snapshot de Moneda, TipoTransaccion, Cliente y Cuenta'),
+    (150, 'Bronze',               'bronze', 'bronze.usp_Cargar_SaldoInicial',       2, N'Incremental por IdSaldoInicial'),
     (160, 'Bronze',               'bronze', 'bronze.usp_Cargar_Transaccion',        2, N'Incremental por IdRegistroOrigen'),
-    (170, 'Bronze',               'bronze', 'bronze.usp_Cargar_TipoCambio',         2, N'02_TipoCambio.csv'),
-    (180, 'Bronze',               'bronze', 'bronze.usp_Cargar_Sucursal',           2, N'03_Sucursales.xlsx'),
+    (170, 'Bronze',               'bronze', 'bronze.usp_Cargar_TipoCambio',         2, N'02_TipoCambio.csv (ruta en ctl.Parametro)'),
+    (180, 'Bronze',               'bronze', 'bronze.usp_Cargar_Sucursales',         2, N'03_Sucursales (ruta en ctl.Parametro)'),
     -- Silver maestros y catalogos (Parte 3)
     (210, 'Silver maestros',      'silver', 'silver.usp_Cargar_Moneda',             3, NULL),
     (220, 'Silver maestros',      'silver', 'silver.usp_Cargar_TipoTransaccion',    3, NULL),

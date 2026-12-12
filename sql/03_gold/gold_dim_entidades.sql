@@ -32,12 +32,15 @@ BEGIN
     DECLARE @IdEjecucion   INT          = NULL;
     DECLARE @Extraidos     INT          = 0;
     DECLARE @Cargados      INT          = 0;
+    DECLARE @Insertados       INT          = 0;
+    DECLARE @Actualizados     INT          = 0;
+    DECLARE @Acciones         TABLE (Accion NVARCHAR(10));
     DECLARE @Mensaje       VARCHAR(500) = NULL;
 
     BEGIN TRY
         EXEC ctl.usp_Auditoria_Inicio
-            @Capa               = 'GOLD',
-            @NombreProceso      = @NombreProceso,
+            @Capa               = 'gold',
+            @Proceso            = @NombreProceso,
             @Entidad            = 'DimCliente',
             @IdEjecucionMaestra = @IdEjecucionMaestra,
             @IdEjecucion        = @IdEjecucion OUTPUT;
@@ -54,11 +57,11 @@ BEGIN
             SET IDENTITY_INSERT gold.DimCliente ON;
             INSERT INTO gold.DimCliente (
                 ClienteKey, IdCliente, Identificacion, Nombre, Apellido,
-                Correo, Telefono, FechaNacimiento, FechaRegistro, Estado, FechaCarga
+                Correo, Telefono, FechaNacimiento, FechaRegistro, Estado, FechaCarga, IdEjecucion
             )
             VALUES (
                 -1, -1, 'N/D', 'No definido', 'No definido',
-                NULL, NULL, NULL, NULL, 'I', SYSDATETIME()
+                NULL, NULL, NULL, NULL, 'I', SYSDATETIME(), @IdEjecucion
             );
             SET IDENTITY_INSERT gold.DimCliente OFF;
         END;
@@ -93,28 +96,35 @@ BEGIN
                 t.FechaNacimiento = s.FechaNacimiento,
                 t.FechaRegistro   = s.FechaRegistro,
                 t.Estado          = s.Estado,
-                t.FechaCarga      = SYSDATETIME()
+                t.FechaActualizacion = SYSDATETIME(),
+                t.IdEjecucion        = @IdEjecucion
         WHEN NOT MATCHED BY TARGET THEN
             INSERT (
                 IdCliente, Identificacion, Nombre, Apellido, Correo,
-                Telefono, FechaNacimiento, FechaRegistro, Estado, FechaCarga
+                Telefono, FechaNacimiento, FechaRegistro, Estado, FechaCarga, IdEjecucion
             )
             VALUES (
                 s.IdCliente, s.Identificacion, s.Nombre, s.Apellido, s.Correo,
-                s.Telefono, s.FechaNacimiento, s.FechaRegistro, s.Estado, SYSDATETIME()
-            );
+                s.Telefono, s.FechaNacimiento, s.FechaRegistro, s.Estado, SYSDATETIME(), @IdEjecucion
+            )
+            OUTPUT $action INTO @Acciones (Accion);
 
-        SET @Cargados = @@ROWCOUNT;
+        SELECT @Insertados   = ISNULL(SUM(CASE WHEN Accion = N'INSERT' THEN 1 ELSE 0 END), 0),
+               @Actualizados = ISNULL(SUM(CASE WHEN Accion = N'UPDATE' THEN 1 ELSE 0 END), 0)
+        FROM @Acciones;
+        SET @Cargados = @Insertados + @Actualizados;
 
         COMMIT TRAN;
 
         SET @Mensaje = CONCAT('Gold DimCliente OK: ', @Extraidos, ' leidos de Silver, ', @Cargados, ' aplicados.');
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion         = @IdEjecucion,
-            @RegistrosExtraidos  = @Extraidos,
-            @RegistrosCargados   = @Cargados,
-            @RegistrosRechazados = 0,
-            @Mensaje             = @Mensaje;
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = 0,
+            @Estado       = 'Exitoso',
+            @Mensaje      = @Mensaje;
     END TRY
     BEGIN CATCH
         BEGIN TRY SET IDENTITY_INSERT gold.DimCliente OFF; END TRY BEGIN CATCH END CATCH;
@@ -122,15 +132,9 @@ BEGIN
         IF @@TRANCOUNT > 0
             ROLLBACK TRAN;
 
-        DECLARE @ErrMsg NVARCHAR(1000) = ERROR_MESSAGE();
         IF @IdEjecucion IS NOT NULL
         BEGIN
-            EXEC ctl.usp_Auditoria_Error
-                @IdEjecucion         = @IdEjecucion,
-                @RegistrosExtraidos  = @Extraidos,
-                @RegistrosCargados   = @Cargados,
-                @RegistrosRechazados = 0,
-                @Mensaje             = @ErrMsg;
+            EXEC ctl.usp_Auditoria_Error @IdEjecucion = @IdEjecucion;
         END;
         THROW;
     END CATCH;
@@ -153,12 +157,15 @@ BEGIN
     DECLARE @IdEjecucion   INT          = NULL;
     DECLARE @Extraidos     INT          = 0;
     DECLARE @Cargados      INT          = 0;
+    DECLARE @Insertados       INT          = 0;
+    DECLARE @Actualizados     INT          = 0;
+    DECLARE @Acciones         TABLE (Accion NVARCHAR(10));
     DECLARE @Mensaje       VARCHAR(500) = NULL;
 
     BEGIN TRY
         EXEC ctl.usp_Auditoria_Inicio
-            @Capa               = 'GOLD',
-            @NombreProceso      = @NombreProceso,
+            @Capa               = 'gold',
+            @Proceso            = @NombreProceso,
             @Entidad            = 'DimCuenta',
             @IdEjecucionMaestra = @IdEjecucionMaestra,
             @IdEjecucion        = @IdEjecucion OUTPUT;
@@ -173,24 +180,24 @@ BEGIN
         IF NOT EXISTS (SELECT 1 FROM gold.DimCliente WHERE ClienteKey = -1)
         BEGIN
             SET IDENTITY_INSERT gold.DimCliente ON;
-            INSERT INTO gold.DimCliente (ClienteKey, IdCliente, Identificacion, Nombre, Apellido, Estado, FechaCarga)
-            VALUES (-1, -1, 'N/D', 'No definido', 'No definido', 'I', SYSDATETIME());
+            INSERT INTO gold.DimCliente (ClienteKey, IdCliente, Identificacion, Nombre, Apellido, Estado, FechaCarga, IdEjecucion)
+            VALUES (-1, -1, 'N/D', 'No definido', 'No definido', 'I', SYSDATETIME(), @IdEjecucion);
             SET IDENTITY_INSERT gold.DimCliente OFF;
         END;
 
         IF NOT EXISTS (SELECT 1 FROM gold.DimSucursal WHERE SucursalKey = -1)
         BEGIN
             SET IDENTITY_INSERT gold.DimSucursal ON;
-            INSERT INTO gold.DimSucursal (SucursalKey, CodigoSucursal, IdSucursal, Nombre, Provincia, Canton, Estado, FechaCarga)
-            VALUES (-1, 'N/D', -1, 'No definido', 'No definido', 'No definido', 'I', SYSDATETIME());
+            INSERT INTO gold.DimSucursal (SucursalKey, CodigoSucursal, IdSucursal, Nombre, Provincia, Canton, Estado, FechaCarga, IdEjecucion)
+            VALUES (-1, 'N/D', -1, 'No definido', 'No definido', 'No definido', 'I', SYSDATETIME(), @IdEjecucion);
             SET IDENTITY_INSERT gold.DimSucursal OFF;
         END;
 
         IF NOT EXISTS (SELECT 1 FROM gold.DimMoneda WHERE MonedaKey = -1)
         BEGIN
             SET IDENTITY_INSERT gold.DimMoneda ON;
-            INSERT INTO gold.DimMoneda (MonedaKey, IdMoneda, CodigoISO, Nombre, EsBase, FechaCarga)
-            VALUES (-1, -1, 'N/D', 'No definido', 0, SYSDATETIME());
+            INSERT INTO gold.DimMoneda (MonedaKey, IdMoneda, CodigoISO, Nombre, EsBase, FechaCarga, IdEjecucion)
+            VALUES (-1, -1, 'N/D', 'No definido', 0, SYSDATETIME(), @IdEjecucion);
             SET IDENTITY_INSERT gold.DimMoneda OFF;
         END;
 
@@ -199,11 +206,11 @@ BEGIN
             SET IDENTITY_INSERT gold.DimCuenta ON;
             INSERT INTO gold.DimCuenta (
                 CuentaKey, IdCuenta, NumeroCuenta, ClienteKey, SucursalKey,
-                MonedaKey, TipoCuenta, FechaApertura, Estado, FechaCarga
+                MonedaKey, TipoCuenta, FechaApertura, Estado, FechaCarga, IdEjecucion
             )
             VALUES (
                 -1, -1, 'N/D', -1, -1,
-                -1, 'NO DEFINIDO', NULL, 'I', SYSDATETIME()
+                -1, 'NO DEFINIDO', NULL, 'I', SYSDATETIME(), @IdEjecucion
             );
             SET IDENTITY_INSERT gold.DimCuenta OFF;
         END;
@@ -245,28 +252,35 @@ BEGIN
                 t.TipoCuenta    = s.TipoCuenta,
                 t.FechaApertura = s.FechaApertura,
                 t.Estado        = s.Estado,
-                t.FechaCarga    = SYSDATETIME()
+                t.FechaActualizacion = SYSDATETIME(),
+                t.IdEjecucion        = @IdEjecucion
         WHEN NOT MATCHED BY TARGET THEN
             INSERT (
                 IdCuenta, NumeroCuenta, ClienteKey, SucursalKey,
-                MonedaKey, TipoCuenta, FechaApertura, Estado, FechaCarga
+                MonedaKey, TipoCuenta, FechaApertura, Estado, FechaCarga, IdEjecucion
             )
             VALUES (
                 s.IdCuenta, s.NumeroCuenta, s.ClienteKey, s.SucursalKey,
-                s.MonedaKey, s.TipoCuenta, s.FechaApertura, s.Estado, SYSDATETIME()
-            );
+                s.MonedaKey, s.TipoCuenta, s.FechaApertura, s.Estado, SYSDATETIME(), @IdEjecucion
+            )
+            OUTPUT $action INTO @Acciones (Accion);
 
-        SET @Cargados = @@ROWCOUNT;
+        SELECT @Insertados   = ISNULL(SUM(CASE WHEN Accion = N'INSERT' THEN 1 ELSE 0 END), 0),
+               @Actualizados = ISNULL(SUM(CASE WHEN Accion = N'UPDATE' THEN 1 ELSE 0 END), 0)
+        FROM @Acciones;
+        SET @Cargados = @Insertados + @Actualizados;
 
         COMMIT TRAN;
 
         SET @Mensaje = CONCAT('Gold DimCuenta OK: ', @Extraidos, ' leidos de Silver, ', @Cargados, ' aplicados.');
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion         = @IdEjecucion,
-            @RegistrosExtraidos  = @Extraidos,
-            @RegistrosCargados   = @Cargados,
-            @RegistrosRechazados = 0,
-            @Mensaje             = @Mensaje;
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = 0,
+            @Estado       = 'Exitoso',
+            @Mensaje      = @Mensaje;
     END TRY
     BEGIN CATCH
         BEGIN TRY SET IDENTITY_INSERT gold.DimCliente  OFF; END TRY BEGIN CATCH END CATCH;
@@ -277,15 +291,9 @@ BEGIN
         IF @@TRANCOUNT > 0
             ROLLBACK TRAN;
 
-        DECLARE @ErrMsg NVARCHAR(1000) = ERROR_MESSAGE();
         IF @IdEjecucion IS NOT NULL
         BEGIN
-            EXEC ctl.usp_Auditoria_Error
-                @IdEjecucion         = @IdEjecucion,
-                @RegistrosExtraidos  = @Extraidos,
-                @RegistrosCargados   = @Cargados,
-                @RegistrosRechazados = 0,
-                @Mensaje             = @ErrMsg;
+            EXEC ctl.usp_Auditoria_Error @IdEjecucion = @IdEjecucion;
         END;
         THROW;
     END CATCH;
@@ -307,12 +315,15 @@ BEGIN
     DECLARE @IdEjecucion   INT          = NULL;
     DECLARE @Extraidos     INT          = 0;
     DECLARE @Cargados      INT          = 0;
+    DECLARE @Insertados       INT          = 0;
+    DECLARE @Actualizados     INT          = 0;
+    DECLARE @Acciones         TABLE (Accion NVARCHAR(10));
     DECLARE @Mensaje       VARCHAR(500) = NULL;
 
     BEGIN TRY
         EXEC ctl.usp_Auditoria_Inicio
-            @Capa               = 'GOLD',
-            @NombreProceso      = @NombreProceso,
+            @Capa               = 'gold',
+            @Proceso            = @NombreProceso,
             @Entidad            = 'DimSaldoCuenta',
             @IdEjecucionMaestra = @IdEjecucionMaestra,
             @IdEjecucion        = @IdEjecucion OUTPUT;
@@ -329,11 +340,11 @@ BEGIN
             SET IDENTITY_INSERT gold.DimSaldoCuenta ON;
             INSERT INTO gold.DimSaldoCuenta (
                 SaldoCuentaKey, IdSaldoInicial, CuentaKey,
-                FechaSaldoInicial, SaldoInicial, MonedaKey, FechaCarga
+                FechaSaldoInicial, SaldoInicial, MonedaKey, FechaCarga, IdEjecucion
             )
             VALUES (
                 -1, -1, -1,
-                '1900-01-01', 0.00, -1, SYSDATETIME()
+                '1900-01-01', 0.00, -1, SYSDATETIME(), @IdEjecucion
             );
             SET IDENTITY_INSERT gold.DimSaldoCuenta OFF;
         END;
@@ -366,28 +377,35 @@ BEGIN
                 t.FechaSaldoInicial = s.FechaSaldoInicial,
                 t.SaldoInicial      = s.SaldoInicial,
                 t.MonedaKey         = s.MonedaKey,
-                t.FechaCarga        = SYSDATETIME()
+                t.FechaActualizacion = SYSDATETIME(),
+                t.IdEjecucion        = @IdEjecucion
         WHEN NOT MATCHED BY TARGET THEN
             INSERT (
                 IdSaldoInicial, CuentaKey, FechaSaldoInicial,
-                SaldoInicial, MonedaKey, FechaCarga
+                SaldoInicial, MonedaKey, FechaCarga, IdEjecucion
             )
             VALUES (
                 s.IdSaldoInicial, s.CuentaKey, s.FechaSaldoInicial,
-                s.SaldoInicial, s.MonedaKey, SYSDATETIME()
-            );
+                s.SaldoInicial, s.MonedaKey, SYSDATETIME(), @IdEjecucion
+            )
+            OUTPUT $action INTO @Acciones (Accion);
 
-        SET @Cargados = @@ROWCOUNT;
+        SELECT @Insertados   = ISNULL(SUM(CASE WHEN Accion = N'INSERT' THEN 1 ELSE 0 END), 0),
+               @Actualizados = ISNULL(SUM(CASE WHEN Accion = N'UPDATE' THEN 1 ELSE 0 END), 0)
+        FROM @Acciones;
+        SET @Cargados = @Insertados + @Actualizados;
 
         COMMIT TRAN;
 
         SET @Mensaje = CONCAT('Gold DimSaldoCuenta OK: ', @Extraidos, ' leidos de Silver, ', @Cargados, ' aplicados.');
         EXEC ctl.usp_Auditoria_Fin
             @IdEjecucion         = @IdEjecucion,
-            @RegistrosExtraidos  = @Extraidos,
-            @RegistrosCargados   = @Cargados,
-            @RegistrosRechazados = 0,
-            @Mensaje             = @Mensaje;
+            @Extraidos    = @Extraidos,
+            @Insertados   = @Insertados,
+            @Actualizados = @Actualizados,
+            @Rechazados   = 0,
+            @Estado       = 'Exitoso',
+            @Mensaje      = @Mensaje;
     END TRY
     BEGIN CATCH
         BEGIN TRY SET IDENTITY_INSERT gold.DimSaldoCuenta OFF; END TRY BEGIN CATCH END CATCH;
@@ -395,15 +413,9 @@ BEGIN
         IF @@TRANCOUNT > 0
             ROLLBACK TRAN;
 
-        DECLARE @ErrMsg NVARCHAR(1000) = ERROR_MESSAGE();
         IF @IdEjecucion IS NOT NULL
         BEGIN
-            EXEC ctl.usp_Auditoria_Error
-                @IdEjecucion         = @IdEjecucion,
-                @RegistrosExtraidos  = @Extraidos,
-                @RegistrosCargados   = @Cargados,
-                @RegistrosRechazados = 0,
-                @Mensaje             = @ErrMsg;
+            EXEC ctl.usp_Auditoria_Error @IdEjecucion = @IdEjecucion;
         END;
         THROW;
     END CATCH;
